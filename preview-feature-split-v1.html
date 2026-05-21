@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANNA — FeatureSplit (v1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --color-neutral-50:  #F7F6F5;
+  --color-neutral-100: #F1EFEF;
+  --color-neutral-200: #D5D0CF;
+  --color-neutral-300: #B9B1B0;
+  --color-neutral-600: #736664;
+  --color-neutral-900: #270E0B;
+
+  --color-terracotta-500: #CD4A39;
+  --color-emerald-50:  #E5F3EF;
+  --color-emerald-500: #008660;
+
+  --color-white: #FFFFFF;
+
+  --font-family-base: 'Inter', system-ui, sans-serif;
+
+  --font-display-desktop: 800 56px / 1.15 var(--font-family-base);
+  --font-display-mobile:  800 40px / 1.15 var(--font-family-base);
+  --font-h1-desktop: 700 48px / 1.15 var(--font-family-base);
+  --font-h1-mobile:  700 34px / 1.15 var(--font-family-base);
+  --font-h2-desktop: 600 34px / 1.15 var(--font-family-base);
+  --font-paragraph-large:   400 18px / 1.50 var(--font-family-base);
+  --font-paragraph-default: 400 16px / 1.50 var(--font-family-base);
+  --font-paragraph-small:   400 14px / 1.50 var(--font-family-base);
+
+  --letter-spacing-heading: -0.025em;
+  --letter-spacing-body:    -0.010em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  --radius-default: 20px;
+  --radius-pill:   999px;
+}
+
+/* Shared button -------------------------------------------------------- */
+.anna-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-family-base);
+  font-weight: 600;
+  font-size: 16px; line-height: 1;
+  text-decoration: none; cursor: pointer;
+  border: 1px solid transparent;
+  padding: var(--space-3) var(--space-5);
+  white-space: nowrap;
+  transition: opacity 150ms ease;
+}
+.anna-button:hover { opacity: 0.9; }
+.anna-button[data-variant="primary"] {
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+  border-color: var(--color-neutral-900);
+}
+.anna-button[data-variant="secondary"] {
+  background: transparent;
+  color: var(--color-neutral-900);
+  border-color: var(--color-neutral-900);
+}
+
+/* =====================================================================
+   FeatureSplit block
+   API:
+     data-image-position="right" | "left"
+    
+   ===================================================================== */
+.anna-feature-split {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--space-24) var(--space-20);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  align-items: center;
+}
+.anna-feature-split[data-image-position="left"] .anna-feature-split__textcol { order: 2; }
+.anna-feature-split[data-image-position="left"] .anna-feature-split__imageslot { order: 1; }
+
+.anna-feature-split__textcol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.anna-feature-split__title {
+  font: var(--font-display-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-neutral-900);
+  margin: 0;
+  text-wrap: balance;
+}
+.anna-feature-split__supporting {
+  font: var(--font-paragraph-default);
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-neutral-900);
+  margin: 0;
+  max-width: 520px;
+}
+.anna-feature-split__checklist {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-2) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.anna-feature-split__checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-neutral-900);
+}
+.anna-feature-split__check {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 5px;
+  /* NOTE: ticks are Neutral-900 here (white-background section).
+     TextBox primitive uses Emerald-500 ticks; ContainedBlock uses
+     palette-matching ticks. Flag for confirmation. */
+  color: var(--color-neutral-900);
+}
+.anna-feature-split__buttons {
+  margin-top: var(--space-5);
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.anna-feature-split__imageslot {
+  background: var(--color-neutral-50);
+  border-radius: var(--radius-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-neutral-600);
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+  aspect-ratio: 1 / 1;
+  width: 100%;
+}
+
+/* =====================================================================
+   Preview chrome
+   ===================================================================== */
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-900);
+}
+.page-header {
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+  padding: var(--space-10) var(--space-20);
+  text-align: center;
+}
+.page-header h1 {
+  font: var(--font-h2-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  margin: 0;
+  color: var(--color-white);
+}
+.page-header p {
+  font: var(--font-paragraph-default);
+  color: var(--color-neutral-300);
+  margin: var(--space-2) 0 0;
+}
+.changes-list {
+  background: var(--color-emerald-50);
+  padding: var(--space-6) var(--space-20);
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+}
+.changes-list h3 {
+  margin: 0 0 var(--space-3);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-heading);
+}
+.changes-list ul { margin: 0; padding-left: var(--space-5); }
+.changes-list li + li { margin-top: var(--space-1); }
+.variant-section { background: var(--color-white); margin-top: var(--space-8); }
+.variant-label {
+  background: var(--color-neutral-50);
+  padding: var(--space-4) var(--space-20);
+  font: var(--font-paragraph-small);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-neutral-600);
+  border-top: 1px solid var(--color-neutral-200);
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+
+/* =====================================================================
+   Mobile (below 1024px)
+   ===================================================================== */
+@media (max-width: 1023px) {
+/* MOBILE -------------------------------------------------------------- */
+.anna-feature-split {
+  grid-template-columns: 1fr;
+  padding: var(--space-12) var(--space-6);
+  gap: var(--space-8);
+}
+.anna-feature-split .anna-feature-split__textcol { order: 1; }
+.anna-feature-split .anna-feature-split__imageslot { order: 2; }
+.anna-feature-split .anna-feature-split__title {
+  font: var(--font-display-mobile);
+  letter-spacing: var(--letter-spacing-heading);
+}
+.anna-feature-split .anna-feature-split__buttons {
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: stretch;
+}
+.anna-feature-split .anna-feature-split__buttons .anna-button {
+  width: 100%;
+}
+.anna-feature-split .anna-feature-split__imageslot {
+  aspect-ratio: 4 / 3;
+}
+}
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>FeatureSplit — block v1</h1>
+  <p>Text and image side-by-side; flippable; stacks on mobile</p>
+</header>
+
+<section class="changes-list">
+  <h3>Notes on this build</h3>
+  <ul>
+    <li>Two desktop variants via <code>data-image-position="right" | "left"</code>.</li>
+    <li>Mobile is identical regardless of desktop image position — text on top, image below.</li>
+    <li><strong>Flag for confirmation:</strong> checklist ticks here are Neutral-900. TextBox primitive established Emerald-500 ticks; ContainedBlock uses palette-matching ticks. Wasn't sure which should apply on a plain white section — I went with the dark colour I see in the screenshot.</li>
+    <li>Image placeholder is Neutral-50 background, 20px radius, 1:1 aspect on desktop and 4:3 on mobile.</li>
+    <li>Title is Display (ExtraBold 800, 56px desktop / 48px mobile) — matches the heavy weight in the screenshot.</li>
+    <li>Mobile buttons stack vertically and span the full available width.</li>
+  </ul>
+</section>
+
+<!-- ====================================================================
+     Variant A — image right
+     ==================================================================== -->
+<div class="variant-label">Variant A — text left, image right</div>
+<div class="variant-section">
+  <section class="anna-feature-split" data-image-position="right">
+    <div class="anna-feature-split__textcol">
+      <h2 class="anna-feature-split__title">Lorem ipsum dolor sit amet, consectetur adipiscing</h2>
+      <p class="anna-feature-split__supporting">Headings communicate the organization of the content on the page.</p>
+      <ul class="anna-feature-split__checklist">
+        <li><svg class="anna-feature-split__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+        <li><svg class="anna-feature-split__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+        <li><svg class="anna-feature-split__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+        <li><svg class="anna-feature-split__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+        <li><svg class="anna-feature-split__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+      </ul>
+      <div class="anna-feature-split__buttons">
+        <a class="anna-button" data-variant="primary" href="#">Placeholder</a>
+        <a class="anna-button" data-variant="secondary" href="#">Placeholder</a>
+      </div>
+    </div>
+    <div class="anna-feature-split__imageslot">Insert image here</div>
+  </section>
+</div>
+
+<!-- ====================================================================
+     Variant B — image left
+     ==================================================================== -->
+<div class="variant-label">Variant B — image left, text right</div>
+<div class="variant-section">
+  <section class="anna-feature-split" data-image-position="left">
+    <div class="anna-feature-split__textcol">
+      <h2 class="anna-feature-split__title">Lorem ipsum dolor sit amet, consectetur adipiscing</h2>
+      <p class="anna-feature-split__supporting">Headings communicate the organization of the content on the page.</p>
+      <ul class="anna-feature-split__checklist">
+        <li><svg class="anna-feature-split__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+        <li><svg class="anna-feature-split__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+        <li><svg class="anna-feature-split__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+        <li><svg class="anna-feature-split__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+        <li><svg class="anna-feature-split__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+      </ul>
+      <div class="anna-feature-split__buttons">
+        <a class="anna-button" data-variant="primary" href="#">Placeholder</a>
+        <a class="anna-button" data-variant="secondary" href="#">Placeholder</a>
+      </div>
+    </div>
+    <div class="anna-feature-split__imageslot">Insert image here</div>
+  </section>
+</div>
+
+<div class="anna-feature-split__imageslot">Insert image here</div>
+    </section>
+  </div>
+</div>
+
+</body>
+</html>

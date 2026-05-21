@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANNA — ContainedBlock (v2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-neutral-50:  #F7F6F5;
+  --color-neutral-100: #F1EFEF;
+  --color-neutral-200: #D5D0CF;
+  --color-neutral-300: #B9B1B0;
+  --color-neutral-600: #736664;
+  --color-neutral-900: #270E0B;
+
+  --color-terracotta-50:  #FAEDEB;
+  --color-terracotta-100: #F5DBD7;
+  --color-terracotta-200: #F0C9C4;
+  --color-terracotta-500: #CD4A39;
+
+  --color-emerald-50:  #E5F3EF;
+  --color-emerald-100: #CCE7DF;
+  --color-emerald-200: #B2DBCF;
+  --color-emerald-500: #008660;
+  --color-emerald-700: #00533B;
+
+  --color-white: #FFFFFF;
+
+  --font-family-base: 'Inter', system-ui, sans-serif;
+
+  --font-h1-desktop: 700 48px / 1.15 var(--font-family-base);
+  --font-h1-mobile:  700 34px / 1.15 var(--font-family-base);
+  --font-h2-desktop: 600 34px / 1.15 var(--font-family-base);
+  --font-h3-desktop: 600 28px / 1.15 var(--font-family-base);
+  --font-paragraph-large:   400 18px / 1.50 var(--font-family-base);
+  --font-paragraph-default: 400 16px / 1.50 var(--font-family-base);
+  --font-paragraph-small:   400 14px / 1.50 var(--font-family-base);
+
+  --letter-spacing-heading: -0.025em;
+  --letter-spacing-body:    -0.010em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  --radius-default: 20px;
+  --radius-pill:   999px;
+}
+
+.anna-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-family-base);
+  font-weight: 600;
+  font-size: 16px; line-height: 1;
+  text-decoration: none; cursor: pointer;
+  border: 1px solid transparent;
+  padding: var(--space-3) var(--space-5);
+  white-space: nowrap;
+  transition: opacity 150ms ease;
+}
+.anna-button:hover { opacity: 0.9; }
+.anna-button[data-variant="primary"] {
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+  border-color: var(--color-neutral-900);
+}
+
+/* ContainedBlock primitive
+   Sits inside coloured sections or on white. Has its own palette which
+   colours the background, image-slot, checklist ticks and primary button.
+   ----------------------------------------------------------------------- */
+.anna-contained-block {
+  border-radius: var(--radius-default);
+  padding: var(--space-12);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12);
+  align-items: stretch;
+}
+.anna-contained-block__textcol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.anna-contained-block__title {
+  font: var(--font-h1-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-neutral-900);
+  margin: 0;
+  text-wrap: balance;
+}
+.anna-contained-block__supporting {
+  font: var(--font-paragraph-default);
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-neutral-900);
+  margin: 0;
+  max-width: 420px;
+}
+.anna-contained-block__checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.anna-contained-block__checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-neutral-900);
+}
+.anna-contained-block__check {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 4px;
+}
+.anna-contained-block__buttons {
+  margin-top: var(--space-4);
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.anna-contained-block__imageslot {
+  border-radius: var(--radius-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  font: var(--font-paragraph-default);
+  text-align: center;
+  min-height: 100%;
+}
+
+/* Palettes */
+.anna-contained-block[data-palette="terracotta"] {
+  background: var(--color-terracotta-100);
+}
+.anna-contained-block[data-palette="terracotta"] .anna-contained-block__imageslot {
+  background: var(--color-terracotta-500);
+}
+.anna-contained-block[data-palette="terracotta"] .anna-contained-block__check {
+  color: var(--color-terracotta-500);
+}
+/* Terracotta block uses standard Dark Terracotta primary button — no override. */
+
+.anna-contained-block[data-palette="emerald"] {
+  background: var(--color-emerald-100);
+}
+.anna-contained-block[data-palette="emerald"] .anna-contained-block__imageslot {
+  background: var(--color-emerald-500);
+}
+.anna-contained-block[data-palette="emerald"] .anna-contained-block__check {
+  color: var(--color-emerald-500);
+}
+/* Emerald block overrides primary button to filled emerald.
+   FLAG: this extends rule #9 (which previously allowed only Dark Terracotta primary). */
+.anna-contained-block[data-palette="emerald"] .anna-button[data-variant="primary"] {
+  background: var(--color-emerald-500);
+  border-color: var(--color-emerald-500);
+}
+
+/* Page chrome -------------------------------------------------------------- */
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background: var(--color-neutral-50);
+  color: var(--color-neutral-900);
+}
+.page-header {
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+  padding: var(--space-10) var(--space-20);
+  text-align: center;
+}
+.page-header h1 {
+  font: var(--font-h2-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  margin: 0;
+  color: var(--color-white);
+}
+.page-header p {
+  font: var(--font-paragraph-default);
+  color: var(--color-neutral-300);
+  margin: var(--space-2) 0 0;
+}
+.changes-list {
+  background: var(--color-emerald-50);
+  padding: var(--space-6) var(--space-20);
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+}
+.changes-list h3 {
+  margin: 0 0 var(--space-3);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-heading);
+}
+.changes-list ul { margin: 0; padding-left: var(--space-5); }
+.changes-list li + li { margin-top: var(--space-1); }
+.preview-section {
+  padding: var(--space-16) var(--space-20);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.preview-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.preview-caption {
+  font: var(--font-paragraph-small);
+  color: var(--color-neutral-600);
+  letter-spacing: var(--letter-spacing-body);
+  margin: 0;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.preview-subcaption {
+  font: var(--font-paragraph-small);
+  color: var(--color-neutral-600);
+  margin: 0 0 var(--space-3);
+}
+
+
+/* =====================================================================
+   Mobile (below 1024px)
+   ===================================================================== */
+@media (max-width: 1023px) {
+/* Mobile: stack textcol on top, image below */
+.anna-contained-block {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8);
+  gap: var(--space-6);
+  width: 340px;
+}
+.anna-contained-block .anna-contained-block__title {
+  font: var(--font-h1-mobile);
+  letter-spacing: var(--letter-spacing-heading);
+}
+.anna-contained-block .anna-contained-block__imageslot {
+  aspect-ratio: 1 / 1.1;
+  min-height: 0;
+}
+.anna-contained-block .anna-contained-block__supporting {
+  font-size: 15px;
+}
+.anna-contained-block .anna-contained-block__checklist li {
+  font-size: 15px;
+}
+}
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>ContainedBlock — primitive v2</h1>
+  <p>Desktop now renders full-width; mobile shown below at native 340px</p>
+</header>
+
+<section class="changes-list">
+  <h3>Changes from v1</h3>
+  <ul>
+    <li>Desktop and mobile no longer share a row — they stack vertically so the desktop block renders at its real width.</li>
+  </ul>
+  <h3 style="margin-top: 16px;">Spec notes (unchanged from v1)</h3>
+  <ul>
+    <li>Background: Terracotta-100 / Emerald-100 (one shade deeper than the section background it sits in).</li>
+    <li>Image slot: Terracotta-500 / Emerald-500.</li>
+    <li>Check icons take the palette colour (terracotta block → terracotta checks). Differs from standalone TextBox primitive, where checks are always emerald.</li>
+    <li><strong>Flag for confirmation:</strong> emerald palette overrides primary button to filled Emerald-500. This extends rule #9 (previously only Dark Terracotta filled was allowed).</li>
+    <li>Internal padding: 48px desktop, 32px mobile.</li>
+  </ul>
+</section>
+
+<div class="preview-section">
+
+  <div class="preview-group">
+    <p class="preview-caption">Emerald — desktop</p>
+    <div class="anna-contained-block" data-palette="emerald">
+      <div class="anna-contained-block__textcol">
+        <h2 class="anna-contained-block__title">Lorem ipsum dolor sit amet, consectetur adipiscing</h2>
+        <p class="anna-contained-block__supporting">Headings communicate the organization of the content on the page.</p>
+        <ul class="anna-contained-block__checklist">
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+        </ul>
+        <div class="anna-contained-block__buttons">
+          <a href="#" class="anna-button" data-variant="primary">Placeholder</a>
+        </div>
+      </div>
+      <div class="anna-contained-block__imageslot">Insert image into this space</div>
+    </div>
+
+    <p class="preview-caption" style="margin-top: 24px;">Emerald — mobile (340px)</p>
+    <div class="anna-contained-block" data-palette="emerald">
+      <div class="anna-contained-block__textcol">
+        <h2 class="anna-contained-block__title">Lorem ipsum dolor sit amet, consectetur adipiscing</h2>
+        <p class="anna-contained-block__supporting">Headings communicate the organization of the content on the page.</p>
+        <ul class="anna-contained-block__checklist">
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>List item placeholder text</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>List item placeholder text</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>List item placeholder text</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>List item placeholder text</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>List item placeholder text</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>List item placeholder text</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>List item placeholder text</li>
+        </ul>
+        <div class="anna-contained-block__buttons">
+          <a href="#" class="anna-button" data-variant="primary">Placeholder</a>
+        </div>
+      </div>
+      <div class="anna-contained-block__imageslot">Insert image into this space</div>
+    </div>
+  </div>
+
+  <div class="preview-group">
+    <p class="preview-caption">Terracotta — desktop</p>
+    <div class="anna-contained-block" data-palette="terracotta">
+      <div class="anna-contained-block__textcol">
+        <h2 class="anna-contained-block__title">Lorem ipsum dolor sit amet, consectetur adipiscing</h2>
+        <p class="anna-contained-block__supporting">Headings communicate the organization of the content on the page.</p>
+        <ul class="anna-contained-block__checklist">
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>Lorem ipsum dolor sit amet, consectetur adipiscing elit</li>
+        </ul>
+        <div class="anna-contained-block__buttons">
+          <a href="#" class="anna-button" data-variant="primary">Placeholder</a>
+        </div>
+      </div>
+      <div class="anna-contained-block__imageslot">Insert image into this space</div>
+    </div>
+
+    <p class="preview-caption" style="margin-top: 24px;">Terracotta — mobile (340px)</p>
+    <div class="anna-contained-block" data-palette="terracotta">
+      <div class="anna-contained-block__textcol">
+        <h2 class="anna-contained-block__title">Lorem ipsum dolor sit amet, consectetur adipiscing</h2>
+        <p class="anna-contained-block__supporting">Headings communicate the organization of the content on the page.</p>
+        <ul class="anna-contained-block__checklist">
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>List item placeholder text</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>List item placeholder text</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>List item placeholder text</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>List item placeholder text</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>List item placeholder text</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>List item placeholder text</li>
+          <li><svg class="anna-contained-block__check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8 7 12 13 4"/></svg>List item placeholder text</li>
+        </ul>
+        <div class="anna-contained-block__buttons">
+          <a href="#" class="anna-button" data-variant="primary">Placeholder</a>
+        </div>
+      </div>
+      <div class="anna-contained-block__imageslot">Insert image into this space</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

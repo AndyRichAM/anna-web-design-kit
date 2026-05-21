@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANNA — FeatureGrid (v2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-neutral-50:  #F7F6F5;
+  --color-neutral-100: #F1EFEF;
+  --color-neutral-200: #D5D0CF;
+  --color-neutral-300: #B9B1B0;
+  --color-neutral-600: #736664;
+  --color-neutral-900: #270E0B;
+
+  --color-terracotta-50:  #FAEDEB;
+  --color-terracotta-100: #F5DBD7;
+  --color-terracotta-500: #CD4A39;
+
+  --color-emerald-50:  #E5F3EF;
+
+  --color-clay-400: #F9F8F1;
+
+  --color-white: #FFFFFF;
+
+  --font-family-base: 'Inter', system-ui, sans-serif;
+
+  --font-display-desktop: 800 56px / 1.15 var(--font-family-base);
+  --font-display-mobile:  800 48px / 1.15 var(--font-family-base);
+  --font-h1-desktop: 700 48px / 1.15 var(--font-family-base);
+  --font-h1-mobile:  700 34px / 1.15 var(--font-family-base);
+  --font-h2-desktop: 600 34px / 1.15 var(--font-family-base);
+  --font-h2-mobile:  600 28px / 1.15 var(--font-family-base);
+  --font-h3-desktop: 600 28px / 1.15 var(--font-family-base);
+  --font-paragraph-large:   400 18px / 1.50 var(--font-family-base);
+  --font-paragraph-default: 400 16px / 1.50 var(--font-family-base);
+  --font-paragraph-small:   400 14px / 1.50 var(--font-family-base);
+
+  --letter-spacing-heading: -0.025em;
+  --letter-spacing-body:    -0.010em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  --radius-small:   16px;
+  --radius-default: 20px;
+  --radius-pill:   999px;
+}
+
+/* FeatureGrid block
+   API:
+   - data-columns="2|3|4"               grid columns desktop
+   - data-card-style="bordered|filled"  card surface
+   - data-mobile="stack|scroll"         mobile behaviour (default: stack)
+   -             preview-only flag to force mobile rendering
+   ---------------------------------------------------------------------- */
+.anna-feature-grid {
+  padding: var(--space-24) var(--space-20);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.anna-feature-grid__heading {
+  text-align: center;
+  margin-bottom: var(--space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+}
+.anna-feature-grid__title {
+  letter-spacing: var(--letter-spacing-heading);
+  margin: 0;
+  text-wrap: balance;
+  color: var(--color-neutral-900);
+}
+.anna-feature-grid__title[data-size="h2"]      { font: var(--font-h2-desktop); }
+.anna-feature-grid__title[data-size="h1"]      { font: var(--font-h1-desktop); }
+.anna-feature-grid__title[data-size="display"] { font: var(--font-display-desktop); }
+.anna-feature-grid__subtitle {
+  font: var(--font-paragraph-large);
+  letter-spacing: var(--letter-spacing-body);
+  margin: 0;
+  max-width: 760px;
+  color: var(--color-neutral-900);
+}
+.anna-feature-grid__cards {
+  display: grid;
+  gap: var(--space-6);
+}
+.anna-feature-grid[data-columns="2"] .anna-feature-grid__cards { grid-template-columns: repeat(2, 1fr); }
+.anna-feature-grid[data-columns="3"] .anna-feature-grid__cards { grid-template-columns: repeat(3, 1fr); }
+.anna-feature-grid[data-columns="4"] .anna-feature-grid__cards { grid-template-columns: repeat(4, 1fr); }
+
+/* Feature card --------------------------------------------------------- */
+.anna-feature-card {
+  border-radius: var(--radius-default);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.anna-feature-card[data-style="bordered"] {
+  background: var(--color-white);
+  border: 1px solid var(--color-neutral-200);
+}
+.anna-feature-card[data-style="filled"] {
+  /* Clay 400 — the canonical filled-card surface for FeatureGrid C/D */
+  background: var(--color-clay-400);
+}
+.anna-feature-card[data-layout="horizontal"] {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+.anna-feature-card[data-layout="horizontal"] .anna-feature-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.anna-feature-card[data-size="mini"] {
+  padding: var(--space-5);
+  gap: var(--space-5);
+}
+
+.anna-feature-card__icon { flex-shrink: 0; }
+
+.anna-feature-card__icon--tinted {
+  background: var(--color-terracotta-100);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 500 9px/1.2 var(--font-family-base);
+  color: var(--color-neutral-900);
+  text-align: center;
+  padding: var(--space-2);
+}
+.anna-feature-card__icon--tinted[data-shape="square"] {
+  width: 80px; height: 80px;
+  border-radius: var(--radius-small);
+}
+.anna-feature-card__icon--tinted[data-shape="circle"] {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  padding: 0;
+}
+.anna-feature-card__icon--freestanding {
+  font-size: 44px;
+  line-height: 1;
+  display: inline-block;
+}
+
+.anna-feature-card__title {
+  /* SemiBold 600 across the board (per spec'd weights for card titles) */
+  font: 600 20px / 1.3 var(--font-family-base);
+  letter-spacing: var(--letter-spacing-heading);
+  margin: 0;
+  color: var(--color-neutral-900);
+}
+.anna-feature-card[data-size="mini"] .anna-feature-card__title {
+  font-size: 16px;
+  /* SemiBold preserved — no override (was Bold 700 in v1) */
+}
+.anna-feature-card__text {
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+  margin: 0;
+  color: var(--color-neutral-600);
+}
+.anna-feature-card[data-size="mini"] .anna-feature-card__text {
+  font-size: 14px;
+}
+
+.anna-feature-card__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: var(--space-4);
+  text-decoration: none;
+  color: var(--color-neutral-900);
+  font: 600 16px / 1 var(--font-family-base);
+  letter-spacing: var(--letter-spacing-body);
+  gap: var(--space-4);
+}
+.anna-feature-card__link-arrow {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.anna-feature-card__link-arrow svg { width: 14px; height: 14px; }
+
+/* Preview chrome ------------------------------------------------------- */
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-900);
+}
+.page-header {
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+  padding: var(--space-10) var(--space-20);
+  text-align: center;
+}
+.page-header h1 {
+  font: var(--font-h2-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  margin: 0;
+  color: var(--color-white);
+}
+.page-header p {
+  font: var(--font-paragraph-default);
+  color: var(--color-neutral-300);
+  margin: var(--space-2) 0 0;
+}
+.changes-list {
+  background: var(--color-emerald-50);
+  padding: var(--space-6) var(--space-20);
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+}
+.changes-list h3 {
+  margin: 0 0 var(--space-3);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-heading);
+}
+.changes-list ul { margin: 0; padding-left: var(--space-5); }
+.changes-list li + li { margin-top: var(--space-1); }
+.variant-section {
+  background: var(--color-white);
+  margin-top: var(--space-8);
+}
+.variant-label {
+  background: var(--color-neutral-50);
+  padding: var(--space-4) var(--space-20);
+  font: var(--font-paragraph-small);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-neutral-600);
+  border-top: 1px solid var(--color-neutral-200);
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+
+/* =====================================================================
+   Mobile (below 1024px)
+   ===================================================================== */
+@media (max-width: 1023px) {
+/* MOBILE: viewport flag drives mobile rendering inside the preview frame */
+.anna-feature-grid[data-columns] .anna-feature-grid__cards {
+  grid-template-columns: 1fr;
+}
+.anna-feature-grid .anna-feature-grid__title[data-size="display"] { font: var(--font-display-mobile); }
+.anna-feature-grid .anna-feature-grid__title[data-size="h1"] { font: var(--font-h1-mobile); }
+.anna-feature-grid .anna-feature-grid__title[data-size="h2"] { font: var(--font-h2-mobile); }
+/* Horizontal-scroll carousel: cards bleed off the right edge */
+.anna-feature-grid[data-mobile="scroll"] .anna-feature-grid__cards {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: var(--space-4);
+  margin: 0 calc(var(--space-6) * -1);
+  padding: 0 var(--space-6);
+  scroll-padding-left: var(--space-6);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.anna-feature-grid[data-mobile="scroll"] .anna-feature-grid__cards::-webkit-scrollbar {
+  display: none;
+}
+.anna-feature-grid[data-mobile="scroll"] .anna-feature-card {
+  flex-shrink: 0;
+  width: 270px;
+  scroll-snap-align: start;
+}
+/* Mobile horizontal cards (Variant C): switch back to stacked layout */
+.anna-feature-grid .anna-feature-card[data-layout="horizontal"] {
+  flex-direction: column;
+  gap: var(--space-4);
+}
+}
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>FeatureGrid — block v2</h1>
+  <p>4 fixes from feedback: mobile carousel, font weights, mobile horizontal → stack, lorem ipsum</p>
+</header>
+
+<section class="changes-list">
+  <h3>Changes from v1</h3>
+  <ul>
+    <li><strong>Variant A mobile:</strong> now a horizontal-scroll carousel — cards are 270px wide with the next card peeking ~30px from the right edge. Swipe-snap on each card.</li>
+    <li><strong>Variant B:</strong> section title changed from Display (ExtraBold 800, 56px) to H1 (Bold 700, 48px). Mini card titles changed from Bold (700) to SemiBold (600).</li>
+    <li><strong>Variant C mobile:</strong> horizontal cards now stack icon-on-top when mobile flag is set.</li>
+    <li><strong>Variant D:</strong> copy replaced with lorem ipsum throughout.</li>
+    <li>Added <code>data-mobile="stack|scroll"</code> attribute on the grid to control mobile behaviour per variant.</li>
+  </ul>
+</section>
+
+<!-- ====================================================================
+     VARIANT A — 3-up bordered cards with link CTA (Image 1)
+     ==================================================================== -->
+<div class="variant-label">Variant A — 3-up bordered, square tinted icon, link CTA</div>
+<div class="variant-section">
+  <div class="anna-feature-grid" data-columns="3" data-mobile="scroll" style="padding-top: var(--space-16); padding-bottom: var(--space-16);">
+    <div class="anna-feature-grid__heading">
+      <h2 class="anna-feature-grid__title" data-size="h2">Lorem ipsum dolor sit amet, consectetur adipiscing elit</h2>
+    </div>
+    <div class="anna-feature-grid__cards">
+      <article class="anna-feature-card" data-style="bordered">
+        <div class="anna-feature-card__icon anna-feature-card__icon--tinted" data-shape="square">3D Icon with transparent background goes here</div>
+        <h3 class="anna-feature-card__title">Lorem ipsum dolor sit amet</h3>
+        <p class="anna-feature-card__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <a class="anna-feature-card__link" href="#">
+          <span>Lorem ipsum dolor sit amet</span>
+          <span class="anna-feature-card__link-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </a>
+      </article>
+      <article class="anna-feature-card" data-style="bordered">
+        <div class="anna-feature-card__icon anna-feature-card__icon--tinted" data-shape="square">3D Icon with transparent background goes here</div>
+        <h3 class="anna-feature-card__title">Lorem ipsum dolor sit amet</h3>
+        <p class="anna-feature-card__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <a class="anna-feature-card__link" href="#">
+          <span>Lorem ipsum dolor sit amet</span>
+          <span class="anna-feature-card__link-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </a>
+      </article>
+      <article class="anna-feature-card" data-style="bordered">
+        <div class="anna-feature-card__icon anna-feature-card__icon--tinted" data-shape="square">3D Icon with transparent background goes here</div>
+        <h3 class="anna-feature-card__title">Lorem ipsum dolor sit amet</h3>
+        <p class="anna-feature-card__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <a class="anna-feature-card__link" href="#">
+          <span>Lorem ipsum dolor sit amet</span>
+          <span class="anna-feature-card__link-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </a>
+      </article>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ====================================================================
+     VARIANT B — 4-up bordered mini cards (Image 2)
+     Section title H1 (Bold 700). Card titles SemiBold (600).
+     ==================================================================== -->
+<div class="variant-label">Variant B — 4-up bordered, mini cards, circle tinted icon</div>
+<div class="variant-section">
+  <div class="anna-feature-grid" data-columns="4" style="padding-top: var(--space-16); padding-bottom: var(--space-16);">
+    <div class="anna-feature-grid__heading">
+      <h2 class="anna-feature-grid__title" data-size="h1">Lorem ipsum dolor sit amet, consectetur adipiscing</h2>
+    </div>
+    <div class="anna-feature-grid__cards">
+      <article class="anna-feature-card" data-style="bordered" data-size="mini">
+        <div class="anna-feature-card__icon anna-feature-card__icon--tinted" data-shape="circle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h3 class="anna-feature-card__title">The most inspiring feature</h3>
+        <p class="anna-feature-card__text">Tortor interdum condimentum nunc molestie quam lectus euismod pulvinar.</p>
+      </article>
+      <article class="anna-feature-card" data-style="bordered" data-size="mini">
+        <div class="anna-feature-card__icon anna-feature-card__icon--tinted" data-shape="circle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h3 class="anna-feature-card__title">The most inspiring feature</h3>
+        <p class="anna-feature-card__text">Tortor interdum condimentum nunc molestie quam lectus euismod pulvinar.</p>
+      </article>
+      <article class="anna-feature-card" data-style="bordered" data-size="mini">
+        <div class="anna-feature-card__icon anna-feature-card__icon--tinted" data-shape="circle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h3 class="anna-feature-card__title">The most inspiring feature</h3>
+        <p class="anna-feature-card__text">Tortor interdum condimentum nunc molestie quam lectus euismod pulvinar.</p>
+      </article>
+      <article class="anna-feature-card" data-style="bordered" data-size="mini">
+        <div class="anna-feature-card__icon anna-feature-card__icon--tinted" data-shape="circle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h3 class="anna-feature-card__title">The most inspiring feature</h3>
+        <p class="anna-feature-card__text">Tortor interdum condimentum nunc molestie quam lectus euismod pulvinar.</p>
+      </article>
+      <article class="anna-feature-card" data-style="bordered" data-size="mini">
+        <div class="anna-feature-card__icon anna-feature-card__icon--tinted" data-shape="circle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h3 class="anna-feature-card__title">The most inspiring feature</h3>
+        <p class="anna-feature-card__text">Tortor interdum condimentum nunc molestie quam lectus euismod pulvinar.</p>
+      </article>
+      <article class="anna-feature-card" data-style="bordered" data-size="mini">
+        <div class="anna-feature-card__icon anna-feature-card__icon--tinted" data-shape="circle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h3 class="anna-feature-card__title">The most inspiring feature</h3>
+        <p class="anna-feature-card__text">Tortor interdum condimentum nunc molestie quam lectus euismod pulvinar.</p>
+      </article>
+      <article class="anna-feature-card" data-style="bordered" data-size="mini">
+        <div class="anna-feature-card__icon anna-feature-card__icon--tinted" data-shape="circle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h3 class="anna-feature-card__title">The most inspiring feature</h3>
+        <p class="anna-feature-card__text">Tortor interdum condimentum nunc molestie quam lectus euismod pulvinar.</p>
+      </article>
+      <article class="anna-feature-card" data-style="bordered" data-size="mini">
+        <div class="anna-feature-card__icon anna-feature-card__icon--tinted" data-shape="circle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h3 class="anna-feature-card__title">The most inspiring feature</h3>
+        <p class="anna-feature-card__text">Tortor interdum condimentum nunc molestie quam lectus euismod pulvinar.</p>
+      </article>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ====================================================================
+     VARIANT C — 2-up filled horizontal cards (Image 3)
+     ==================================================================== -->
+<div class="variant-label">Variant C — 2-up filled, horizontal layout, freestanding icon</div>
+<div class="variant-section">
+  <div class="anna-feature-grid" data-columns="2" style="padding-top: var(--space-16); padding-bottom: var(--space-16);">
+    <div class="anna-feature-grid__heading">
+      <h2 class="anna-feature-grid__title" data-size="display">Lorem ipsum dolor sit amet, consectetur adipiscing</h2>
+    </div>
+    <div class="anna-feature-grid__cards">
+      <article class="anna-feature-card" data-style="filled" data-layout="horizontal">
+        <span class="anna-feature-card__icon anna-feature-card__icon--freestanding">🪙</span>
+        <div class="anna-feature-card__body">
+          <h3 class="anna-feature-card__title">The most inspiring feature</h3>
+          <p class="anna-feature-card__text">Tortor interdum condimentum nunc molestie quam lectus.</p>
+        </div>
+      </article>
+      <article class="anna-feature-card" data-style="filled" data-layout="horizontal">
+        <span class="anna-feature-card__icon anna-feature-card__icon--freestanding">🪙</span>
+        <div class="anna-feature-card__body">
+          <h3 class="anna-feature-card__title">The most inspiring feature</h3>
+          <p class="anna-feature-card__text">Tortor interdum condimentum nunc molestie quam lectus.</p>
+        </div>
+      </article>
+      <article class="anna-feature-card" data-style="filled" data-layout="horizontal">
+        <span class="anna-feature-card__icon anna-feature-card__icon--freestanding">🪙</span>
+        <div class="anna-feature-card__body">
+          <h3 class="anna-feature-card__title">The most inspiring feature</h3>
+          <p class="anna-feature-card__text">Tortor interdum condimentum nunc molestie quam lectus.</p>
+        </div>
+      </article>
+      <article class="anna-feature-card" data-style="filled" data-layout="horizontal">
+        <span class="anna-feature-card__icon anna-feature-card__icon--freestanding">🪙</span>
+        <div class="anna-feature-card__body">
+          <h3 class="anna-feature-card__title">The most inspiring feature</h3>
+          <p class="anna-feature-card__text">Tortor interdum condimentum nunc molestie quam lectus.</p>
+        </div>
+      </article>
+      <article class="anna-feature-card" data-style="filled" data-layout="horizontal">
+        <span class="anna-feature-card__icon anna-feature-card__icon--freestanding">🪙</span>
+        <div class="anna-feature-card__body">
+          <h3 class="anna-feature-card__title">The most inspiring feature</h3>
+          <p class="anna-feature-card__text">Tortor interdum condimentum nunc molestie quam lectus.</p>
+        </div>
+      </article>
+      <article class="anna-feature-card" data-style="filled" data-layout="horizontal">
+        <span class="anna-feature-card__icon anna-feature-card__icon--freestanding">🪙</span>
+        <div class="anna-feature-card__body">
+          <h3 class="anna-feature-card__title">The most inspiring feature</h3>
+          <p class="anna-feature-card__text">Tortor interdum condimentum nunc molestie quam lectus.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ====================================================================
+     VARIANT D — 3-up filled cards with subtitle (Image 4)
+     Lorem ipsum copy throughout.
+     ==================================================================== -->
+<div class="variant-label">Variant D — 3-up filled, freestanding icon, subtitle</div>
+<div class="variant-section">
+  <div class="anna-feature-grid" data-columns="3" style="padding-top: var(--space-20); padding-bottom: var(--space-20);">
+    <div class="anna-feature-grid__heading">
+      <h2 class="anna-feature-grid__title" data-size="display">Lorem ipsum dolor sit amet, consectetur adipiscing</h2>
+      <p class="anna-feature-grid__subtitle">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    </div>
+    <div class="anna-feature-grid__cards">
+      <article class="anna-feature-card" data-style="filled">
+        <span class="anna-feature-card__icon anna-feature-card__icon--freestanding">🪙</span>
+        <h3 class="anna-feature-card__title">Lorem ipsum dolor sit amet</h3>
+        <p class="anna-feature-card__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </article>
+      <article class="anna-feature-card" data-style="filled">
+        <span class="anna-feature-card__icon anna-feature-card__icon--freestanding">📅</span>
+        <h3 class="anna-feature-card__title">Lorem ipsum dolor sit amet</h3>
+        <p class="anna-feature-card__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </article>
+      <article class="anna-feature-card" data-style="filled">
+        <span class="anna-feature-card__icon anna-feature-card__icon--freestanding">⚙️</span>
+        <h3 class="anna-feature-card__title">Lorem ipsum dolor sit amet</h3>
+        <p class="anna-feature-card__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </article>
+      <article class="anna-feature-card" data-style="filled">
+        <span class="anna-feature-card__icon anna-feature-card__icon--freestanding">📄</span>
+        <h3 class="anna-feature-card__title">Lorem ipsum dolor sit amet</h3>
+        <p class="anna-feature-card__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </article>
+      <article class="anna-feature-card" data-style="filled">
+        <span class="anna-feature-card__icon anna-feature-card__icon--freestanding">🔍</span>
+        <h3 class="anna-feature-card__title">Lorem ipsum dolor sit amet</h3>
+        <p class="anna-feature-card__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </article>
+      <article class="anna-feature-card" data-style="filled">
+        <span class="anna-feature-card__icon anna-feature-card__icon--freestanding">👛</span>
+        <h3 class="anna-feature-card__title">Lorem ipsum dolor sit amet</h3>
+        <p class="anna-feature-card__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+      </article>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

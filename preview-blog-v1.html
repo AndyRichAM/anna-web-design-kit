@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ANNA — Blog Block (preview v1)</title>
+<style>
+
+/* =============================================================
+   CHANGELOG
+   v1 — initial preview of the Blog block.
+        A horizontal carousel of article cards that bleeds off the
+        right viewport edge. Left edge anchors to the standard 76px
+        layout-edge-padding; right edge intentionally open so the
+        next card "peeks in" suggesting more content.
+        
+        The Blog block is the ONLY block in the system that breaks
+        the symmetric 76px edge-padding rule. The right-side bleed
+        is what makes the carousel read as a carousel (and not as a
+        bounded grid). Don't copy this pattern to other blocks
+        without good reason.
+        
+        Heading centred above the carousel (anchored to page max-width,
+        not to the carousel start). Navigation arrows below, anchored
+        to the same 76px line as the first card.
+        
+        Each card: image + article-type tag + title + meta.
+   ============================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --color-white: #FFFFFF;
+  --color-neutral-100: #F1EFEF;
+  --color-neutral-200: #D5D0CF;
+  --color-neutral-300: #B9B1B0;
+  --color-neutral-500: #817574;
+  --color-neutral-600: #736664;
+  --color-neutral-900: #270E0B;
+  --color-terracotta-200: #F0C9C4;
+  --color-terracotta-500: #CD4A39;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  --radius-default: 20px;
+
+  --layout-max-width: 1440px;
+  --layout-edge-padding: 76px;
+
+  --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --letter-spacing-heading: -0.025em;
+  --letter-spacing-body: -0.01em;
+
+  --font-h1-desktop: 700 48px/1.1 var(--font-family-base);
+  --font-h4-desktop: 600 22px/1.25 var(--font-family-base);
+  --font-paragraph-default: 400 16px/1.5 var(--font-family-base);
+  --font-paragraph-small: 400 14px/1.4 var(--font-family-base);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background: var(--color-white);
+  color: var(--color-neutral-900);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+/* =============================================================
+   BLOG BLOCK
+   ============================================================= */
+
+.anna-blog {
+  /* No horizontal padding at section level — handled per-child so
+     the carousel can bleed off the right edge while the header and
+     nav stay constrained. */
+  padding: var(--layout-block-padding) 0;
+  background: var(--color-white);
+}
+
+/* Header and nav share the same constrained-width container so the
+   heading reads as centred on the page (not on the carousel). */
+.anna-blog__header-wrap,
+.anna-blog__nav-wrap {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 0 var(--layout-edge-padding);
+}
+
+.anna-blog__title {
+  font: var(--font-h1-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  text-align: center;
+  margin: 0 0 var(--space-16);
+  color: var(--color-neutral-900);
+  text-wrap: balance;
+}
+
+/* The carousel sits OUTSIDE the max-width container so it can bleed
+   past the right viewport edge. Left padding anchors the first card
+   to the 76px line. */
+.anna-blog__carousel {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-left: var(--layout-edge-padding);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+}
+.anna-blog__carousel::-webkit-scrollbar {
+  display: none; /* Safari / Chrome */
+}
+
+.anna-blog__track {
+  display: inline-flex;
+  gap: var(--space-6);
+  /* Padding-right on the track gives the last card breathing room
+     when the user scrolls to the end. Matches the layout edge-padding. */
+  padding-right: var(--layout-edge-padding);
+}
+
+.anna-blog__card {
+  flex: 0 0 380px;
+  background: var(--color-white);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-default);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.anna-blog__card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(39, 14, 11, 0.08);
+}
+
+.anna-blog__card-image {
+  width: 100%;
+  aspect-ratio: 1.5 / 1;
+  background: var(--color-neutral-100);
+  background-size: cover;
+  background-position: center;
+}
+
+.anna-blog__card-body {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex-grow: 1;
+}
+
+.anna-blog__card-type {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-terracotta-500);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+.anna-blog__card-title {
+  font: var(--font-h4-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-neutral-900);
+  margin: 0;
+  /* Limit to ~2 lines so cards stay even */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.anna-blog__card-meta {
+  font: var(--font-paragraph-small);
+  color: var(--color-neutral-500);
+  margin: var(--space-3) 0 0;
+  margin-top: auto; /* push meta to bottom of card */
+  padding-top: var(--space-3);
+}
+
+/* Nav arrows ------------------------------------------------------ */
+.anna-blog__nav-wrap {
+  margin-top: var(--space-8);
+}
+
+.anna-blog__nav {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+.anna-blog__nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--color-terracotta-500);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background-color 150ms ease;
+}
+.anna-blog__nav-btn:hover:not(:disabled) {
+  background: var(--color-terracotta-200);
+}
+.anna-blog__nav-btn:disabled {
+  color: var(--color-neutral-300);
+  cursor: not-allowed;
+}
+.anna-blog__nav-btn svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* Mobile ---------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .anna-blog__title {
+    font-size: 32px;
+  }
+  .anna-blog__card {
+    flex: 0 0 280px;
+  }
+}
+
+/* =============================================================
+   PREVIEW SCAFFOLDING (NOT PART OF THE BLOCK)
+   ============================================================= */
+.preview-frame {
+  background: #F1EFEF;
+  padding: var(--space-10);
+  min-height: 100vh;
+}
+.preview-canvas {
+  background: var(--color-white);
+  border-radius: 4px;
+  margin-bottom: var(--space-8);
+  overflow: hidden;
+}
+.preview-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-neutral-600);
+  margin-bottom: var(--space-3);
+}
+.preview-notes {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6);
+  font: var(--font-paragraph-default);
+  color: var(--color-neutral-600);
+  line-height: 1.6;
+}
+.preview-notes h3 {
+  color: var(--color-neutral-900);
+  font-size: 18px;
+  margin: var(--space-6) 0 var(--space-3);
+}
+.preview-notes code {
+  background: #E8E2E0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="preview-frame">
+
+  <div class="preview-label">Blog Block — production block</div>
+  <div class="preview-canvas">
+
+    <section class="anna-blog">
+
+      <div class="anna-blog__header-wrap">
+        <h2 class="anna-blog__title">Read the latest updates</h2>
+      </div>
+
+      <div class="anna-blog__carousel">
+        <div class="anna-blog__track">
+
+          <a class="anna-blog__card" href="#">
+            <div class="anna-blog__card-image" style="background: linear-gradient(135deg, #E8E2DD 0%, #B9A99B 100%);"></div>
+            <div class="anna-blog__card-body">
+              <span class="anna-blog__card-type">Tax tips</span>
+              <h3 class="anna-blog__card-title">How to register for VAT when you cross the £90k threshold</h3>
+              <p class="anna-blog__card-meta">Oct 19, 2025 &nbsp;·&nbsp; 5 min read</p>
+            </div>
+          </a>
+
+          <a class="anna-blog__card" href="#">
+            <div class="anna-blog__card-image" style="background: linear-gradient(135deg, #D5D0CF 0%, #9D9392 100%);"></div>
+            <div class="anna-blog__card-body">
+              <span class="anna-blog__card-type">Business banking</span>
+              <h3 class="anna-blog__card-title">Sole trader vs limited company in 2025: which one's right for you</h3>
+              <p class="anna-blog__card-meta">Oct 14, 2025 &nbsp;·&nbsp; 7 min read</p>
+            </div>
+          </a>
+
+          <a class="anna-blog__card" href="#">
+            <div class="anna-blog__card-image" style="background: linear-gradient(135deg, #594A48 0%, #270E0B 100%);"></div>
+            <div class="anna-blog__card-body">
+              <span class="anna-blog__card-type">MTD</span>
+              <h3 class="anna-blog__card-title">Making Tax Digital for ITSA: what's actually changing in April 2026</h3>
+              <p class="anna-blog__card-meta">Oct 7, 2025 &nbsp;·&nbsp; 4 min read</p>
+            </div>
+          </a>
+
+          <a class="anna-blog__card" href="#">
+            <div class="anna-blog__card-image" style="background: linear-gradient(135deg, #F5DBD7 0%, #DC8074 100%);"></div>
+            <div class="anna-blog__card-body">
+              <span class="anna-blog__card-type">Self Assessment</span>
+              <h3 class="anna-blog__card-title">Five expenses freelancers always forget to claim</h3>
+              <p class="anna-blog__card-meta">Oct 1, 2025 &nbsp;·&nbsp; 6 min read</p>
+            </div>
+          </a>
+
+          <a class="anna-blog__card" href="#">
+            <div class="anna-blog__card-image" style="background: linear-gradient(135deg, #CCE7DF 0%, #4DAA90 100%);"></div>
+            <div class="anna-blog__card-body">
+              <span class="anna-blog__card-type">Auto Accountant</span>
+              <h3 class="anna-blog__card-title">How Auto Accountant prepares your year-end while you sleep</h3>
+              <p class="anna-blog__card-meta">Sep 25, 2025 &nbsp;·&nbsp; 5 min read</p>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <div class="anna-blog__nav-wrap">
+        <nav class="anna-blog__nav" aria-label="Article carousel navigation">
+          <button class="anna-blog__nav-btn" aria-label="Previous articles" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"/>
+              <polyline points="12 19 5 12 12 5"/>
+            </svg>
+          </button>
+          <button class="anna-blog__nav-btn" aria-label="Next articles">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="preview-notes">
+
+    <h3>What this block is</h3>
+    <p>Blog block — a horizontal carousel of article cards. The standard "recent articles" pattern. Used to surface blog posts on landing pages, product pages, and the blog index.</p>
+
+    <h3>The right-bleed pattern</h3>
+    <p>The Blog block is the ONLY block in the system that breaks the symmetric 76px edge-padding rule. The left edge of the first card sits at <code>--layout-edge-padding</code> from the viewport (76px). The right edge has zero padding — cards continue past the viewport so the next one "peeks in", suggesting more content. The whole effect signals "there's more, scroll to see it."</p>
+    <p>The track is natively scrollable (touch + trackpad + mouse wheel), and arrows at the bottom-left advance/retreat one card-width at a time. The horizontal scrollbar is hidden visually but scrolling still works.</p>
+
+    <h3>Card structure</h3>
+    <p>Each card is 380px wide with a 20px border-radius and a 1px neutral-200 border. Top half is an image at 1.5:1 aspect ratio. Body has three text rows: an "article type" tag in <code>terracotta-500</code> (14px Semibold), a 22px Semibold title (clamped to 2 lines so cards stay even), and a meta line (date · read time) in <code>neutral-500</code>. Hover lifts the card 2px and adds a soft shadow.</p>
+
+    <h3>Heading</h3>
+    <p>Centred above the carousel. Anchored to <code>--layout-max-width</code> with the standard edge-padding, so it visually centres on the page — not on the carousel's left-aligned start. This means at wider viewports the heading and the first card are deliberately not vertically aligned; the heading sits above the centre of the cards, the first card sits anchored to the 76px edge.</p>
+
+    <h3>Nav arrows</h3>
+    <p>Bottom-left, anchored to the same 76px line as the first card. Terracotta-500 for active, neutral-300 for disabled (use <code>disabled</code> attribute when at carousel boundary). 44×44px hit area, 28px icon. Cards are natively scrollable, so arrows are an enhancement — not the only way to navigate.</p>
+
+    <h3>Where it goes</h3>
+    <p>White zone only. The article images carry their own colours; a coloured zone would muddy the card borders and meta text.</p>
+
+  </div>
+
+</div>
+
+</body>
+</html>

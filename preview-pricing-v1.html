@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ANNA — Pricing Block (preview v1)</title>
+<style>
+
+/* =============================================================
+   CHANGELOG
+   v1 — initial preview of the Pricing block.
+        Three base-plan cards (Pay As You Go / Business / Big Business)
+        plus a "+Taxes add-on" card to the right, separated by a dark
+        circular "+" connector that signals the add-on combines with
+        any base plan rather than replacing them.
+
+        Three card variants:
+          - Standard: thin neutral-200 border, secondary CTA
+          - Popular: 2px terracotta-500 border + "Most Popular" badge
+                     + primary (Dark Terracotta filled) CTA
+          - Add-on:  emerald-50 background, emerald-200 border,
+                     emerald-500 checkmarks, secondary CTA
+
+        Header is a two-column layout: H1 heading on the left, intro
+        paragraph on the right, both top-aligned. Different from the
+        centred or fully-left headers used elsewhere — works here
+        because the heading reads as a column-header for the
+        narrower cards row beneath it.
+
+        Compare link sits bottom-left, anchored to the same edge as
+        the heading.
+
+        PALETTE EXCEPTION — like Pros and Cons, this block deliberately
+        mixes terracotta and emerald within its own bounds because
+        the contrast IS the structural signal (terracotta for base
+        plans you pick between; emerald for an add-on you bolt on).
+        The "+" connector reinforces it visually. Don't generalise.
+
+        Zone placement: WHITE ONLY. Pink cards would lose contrast
+        on a terracotta zone; emerald add-on would clash on either
+        coloured zone.
+   v2 — Internal card spacing loosened to match the Figma source.
+        Card padding 24px → 32px; vertical gap between sections 16px → 24px;
+        features list gap 16px → 20px; CTA vertical padding 12px → 16px.
+        Divider's own margin removed — it's now governed by the parent
+        flex column's gap so spacing is consistent above and below.
+        Net effect: each card feels noticeably airier, prices and CTAs
+        sit further apart from the surrounding content.
+   v3 — Two fixes:
+        (a) Price typography now uses the H2 token (34px Semibold 600)
+            rather than a one-off 40px Bold 700. Aligns with the system's
+            type scale instead of inventing a new size.
+        (b) Price-row layout switched from inline (price + suffix
+            side-by-side, wrapping independently) to stacked column
+            (price on top, suffix below, always). Inline only fits in
+            a quarter-width card at the maximum 1440px viewport; below
+            that, some cards wrap and others don't, breaking row
+            heights. Stacking guarantees every card has the same price
+            block height at every viewport, regardless of suffix length.
+   ============================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --color-white: #FFFFFF;
+  --color-neutral-100: #F1EFEF;
+  --color-neutral-200: #D5D0CF;
+  --color-neutral-300: #B9B1B0;
+  --color-neutral-500: #817574;
+  --color-neutral-600: #736664;
+  --color-neutral-700: #594A48;
+  --color-neutral-900: #270E0B;
+  --color-terracotta-100: #F5DBD7;
+  --color-terracotta-500: #CD4A39;
+  --color-emerald-50: #E5F3EF;
+  --color-emerald-200: #B2DBCF;
+  --color-emerald-500: #008660;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  --radius-default: 20px;
+  --radius-small: 16px;
+  --radius-pill: 999px;
+
+  --layout-max-width: 1440px;
+  --layout-edge-padding: 76px;
+
+  --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --letter-spacing-heading: -0.025em;
+  --letter-spacing-body: -0.01em;
+
+  --font-h1-desktop: 700 48px/1.1 var(--font-family-base);
+  --font-h2-desktop: 600 34px/1.15 var(--font-family-base);
+  --font-h4-desktop: 600 22px/1.25 var(--font-family-base);
+  --font-paragraph-default: 400 16px/1.5 var(--font-family-base);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background: var(--color-white);
+  color: var(--color-neutral-900);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+/* =============================================================
+   PRICING BLOCK
+   ============================================================= */
+
+.anna-pricing {
+  padding: var(--layout-block-padding) 0;
+  background: var(--color-white);
+}
+
+.anna-pricing__inner {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 0 var(--layout-edge-padding);
+}
+
+/* ----------- Header (heading + intro side-by-side) ----------- */
+.anna-pricing__header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12);
+  align-items: start;
+  margin-bottom: var(--space-16);
+}
+
+.anna-pricing__title {
+  font: var(--font-h1-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-neutral-900);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.anna-pricing__intro {
+  font: var(--font-paragraph-default);
+  color: var(--color-neutral-900);
+  margin: 0;
+  /* Visually align the first line of the intro with the heading top */
+  padding-top: var(--space-2);
+}
+
+/* ----------- Cards row ----------- */
+/* Grid: 3 base-plan cards | + connector (auto) | 1 add-on card.
+   Using grid-template-columns with `auto` for the connector lets it
+   take only the width it needs and keeps the four cards at consistent
+   widths across viewports. */
+.anna-pricing__cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto 1fr;
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+/* The + connector — dark filled circle with a white plus inside */
+.anna-pricing__plus {
+  align-self: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.anna-pricing__plus svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ----------- Card base ----------- */
+.anna-pricing__card {
+  background: var(--color-white);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-default);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Popular variant — thick terracotta border */
+.anna-pricing__card--popular {
+  border: 2px solid var(--color-terracotta-500);
+  /* Negative margin compensates for the extra 1px of border so the
+     card body stays the same internal size as its neighbours */
+  margin: -1px;
+}
+
+/* Add-on variant — emerald palette */
+.anna-pricing__card--addon {
+  background: var(--color-emerald-50);
+  border-color: var(--color-emerald-200);
+}
+
+/* Card head — plan name + optional badge */
+.anna-pricing__card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  min-height: 32px; /* keeps height consistent whether or not a badge is present */
+}
+
+.anna-pricing__card-name {
+  font: var(--font-h4-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-terracotta-500);
+  margin: 0;
+}
+
+.anna-pricing__card--addon .anna-pricing__card-name {
+  color: var(--color-emerald-500);
+}
+
+.anna-pricing__badge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-terracotta-100);
+  color: var(--color-neutral-900);
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Price row — price on top, suffix below. Stacked rather than inline
+   because the longest suffix ("Pay for what you use") + price doesn't
+   fit inline in a quarter-width card at any viewport narrower than the
+   1440px max. Stacking keeps card heights consistent across all cards
+   at every viewport, no matter what suffix length the author writes. */
+.anna-pricing__price-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.anna-pricing__price {
+  font: var(--font-h2-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-neutral-900);
+  margin: 0;
+}
+
+.anna-pricing__price-suffix {
+  font-size: 13px;
+  color: var(--color-neutral-600);
+}
+
+/* Description */
+.anna-pricing__card-description {
+  font: var(--font-paragraph-default);
+  color: var(--color-neutral-900);
+  margin: 0;
+}
+
+/* Divider line between description and features */
+.anna-pricing__divider {
+  border: none;
+  border-top: 1px solid var(--color-neutral-200);
+  margin: 0;
+}
+.anna-pricing__card--addon .anna-pricing__divider {
+  border-top-color: var(--color-emerald-200);
+}
+
+/* Features list */
+.anna-pricing__features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.anna-pricing__features li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font: var(--font-paragraph-default);
+  color: var(--color-neutral-900);
+}
+
+.anna-pricing__check {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-terracotta-500);
+  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.anna-pricing__check svg {
+  width: 14px;
+  height: 14px;
+}
+.anna-pricing__card--addon .anna-pricing__check {
+  background: var(--color-emerald-500);
+}
+
+/* CTA button — secondary by default, primary on the popular card */
+.anna-pricing__cta {
+  margin-top: auto; /* push to bottom regardless of content length above */
+  background: var(--color-white);
+  color: var(--color-neutral-900);
+  border: 1.5px solid var(--color-neutral-900);
+  border-radius: var(--radius-pill);
+  padding: var(--space-4) var(--space-6);
+  font-family: var(--font-family-base);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-body);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.anna-pricing__cta:hover {
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+}
+.anna-pricing__card--popular .anna-pricing__cta {
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+}
+.anna-pricing__card--popular .anna-pricing__cta:hover {
+  background: var(--color-neutral-700);
+}
+
+/* ----------- Bottom compare link ----------- */
+.anna-pricing__compare {
+  margin-top: var(--space-10);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-neutral-900);
+  text-decoration: none;
+}
+.anna-pricing__compare svg {
+  width: 18px;
+  height: 18px;
+}
+.anna-pricing__compare:hover {
+  color: var(--color-terracotta-500);
+}
+
+/* ----------- Mobile ----------- */
+@media (max-width: 1023px) {
+  .anna-pricing__title {
+    font-size: 32px;
+  }
+  .anna-pricing__header {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .anna-pricing__cards {
+    grid-template-columns: 1fr;
+  }
+  .anna-pricing__plus {
+    justify-self: center;
+  }
+}
+
+/* =============================================================
+   PREVIEW SCAFFOLDING (NOT PART OF THE BLOCK)
+   ============================================================= */
+.preview-frame {
+  background: #F1EFEF;
+  padding: var(--space-10);
+  min-height: 100vh;
+}
+.preview-canvas {
+  background: var(--color-white);
+  border-radius: 4px;
+  margin-bottom: var(--space-8);
+  overflow: hidden;
+}
+.preview-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-neutral-600);
+  margin-bottom: var(--space-3);
+}
+.preview-notes {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6);
+  font: var(--font-paragraph-default);
+  color: var(--color-neutral-600);
+  line-height: 1.6;
+}
+.preview-notes h3 {
+  color: var(--color-neutral-900);
+  font-size: 18px;
+  margin: var(--space-6) 0 var(--space-3);
+}
+.preview-notes code {
+  background: #E8E2E0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="preview-frame">
+
+  <div class="preview-label">Pricing — production block</div>
+  <div class="preview-canvas">
+
+    <section class="anna-pricing">
+      <div class="anna-pricing__inner">
+
+        <!-- HEADER: 2-column heading + intro -->
+        <div class="anna-pricing__header">
+          <h2 class="anna-pricing__title">What you pay depends on your business</h2>
+          <p class="anna-pricing__intro">Our plans start at &pound;0 per month &ndash; you only pay for the services you use. Whatever your plan, if you don't use your account for a month, you don't pay the monthly fee for that month.</p>
+        </div>
+
+        <!-- CARDS -->
+        <div class="anna-pricing__cards">
+
+          <!-- 1. Pay As You Go (standard) -->
+          <article class="anna-pricing__card">
+            <div class="anna-pricing__card-head">
+              <h3 class="anna-pricing__card-name">Pay As You Go</h3>
+            </div>
+            <div class="anna-pricing__price-row">
+              <span class="anna-pricing__price">&pound;0</span>
+              <span class="anna-pricing__price-suffix">Pay for what you use</span>
+            </div>
+            <p class="anna-pricing__card-description">Basic account with no fees. Only pay for what you use.</p>
+            <hr class="anna-pricing__divider">
+            <ul class="anna-pricing__features">
+              <li>
+                <span class="anna-pricing__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                No monthly fee
+              </li>
+              <li>
+                <span class="anna-pricing__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Pay per transaction
+              </li>
+              <li>
+                <span class="anna-pricing__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                1 expense card
+              </li>
+            </ul>
+            <button class="anna-pricing__cta">Get started</button>
+          </article>
+
+          <!-- 2. Business (popular — thick border, primary CTA) -->
+          <article class="anna-pricing__card anna-pricing__card--popular">
+            <div class="anna-pricing__card-head">
+              <h3 class="anna-pricing__card-name">Business</h3>
+              <span class="anna-pricing__badge">Most Popular</span>
+            </div>
+            <div class="anna-pricing__price-row">
+              <span class="anna-pricing__price">&pound;22.90</span>
+              <span class="anna-pricing__price-suffix">per month+VAT</span>
+            </div>
+            <p class="anna-pricing__card-description">Business account with all the essentials to get growing.</p>
+            <hr class="anna-pricing__divider">
+            <ul class="anna-pricing__features">
+              <li>
+                <span class="anna-pricing__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                First month is free
+              </li>
+              <li>
+                <span class="anna-pricing__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                50 free local transfers
+              </li>
+              <li>
+                <span class="anna-pricing__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                5 expense cards
+              </li>
+            </ul>
+            <button class="anna-pricing__cta">Get started</button>
+          </article>
+
+          <!-- 3. Big Business (standard) -->
+          <article class="anna-pricing__card">
+            <div class="anna-pricing__card-head">
+              <h3 class="anna-pricing__card-name">Big Business</h3>
+            </div>
+            <div class="anna-pricing__price-row">
+              <span class="anna-pricing__price">&pound;59.90</span>
+              <span class="anna-pricing__price-suffix">per month+VAT</span>
+            </div>
+            <p class="anna-pricing__card-description">Unlimited account with everything you need.</p>
+            <hr class="anna-pricing__divider">
+            <ul class="anna-pricing__features">
+              <li>
+                <span class="anna-pricing__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                First month is free
+              </li>
+              <li>
+                <span class="anna-pricing__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Unlimited local transfers
+              </li>
+              <li>
+                <span class="anna-pricing__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Unlimited expense cards
+              </li>
+            </ul>
+            <button class="anna-pricing__cta">Get started</button>
+          </article>
+
+          <!-- + connector — signals the add-on bolts onto any base plan -->
+          <div class="anna-pricing__plus" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </div>
+
+          <!-- 4. +Taxes add-on (emerald) -->
+          <article class="anna-pricing__card anna-pricing__card--addon">
+            <div class="anna-pricing__card-head">
+              <h3 class="anna-pricing__card-name">+Taxes add-on</h3>
+            </div>
+            <div class="anna-pricing__price-row">
+              <span class="anna-pricing__price">&pound;29.00</span>
+              <span class="anna-pricing__price-suffix">per month+VAT</span>
+            </div>
+            <p class="anna-pricing__card-description">Bookkeeping, corporation tax, VAT and payroll all sorted.</p>
+            <hr class="anna-pricing__divider">
+            <ul class="anna-pricing__features">
+              <li>
+                <span class="anna-pricing__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Tax calculation and filing
+              </li>
+              <li>
+                <span class="anna-pricing__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Auto-bookkeeping
+              </li>
+              <li>
+                <span class="anna-pricing__check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                Expert tax support
+              </li>
+            </ul>
+            <button class="anna-pricing__cta">Get started</button>
+          </article>
+
+        </div>
+
+        <!-- Compare link -->
+        <a href="#" class="anna-pricing__compare">
+          Compare our plans in more detail
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+
+      </div>
+    </section>
+
+  </div>
+
+  <div class="preview-notes">
+
+    <h3>What this block is</h3>
+    <p>Pricing — the conversion-stage block where users are deciding which plan to pick. Three base-plan cards in terracotta show the choice between accounts; one add-on card in emerald shows an upsell that bolts onto whichever base plan they pick. The "+" connector reinforces the visual logic.</p>
+
+    <h3>Three card variants</h3>
+    <p><strong>Standard</strong> (<code>.anna-pricing__card</code>) — thin neutral-200 border, secondary "Get started" CTA. Used for non-featured base plans.</p>
+    <p><strong>Popular</strong> (<code>.anna-pricing__card--popular</code>) — 2px terracotta-500 border, "Most Popular" badge in the card head, primary (Dark Terracotta filled) CTA. Use on exactly one card per pricing block — the one ANNA wants users to default to.</p>
+    <p><strong>Add-on</strong> (<code>.anna-pricing__card--addon</code>) — emerald-50 background, emerald-200 border, emerald-500 checkmarks. Sits to the right of the base plans, separated by the "+" connector.</p>
+
+    <h3>The palette exception</h3>
+    <p>This block deliberately mixes terracotta and emerald — same rationale as Pros and Cons. The two palettes encode two different <em>kinds</em> of card: a base plan (terracotta, pick one) vs an add-on (emerald, bolt on top). Without the palette split the add-on would visually flatten into the row of plans and the "pick one" semantics would be lost.</p>
+
+    <h3>The "+" connector</h3>
+    <p>48px dark filled circle with a white "+" inside, centred vertically between the rightmost base plan and the add-on card. Structurally meaningful — it's the visual signal that the add-on combines with any plan rather than competing with them. On mobile (cards stacked), the connector centres horizontally between Big Business and the add-on card.</p>
+
+    <h3>Header layout</h3>
+    <p>Two-column: H1 heading on the left, intro paragraph on the right, both top-aligned. The heading is intentionally H1 not Display — this isn't a hero block, so rule 14 applies. The intro paragraph has a small <code>padding-top</code> to optically align its first line with the heading's first line (the heading sits slightly higher visually because of its larger line-height).</p>
+
+    <h3>Authoring</h3>
+    <pre style="background: var(--color-neutral-900); color: var(--color-white); padding: 16px; border-radius: 12px; overflow-x: auto; font-size: 13px;">Title: What you pay depends on your business
+Intro: Our plans start at £0 per month...
+
+Plans:
+  - Name:        Pay As You Go
+    Variant:     standard
+    Price:       £0
+    Suffix:      Pay for what you use
+    Description: Basic account with no fees...
+    Features:    [No monthly fee, Pay per transaction, 1 expense card]
+    CTA:         Get started
+
+  - Name:        Business
+    Variant:     popular
+    Badge:       Most Popular
+    Price:       £22.90
+    Suffix:      per month+VAT
+    ...
+
+Add-on:
+  - Name:        +Taxes add-on
+    Variant:     addon
+    ...
+
+Compare link: Compare our plans in more detail</pre>
+    <p>Exactly one plan should be marked as <code>popular</code>. The add-on is optional — if there's no upsell to bolt on, drop it (and the "+" connector) and the layout falls back to a clean 3-column grid.</p>
+
+    <h3>Card heights</h3>
+    <p>All cards stretch to match the tallest one via <code>align-items: stretch</code> on the grid. The CTA uses <code>margin-top: auto</code> to pin to the bottom of the card regardless of how much content sits above. So if one card has a longer description, the other cards' CTAs stay visually aligned with it.</p>
+
+    <h3>Zone placement</h3>
+    <p>White zones only. On a terracotta zone the pink cards lose their colour distinction; on an emerald zone the add-on card flattens into the background.</p>
+
+  </div>
+
+</div>
+
+</body>
+</html>

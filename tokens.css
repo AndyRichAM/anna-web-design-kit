@@ -1,0 +1,294 @@
+/* =============================================================
+   ANNA Money — Otter 1.0 Design Tokens
+   The single source of truth for all design values.
+   Components reference these tokens by name, never raw values.
+   ============================================================= */
+
+/* -----------------------------------------------------------
+   FONT LOADING — Inter variable font (local assets)
+   These declarations load Inter once for any document that
+   imports tokens.css. Preview files may load Inter from a CDN
+   for convenience; production uses these local declarations.
+   ----------------------------------------------------------- */
+@font-face {
+  font-family: 'Inter';
+  src: url('assets/fonts/Inter-VariableFont.ttf') format('truetype-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('assets/fonts/Inter-Italic-VariableFont.ttf') format('truetype-variations');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* -----------------------------------------------------------
+     COLOUR — Neutral Palette
+     The workhorse palette. Neutral-900 is "Dark Terracotta" —
+     the default body copy colour, sub-nav background, and
+     footer background. Used wherever pure black would feel too
+     hard.
+     ----------------------------------------------------------- */
+  --color-neutral-50:  #F7F6F5;
+  --color-neutral-100: #F1EFEF;
+  --color-neutral-200: #D5D0CF;
+  --color-neutral-300: #B9B1B0;
+  --color-neutral-400: #9D9392;
+  --color-neutral-500: #817574;  /* Main */
+  --color-neutral-600: #736664;  /* Main */
+  --color-neutral-700: #594A48;
+  --color-neutral-800: #402E2C;
+  --color-neutral-900: #270E0B;  /* Dark Terracotta — default body copy */
+
+  /* -----------------------------------------------------------
+     COLOUR — Primary Terracotta
+     The brand's hero colour. Used for primary CTAs (the button
+     fill is Neutral-900 / Dark Terracotta, but Terracotta-500
+     is the heroic accent), headline highlights, illustrations,
+     and as the colored-section surface at Terracotta-50.
+     RULE: Terracotta only mixes with Terracotta + Neutral-900.
+     Never mix with Emerald.
+     ----------------------------------------------------------- */
+  --color-terracotta-50:  #FAEDEB;  /* "Terracotta Tint" — the only legal Terracotta colored-section background */
+  --color-terracotta-100: #F5DBD7;
+  --color-terracotta-200: #F0C9C4;
+  --color-terracotta-300: #E6A59C;
+  --color-terracotta-400: #DC8074;
+  --color-terracotta-500: #CD4A39;  /* "Terracotta" — accent, headline highlight */
+  --color-terracotta-600: #B33120;
+  --color-terracotta-700: #9A1706;
+  --color-terracotta-800: #800F00;
+  --color-terracotta-900: #670C00;
+
+  /* -----------------------------------------------------------
+     COLOUR — Primary Emerald
+     The secondary brand colour. Used for emphasis blocks,
+     contained-block backgrounds, and as the colored-section
+     surface at Emerald-50.
+     RULE: Emerald only mixes with Emerald + Neutral-900.
+     Never mix with Terracotta.
+     ----------------------------------------------------------- */
+  --color-emerald-50:  #E5F3EF;  /* "Emerald Tint" — the only legal Emerald colored-section background */
+  --color-emerald-100: #CCE7DF;
+  --color-emerald-200: #B2DBCF;
+  --color-emerald-300: #80C3B0;
+  --color-emerald-400: #4DAA90;
+  --color-emerald-500: #008660;  /* "Emerald" — the deeper-shade used inside Emerald-50 sections */
+  --color-emerald-600: #006D4E;
+  --color-emerald-700: #00533B;
+  --color-emerald-800: #003A2A;
+  --color-emerald-900: #002017;
+
+  /* -----------------------------------------------------------
+     COLOUR — Secondary Clay
+     A warm cream palette, used for filled cards on white sections
+     (e.g. FeatureGrid filled variants). Clay-400 is the canonical
+     fill shade. Sits alongside the neutrals — does not break the
+     "two palettes never mix" rule, since clay is treated as a
+     neutral surface, not a chromatic palette.
+     ----------------------------------------------------------- */
+  --color-clay-50:  #FEFEFD;
+  --color-clay-100: #FDFDFB;
+  --color-clay-200: #FDFCF9;
+  --color-clay-300: #FBFAF5;
+  --color-clay-400: #F9F8F1;  /* "Clay 400" — canonical filled-card surface */
+  --color-clay-500: #F7F5EB;
+  --color-clay-600: #DDDBD1;
+  --color-clay-700: #C4C2B8;
+  --color-clay-800: #AAA89E;
+  --color-clay-900: #918F85;
+
+  /* -----------------------------------------------------------
+     COLOUR — Illustration Terracotta
+     A coral-leaning red used EXCLUSIVELY for the ANNA logo and
+     for the brand's character / animal illustrations. This is
+     not part of the Terracotta palette — it sits separately
+     because it has a single, restricted purpose. NEVER use this
+     as a surface, button fill, text colour, or stroke. The only
+     places it appears are the logo wordmark and the illustrated
+     mascots when they are present.
+     ----------------------------------------------------------- */
+  --color-illustration-terracotta: #E9624E;
+
+  /* -----------------------------------------------------------
+     COLOUR — Generic
+     White and off-black. Off-black is fallback only — prefer
+     Neutral-900 (Dark Terracotta) for type whenever possible.
+     ----------------------------------------------------------- */
+  --color-white: #FFFFFF;
+  --color-black: #101010;  /* Use only when Neutral-900 cannot be */
+
+  /* -----------------------------------------------------------
+     COLOUR — Action (semantic, system feedback only)
+     Reserved for system states: success, warning, destructive.
+     Never decorative. Do not use these for general UI accent.
+     ----------------------------------------------------------- */
+  --color-success-50:  #F0FDF5;
+  --color-success-500: #22C55E;
+  --color-success-700: #15803D;
+
+  --color-warning-50:  #FFF8EB;
+  --color-warning-500: #FFA40B;
+  --color-warning-700: #A66B07;
+
+  --color-destructive-50:  #FFF5F5;
+  --color-destructive-500: #F14A4A;
+  --color-destructive-700: #B91C1C;
+
+  /* -----------------------------------------------------------
+     SEMANTIC ROLES
+     Use these in component code rather than raw palette refs,
+     so intent is clear and we can re-skin later.
+     ----------------------------------------------------------- */
+  --color-text-default:        var(--color-neutral-900);  /* Dark Terracotta — body copy */
+  --color-text-on-dark:        var(--color-white);
+  --color-text-muted:          var(--color-neutral-600);
+  --color-text-link:           var(--color-terracotta-500);
+
+  --color-surface-base:        var(--color-white);
+  --color-surface-clay:        var(--color-clay-400);  /* Filled cards on white sections */
+  --color-surface-terracotta:  var(--color-terracotta-50);
+  --color-surface-emerald:     var(--color-emerald-50);
+  --color-surface-footer:      var(--color-neutral-900);  /* Dark Terracotta — footer only */
+  --color-surface-subnav:      var(--color-neutral-900);  /* Dark Terracotta — sub-nav only */
+
+  --color-button-primary-bg:   var(--color-neutral-900);
+  --color-button-primary-fg:   var(--color-white);
+  --color-button-secondary-bg: transparent;
+  --color-button-secondary-fg: var(--color-neutral-900);
+  --color-button-secondary-stroke: var(--color-neutral-900);
+  --color-button-tertiary-bg:  var(--color-emerald-500);  /* Tertiary — emerald-block contexts only */
+  --color-button-tertiary-fg:  var(--color-white);
+
+  /* -----------------------------------------------------------
+     TYPOGRAPHY — Family
+     Inter only. Multiple weights per the Otter 1.0 scale.
+     ----------------------------------------------------------- */
+  --font-family-base: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --font-weight-regular:   400;
+  --font-weight-medium:    500;
+  --font-weight-semibold:  600;
+  --font-weight-bold:      700;
+  --font-weight-extrabold: 800;
+
+  /* -----------------------------------------------------------
+     TYPOGRAPHY — Desktop Scale
+     Tracking is -2.5% on headings, -1.0% on body.
+     Line-height 115% on Display–H4, 150% from H5 down and body.
+     Headings appear Bold (700) — see notes file for confirmation.
+     ----------------------------------------------------------- */
+  --font-display-desktop:       800 56px / 1.15 var(--font-family-base);
+  --font-h1-desktop:             700 48px / 1.15 var(--font-family-base);
+  --font-h2-desktop:             600 34px / 1.15 var(--font-family-base);
+  --font-h3-desktop:             600 28px / 1.15 var(--font-family-base);
+  --font-h4-desktop:             600 24px / 1.15 var(--font-family-base);
+  --font-h5-desktop:             600 20px / 1.50 var(--font-family-base);
+  --font-h6-desktop:             600 16px / 1.50 var(--font-family-base);
+
+  /* -----------------------------------------------------------
+     TYPOGRAPHY — Mobile Scale
+     ----------------------------------------------------------- */
+  --font-display-mobile:        800 48px / 1.15 var(--font-family-base);
+  --font-h1-mobile:              700 34px / 1.15 var(--font-family-base);
+  --font-h2-mobile:              600 28px / 1.15 var(--font-family-base);
+  --font-h3-mobile:              600 24px / 1.15 var(--font-family-base);
+  --font-h4-mobile:              600 20px / 1.15 var(--font-family-base);
+  --font-h5-mobile:              600 16px / 1.50 var(--font-family-base);
+  --font-h6-mobile:              600 12px / 1.50 var(--font-family-base);
+
+  /* -----------------------------------------------------------
+     TYPOGRAPHY — Paragraphs
+     Four variants per size: Regular / Medium / Bold / Link.
+     Link variant is Terracotta-500, underlined, Regular weight.
+     ----------------------------------------------------------- */
+  --font-paragraph-large:        400 18px / 1.50 var(--font-family-base);
+  --font-paragraph-default:      400 16px / 1.50 var(--font-family-base);
+  --font-paragraph-small:        400 14px / 1.50 var(--font-family-base);
+  --font-paragraph-xsmall:       400 12px / 1.50 var(--font-family-base);
+
+  --letter-spacing-heading: -0.025em;  /* -2.5% */
+  --letter-spacing-body:    -0.010em;  /* -1.0% */
+
+  /* -----------------------------------------------------------
+     SPACING — 4px scale
+     Every spacing value in the system MUST be from this scale.
+     Anything off-grid is a violation.
+     ----------------------------------------------------------- */
+  --space-1:    4px;
+  --space-2:    8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-7:   28px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+  --space-20:  80px;
+  --space-24:  96px;
+  --space-32: 128px;
+  --space-40: 160px;
+  --space-48: 192px;
+
+  /* -----------------------------------------------------------
+     LAYOUT — Block geometry
+     1440px max-width, 76px horizontal edge padding, 100px
+     vertical padding contributed by EACH block (so two blocks
+     stacked = 200px gap total). Contained-block (block-within-
+     block) internal padding is 48px.
+     CURVE-ADJACENT EXCEPTION: a white block adjacent to a
+     curved coloured section adds 50px on the curve-facing side,
+     totalling 150px on that side.
+     ----------------------------------------------------------- */
+  --layout-max-width:                          1440px;
+  --layout-edge-padding:                         76px;  /* horizontal, both sides */
+  --layout-block-padding:                       100px;  /* top + bottom, contributed by each block */
+  --layout-block-padding-curve-adjacent:        150px;  /* one side, when adjacent to a curved coloured section */
+  --layout-contained-block-padding:              48px;  /* internal padding inside a contained-block */
+
+  /* -----------------------------------------------------------
+     MARQUEE — Integrations block (continuous horizontal scroll)
+     Two rows of logo cards scrolling in opposite directions, with
+     a duplicated track so the loop appears gap-free. Card sizes
+     drop on mobile.
+     ----------------------------------------------------------- */
+  --marquee-duration:    40s;
+  --marquee-gap:         16px;
+  --marquee-card-width:  300px;
+  --marquee-card-height: 120px;
+
+  /* -----------------------------------------------------------
+     RADIUS
+     20px standard everywhere. 16px for smaller elements.
+     ----------------------------------------------------------- */
+  --radius-default:  20px;
+  --radius-small:    16px;
+  --radius-pill:    999px;  /* For pill buttons */
+
+  /* -----------------------------------------------------------
+     SHADOWS / BLURS
+     PLACEHOLDER — awaiting screenshot from Otter 1.0 Shadows
+     and Blurs page. Use sparingly; the published designs lean
+     mostly on color and shape contrast rather than elevation.
+     ----------------------------------------------------------- */
+  --shadow-subtle: 0 1px 2px rgba(39, 14, 11, 0.06);
+  --shadow-card:   0 4px 12px rgba(39, 14, 11, 0.08);
+}
+
+/* -----------------------------------------------------------
+   MOBILE TOKEN OVERRIDES
+   Tokens that change below 1024px. Currently the marquee card
+   sizes shrink so the Integrations row fits the narrower viewport.
+   ----------------------------------------------------------- */
+@media (max-width: 1023px) {
+  :root {
+    --marquee-card-width:  220px;
+    --marquee-card-height: 100px;
+  }
+}

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANNA — HowItWorks (v2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --color-neutral-50:  #F7F6F5;
+  --color-neutral-100: #F1EFEF;
+  --color-neutral-200: #D5D0CF;
+  --color-neutral-300: #B9B1B0;
+  --color-neutral-600: #736664;
+  --color-neutral-900: #270E0B;
+
+  --color-terracotta-50:  #FAEDEB;
+  --color-terracotta-100: #F5DBD7;
+  --color-terracotta-500: #CD4A39;
+
+  --color-emerald-50:  #E5F3EF;
+  --color-emerald-500: #008660;
+
+  --color-white: #FFFFFF;
+
+  --font-family-base: 'Inter', system-ui, sans-serif;
+
+  --font-display-desktop: 800 56px / 1.15 var(--font-family-base);
+  --font-display-mobile:  800 40px / 1.15 var(--font-family-base);
+  --font-h1-desktop: 700 48px / 1.15 var(--font-family-base);
+  --font-h1-mobile:  700 34px / 1.15 var(--font-family-base);
+  --font-h2-desktop: 600 34px / 1.15 var(--font-family-base);
+  --font-h3-desktop: 600 28px / 1.15 var(--font-family-base);
+  --font-paragraph-large:   400 18px / 1.50 var(--font-family-base);
+  --font-paragraph-default: 400 16px / 1.50 var(--font-family-base);
+  --font-paragraph-small:   400 14px / 1.50 var(--font-family-base);
+
+  --letter-spacing-heading: -0.025em;
+  --letter-spacing-body:    -0.010em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  --radius-default: 20px;
+  --radius-pill:   999px;
+}
+
+.anna-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-family-base);
+  font-weight: 600;
+  font-size: 16px; line-height: 1;
+  text-decoration: none; cursor: pointer;
+  border: 1px solid transparent;
+  padding: var(--space-3) var(--space-5);
+  white-space: nowrap;
+  transition: opacity 150ms ease;
+}
+.anna-button:hover { opacity: 0.9; }
+.anna-button[data-variant="primary"] {
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+  border-color: var(--color-neutral-900);
+}
+
+/* =====================================================================
+   HowItWorks block
+   API:
+     data-variant="cards" | "timeline"
+    
+   ===================================================================== */
+.anna-howitworks {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: var(--layout-block-padding) var(--layout-edge-padding);
+}
+.anna-howitworks__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-12);
+}
+.anna-howitworks__title {
+  font: var(--font-display-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-neutral-900);
+  margin: 0;
+  text-wrap: balance;
+}
+.anna-howitworks__supporting {
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-neutral-900);
+  margin: 0;
+  max-width: 720px;
+}
+
+/* --- Variant: cards --------------------------------------------------- */
+.anna-howitworks[data-variant="cards"] .anna-howitworks__header { text-align: left; align-items: flex-start; }
+.anna-howitworks[data-variant="cards"] .anna-howitworks__items {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-6); /* v2: 24px gap (was 16px) — more line visible between cards */
+}
+.anna-howitworks-card {
+  position: relative;
+  background: var(--color-terracotta-50);
+  border-radius: var(--radius-default);
+  padding: var(--space-10) var(--space-6) var(--space-8);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+.anna-howitworks-card__icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--color-neutral-900);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  flex-shrink: 0;
+}
+.anna-howitworks-card__icon svg { width: 32px; height: 32px; }
+.anna-howitworks-card__text {
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-neutral-900);
+  margin: 0;
+  text-wrap: balance;
+}
+.anna-howitworks[data-variant="cards"] .anna-howitworks__cta {
+  margin-top: var(--space-10);
+}
+
+/* --- Variant: timeline ------------------------------------------------ */
+.anna-howitworks[data-variant="timeline"] .anna-howitworks__header {
+  text-align: center;
+  align-items: center;
+  margin-bottom: var(--space-16);
+}
+.anna-howitworks[data-variant="timeline"] .anna-howitworks__items {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.anna-howitworks-step {
+  position: relative;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+/* Defaults (used by mobile timeline variant unchanged) */
+.anna-howitworks-step__number {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+  font: 600 16px/1 var(--font-family-base);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+.anna-howitworks-step__title {
+  font: 700 20px / 1.3 var(--font-family-base);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-neutral-900);
+  margin: 0;
+}
+.anna-howitworks-step__text {
+  font: var(--font-paragraph-small);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-neutral-600);
+  margin: 0;
+  max-width: 220px;
+  text-wrap: balance;
+}
+
+/* =====================================================================
+   Preview chrome
+   ===================================================================== */
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-900);
+}
+.page-header {
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+  padding: var(--space-10) var(--space-20);
+  text-align: center;
+}
+.page-header h1 {
+  font: var(--font-h2-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  margin: 0;
+  color: var(--color-white);
+}
+.page-header p {
+  font: var(--font-paragraph-default);
+  color: var(--color-neutral-300);
+  margin: var(--space-2) 0 0;
+}
+.changes-list {
+  background: var(--color-emerald-50);
+  padding: var(--space-6) var(--space-20);
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+}
+.changes-list h3 {
+  margin: 0 0 var(--space-3);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-heading);
+}
+.changes-list ul { margin: 0; padding-left: var(--space-5); }
+.changes-list li + li { margin-top: var(--space-1); }
+.variant-section { background: var(--color-white); margin-top: var(--space-8); }
+.variant-label {
+  background: var(--color-neutral-50);
+  padding: var(--space-4) var(--space-20);
+  font: var(--font-paragraph-small);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-neutral-600);
+  border-top: 1px solid var(--color-neutral-200);
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+/* =====================================================================
+   v2: Desktop polish for the TIMELINE variant
+   Larger circles, larger titles, the dashed terracotta connector
+   between steps, and centered CTA alignment.
+   These rules MUST live outside @media (max-width: 1023px) — on desktop.
+   ===================================================================== */
+.anna-howitworks[data-variant="timeline"] .anna-howitworks__title {
+  font: var(--font-h1-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+}
+.anna-howitworks[data-variant="timeline"] .anna-howitworks-step__number {
+  width: 56px;
+  height: 56px;
+  font-size: 22px;
+  font-weight: 600;
+}
+.anna-howitworks[data-variant="timeline"] .anna-howitworks-step__title {
+  font-size: 28px;
+  font-weight: 700;
+}
+.anna-howitworks[data-variant="timeline"] .anna-howitworks-step__text {
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 240px;
+}
+/* 2px dashed terracotta connector between steps, positioned at circle center */
+.anna-howitworks[data-variant="timeline"] .anna-howitworks-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 27px; /* circle radius (28) minus half line thickness (1) */
+  left: calc(50% + 28px);
+  width: calc(100% - 56px);
+  border-top: 2px dashed var(--color-terracotta-500);
+}
+/* Timeline CTA needs explicit centering to align with the centered header */
+.anna-howitworks[data-variant="timeline"] .anna-howitworks__cta {
+  text-align: center;
+  margin-top: var(--space-12);
+}
+
+/* =====================================================================
+   CARDS variant — palette adaptation on coloured zones
+   Card background defaults to Terracotta-50 (a soft tint on white).
+   On a coloured zone (Terracotta-50 or Emerald-50 background), the
+   card switches to white so it doesn't blend into the surrounding
+   zone — parallels Rule 11 for feature-card[data-style="filled"].
+   ===================================================================== */
+.zone--terracotta .anna-howitworks-card,
+.zone--emerald .anna-howitworks-card {
+  background: var(--color-white);
+}
+
+
+/* =====================================================================
+   Mobile (below 1024px)
+   ===================================================================== */
+@media (max-width: 1023px) {
+/* v2 connector: at the vertical CENTRE of each card (was at icon level),
+ 2px thick (was 1px), spans the wider 24px gap. */
+.anna-howitworks[data-variant="cards"] .anna-howitworks-card:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: calc(var(--space-6) * -1);
+  width: var(--space-6);
+  height: 2px;
+  background: var(--color-neutral-900);
+}
+/* =====================================================================
+ MOBILE
+ ===================================================================== */
+.anna-howitworks {
+  padding: var(--space-12) var(--space-6);
+}
+.anna-howitworks .anna-howitworks__title {
+  font: var(--font-h1-mobile);
+  letter-spacing: var(--letter-spacing-heading);
+}
+.anna-howitworks .anna-howitworks__header {
+  margin-bottom: var(--space-8);
+}
+/* Mobile: cards variant → vertical stack of pill rows */
+.anna-howitworks[data-variant="cards"] .anna-howitworks__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.anna-howitworks[data-variant="cards"] .anna-howitworks-card {
+  flex-direction: row;
+  align-items: center;
+  text-align: left;
+  padding: var(--space-3) var(--space-5) var(--space-3) var(--space-3);
+  gap: var(--space-4);
+}
+.anna-howitworks[data-variant="cards"] .anna-howitworks-card__icon {
+  width: 48px;
+  height: 48px;
+}
+.anna-howitworks[data-variant="cards"] .anna-howitworks-card__icon svg {
+  width: 20px; height: 20px;
+}
+.anna-howitworks[data-variant="cards"] .anna-howitworks-card__text {
+  font-size: 15px;
+  flex: 1;
+}
+.anna-howitworks[data-variant="cards"] .anna-howitworks-card:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: calc(var(--space-3) + 24px);
+  transform: translateX(-50%);
+  width: 1px;
+  height: var(--space-3);
+  background: var(--color-neutral-900);
+}
+.anna-howitworks[data-variant="cards"] .anna-howitworks__cta {
+  margin-top: var(--space-8);
+}
+/* Mobile: timeline variant (unchanged — Sam confirmed good) */
+.anna-howitworks[data-variant="timeline"] .anna-howitworks__header {
+  text-align: left;
+  align-items: flex-start;
+  margin-bottom: var(--space-8);
+}
+.anna-howitworks[data-variant="timeline"] .anna-howitworks__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.anna-howitworks[data-variant="timeline"] .anna-howitworks-step {
+  flex-direction: row;
+  align-items: flex-start;
+  text-align: left;
+  gap: var(--space-4);
+}
+.anna-howitworks[data-variant="timeline"] .anna-howitworks-step__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-1);
+}
+.anna-howitworks[data-variant="timeline"] .anna-howitworks-step__text {
+  max-width: none;
+}
+.anna-howitworks[data-variant="timeline"] .anna-howitworks-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 40px;
+  left: 20px;
+  height: calc(100% - 40px + var(--space-6));
+  width: 0;
+  border-left: 1.5px dashed var(--color-terracotta-500);
+  transform: translateX(-50%);
+}
+}
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>HowItWorks — block v2</h1>
+  <p>4 fixes applied from feedback</p>
+</header>
+
+<section class="changes-list">
+  <h3>Changes from v1</h3>
+  <ul>
+    <li><strong>Variant A desktop:</strong> gap between cards widened from 16px → 24px so more line is visible; line moved to vertical centre of cards (was at icon-circle level); line thickness 1px → 2px.</li>
+    <li><strong>Variant A mobile:</strong> removed <code>width: 100%</code> from the CTA button so it sizes naturally and doesn't bleed off the frame.</li>
+    <li><strong>Variant B desktop:</strong> title now H1 (Bold 700, 48px) instead of Display (ExtraBold 800, 56px); number circles 40 → 56px; number font 16 → 22px; step title 20 → 28px; description 14 → 16px; dashed line 1.5px → 2px; line repositioned for the larger circles.</li>
+    <li><strong>Variant B mobile:</strong> unchanged.</li>
+    <li>Added universal <code>box-sizing: border-box</code> to prevent button width overflow.</li>
+  </ul>
+</section>
+
+<!-- ====================================================================
+     VARIANT A — Icon cards with hairline connectors
+     ==================================================================== -->
+<div class="variant-label">Variant A — cards with connectors</div>
+<div class="variant-section">
+  <section class="anna-howitworks" data-variant="cards">
+    <header class="anna-howitworks__header">
+      <h2 class="anna-howitworks__title">Lorem ipsum dolor sit amet, consectetur adipiscing elit</h2>
+      <p class="anna-howitworks__supporting">Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
+    </header>
+    <div class="anna-howitworks__items">
+      <article class="anna-howitworks-card">
+        <div class="anna-howitworks-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="11.49"/></svg>
+        </div>
+        <p class="anna-howitworks-card__text">Lorem ipsum dolor sit amet consectetur elit</p>
+      </article>
+      <article class="anna-howitworks-card">
+        <div class="anna-howitworks-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="11.49"/></svg>
+        </div>
+        <p class="anna-howitworks-card__text">Lorem ipsum dolor sit amet consectetur elit</p>
+      </article>
+      <article class="anna-howitworks-card">
+        <div class="anna-howitworks-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="11.49"/></svg>
+        </div>
+        <p class="anna-howitworks-card__text">Lorem ipsum dolor sit amet consectetur elit</p>
+      </article>
+      <article class="anna-howitworks-card">
+        <div class="anna-howitworks-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="11.49"/></svg>
+        </div>
+        <p class="anna-howitworks-card__text">Lorem ipsum dolor sit amet consectetur elit</p>
+      </article>
+    </div>
+    <div class="anna-howitworks__cta">
+      <a href="#" class="anna-button" data-variant="primary">Start your business now</a>
+    </div>
+  </section>
+</div>
+<!-- ====================================================================
+     VARIANT B — Numbered timeline with dashed connectors
+     ==================================================================== -->
+<div class="variant-label">Variant B — numbered timeline</div>
+<div class="variant-section">
+  <section class="anna-howitworks" data-variant="timeline">
+    <header class="anna-howitworks__header">
+      <h2 class="anna-howitworks__title">Lorem ipsum dolor sit amet, consectetur adipiscing</h2>
+    </header>
+    <ol class="anna-howitworks__items">
+      <li class="anna-howitworks-step">
+        <div class="anna-howitworks-step__number">1</div>
+        <h3 class="anna-howitworks-step__title">Lorem</h3>
+        <p class="anna-howitworks-step__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
+      </li>
+      <li class="anna-howitworks-step">
+        <div class="anna-howitworks-step__number">2</div>
+        <h3 class="anna-howitworks-step__title">Lorem</h3>
+        <p class="anna-howitworks-step__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
+      </li>
+      <li class="anna-howitworks-step">
+        <div class="anna-howitworks-step__number">3</div>
+        <h3 class="anna-howitworks-step__title">Lorem</h3>
+        <p class="anna-howitworks-step__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
+      </li>
+      <li class="anna-howitworks-step">
+        <div class="anna-howitworks-step__number">4</div>
+        <h3 class="anna-howitworks-step__title">Lorem</h3>
+        <p class="anna-howitworks-step__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit</p>
+      </li>
+    </ol>
+  </section>
+</div>
+</body>
+</html>

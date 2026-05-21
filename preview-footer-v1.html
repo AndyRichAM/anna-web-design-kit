@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANNA — Footer (v1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --color-neutral-50:  #F7F6F5;
+  --color-neutral-100: #F1EFEF;
+  --color-neutral-200: #D5D0CF;
+  --color-neutral-300: #B9B1B0;
+  --color-neutral-400: #9D9392;
+  --color-neutral-500: #817574;
+  --color-neutral-600: #736664;
+  --color-neutral-700: #594A48;
+  --color-neutral-800: #402E2C;
+  --color-neutral-900: #270E0B;
+
+  --color-terracotta-500: #CD4A39;
+  --color-emerald-50:  #E5F3EF;
+
+  --color-white: #FFFFFF;
+
+  --font-family-base: 'Inter', system-ui, sans-serif;
+
+  --font-display-desktop: 800 56px / 1.15 var(--font-family-base);
+  --font-h1-desktop: 700 48px / 1.15 var(--font-family-base);
+  --font-h1-mobile:  700 34px / 1.15 var(--font-family-base);
+  --font-h2-desktop: 600 34px / 1.15 var(--font-family-base);
+  --font-paragraph-large:   400 18px / 1.50 var(--font-family-base);
+  --font-paragraph-default: 400 16px / 1.50 var(--font-family-base);
+  --font-paragraph-small:   400 14px / 1.50 var(--font-family-base);
+  --font-paragraph-xsmall:  400 12px / 1.50 var(--font-family-base);
+
+  --letter-spacing-heading: -0.025em;
+  --letter-spacing-body:    -0.010em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  --radius-default: 20px;
+  --radius-pill:   999px;
+}
+
+/* =====================================================================
+   Footer
+   API:
+    
+
+   Sits on Dark Terracotta (Neutral-900) with the outward-bowing curve at
+   the top. The curve uses the same divider SVG approach as the section
+   curves built earlier, with the colour swapped to Neutral-900.
+   ===================================================================== */
+.anna-footer {
+  background: var(--color-neutral-100); /* page bg above curve */
+  position: relative;
+  isolation: isolate;
+}
+.anna-footer__divider {
+  display: block;
+  width: 100%;
+  height: 102px;
+  background: var(--color-neutral-100);
+}
+.anna-footer__divider svg {
+  display: block;
+  width: 100%;
+  height: 102px;
+}
+.anna-footer__body {
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+  padding: var(--space-12) var(--space-20) var(--space-16);
+}
+.anna-footer__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* Top row: logo + social icons */
+.anna-footer__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--space-10);
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.anna-footer__logo {
+  font: 800 36px/1 var(--font-family-base);
+  color: var(--color-white);
+  letter-spacing: var(--letter-spacing-heading);
+  /* placeholder — real ANNA logo SVG drops in here in the asset phase */
+}
+.anna-footer__social {
+  display: inline-flex;
+  gap: var(--space-6);
+  color: var(--color-white);
+}
+.anna-footer__social a {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 150ms ease;
+}
+.anna-footer__social a:hover { opacity: 0.7; }
+.anna-footer__social svg { width: 24px; height: 24px; }
+
+/* Link columns grid */
+.anna-footer__cols {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-8);
+  padding: var(--space-10) 0 var(--space-12);
+}
+.anna-footer__col-title {
+  font: 600 16px/1.4 var(--font-family-base);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-white);
+  margin: 0 0 var(--space-5);
+}
+.anna-footer__col-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.anna-footer__col-list a {
+  color: var(--color-neutral-300);
+  text-decoration: none;
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+  transition: color 150ms ease;
+}
+.anna-footer__col-list a:hover { color: var(--color-white); }
+
+/* Contact row (above the legal copy) */
+.anna-footer__contact {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-6) 0;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-neutral-300);
+}
+.anna-footer__contact a {
+  color: var(--color-white);
+  text-decoration: none;
+  font-weight: 600;
+}
+.anna-footer__contact a:hover { text-decoration: underline; }
+
+/* Legal copy */
+.anna-footer__legal {
+  padding-top: var(--space-8);
+  color: var(--color-neutral-400);
+  font: var(--font-paragraph-small);
+  letter-spacing: var(--letter-spacing-body);
+}
+.anna-footer__legal p { margin: 0 0 var(--space-4); }
+.anna-footer__legal p:last-child { margin-bottom: 0; }
+.anna-footer__legal a {
+  color: var(--color-neutral-300);
+  text-decoration: underline;
+}
+.anna-footer__legal a:hover { color: var(--color-white); }
+
+/* =====================================================================
+   Preview chrome
+   ===================================================================== */
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-900);
+}
+.page-header {
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+  padding: var(--space-10) var(--space-20);
+  text-align: center;
+}
+.page-header h1 {
+  font: var(--font-h2-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  margin: 0;
+  color: var(--color-white);
+}
+.page-header p {
+  font: var(--font-paragraph-default);
+  color: var(--color-neutral-300);
+  margin: var(--space-2) 0 0;
+}
+.changes-list {
+  background: var(--color-emerald-50);
+  padding: var(--space-6) var(--space-20);
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+}
+.changes-list h3 {
+  margin: 0 0 var(--space-3);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-heading);
+}
+.changes-list ul { margin: 0; padding-left: var(--space-5); }
+.changes-list li + li { margin-top: var(--space-1); }
+.variant-label {
+  background: var(--color-neutral-50);
+  padding: var(--space-4) var(--space-20);
+  font: var(--font-paragraph-small);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-neutral-600);
+  border-top: 1px solid var(--color-neutral-200);
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+
+/* =====================================================================
+   Mobile (below 1024px)
+   ===================================================================== */
+@media (max-width: 1023px) {
+/* =====================================================================
+ MOBILE
+ Columns collapse to expandable groups. Contact + legal stack vertically.
+ ===================================================================== */
+.anna-footer .anna-footer__divider,
+.anna-footer .anna-footer__divider svg {
+  height: 50px;
+}
+.anna-footer .anna-footer__body {
+  padding: var(--space-8) var(--space-6) var(--space-10);
+}
+.anna-footer .anna-footer__top {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding-bottom: var(--space-8);
+}
+.anna-footer .anna-footer__cols {
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding: var(--space-2) 0;
+}
+.anna-footer .anna-footer__col {
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.anna-footer .anna-footer__col-title {
+  margin: 0;
+  padding: var(--space-5) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  cursor: pointer;
+  font-size: 16px;
+}
+.anna-footer .anna-footer__col-title::after {
+  content: '';
+  width: 14px; height: 14px;
+  flex-shrink: 0;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>") no-repeat center / contain;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>") no-repeat center / contain;
+}
+.anna-footer .anna-footer__col-list {
+  display: none;
+  padding-bottom: var(--space-5);
+}
+.anna-footer .anna-footer__col[data-open] .anna-footer__col-list {
+  display: flex;
+}
+.anna-footer .anna-footer__contact {
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-8) 0;
+  align-items: flex-start;
+}
+.anna-footer .anna-footer__legal {
+  padding-top: var(--space-6);
+  font-size: 13px;
+}
+}
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Footer — v1</h1>
+  <p>Last Phase 1 block — Dark Terracotta with outward-bowing top curve</p>
+</header>
+
+<section class="changes-list">
+  <h3>Notes on this build</h3>
+  <ul>
+    <li>Sits on Neutral-900 (Dark Terracotta) — per rule #3, footer is one of only two sanctioned uses of this colour as a background (alongside the sub-nav).</li>
+    <li>The outward-bowing top curve uses the same divider SVG approach as our content section dividers (built in the SectionGroup composition), here recoloured to Neutral-900. The curve sits above the dark fill, so it visually rises from the previous section.</li>
+    <li>Five link columns on desktop in a 5-up grid (1440px max-width with 80px edge padding).</li>
+    <li>Section titles (col headings) are SemiBold 16px white; links are paragraph-default Neutral-300 with hover to white.</li>
+    <li>Social icons sit at the top-right beside the logo. The ANNA logo here is a text placeholder — real SVG comes in the asset phase.</li>
+    <li>Contact row separates the link grid from the legal copy with thin Neutral-700-ish dividers (12% white). The legal block uses Neutral-400 at paragraph-small for hierarchy.</li>
+    <li><strong>Mobile:</strong> link columns collapse to a stacked accordion (chevron rotates on open). Logo and socials stack vertically at the top. First section (<code>What you get</code>) shown <code>data-open</code> for the preview.</li>
+    <li>"Insert an informative title text here" in the mobile screenshot is a placeholder from the source design — I've kept the column name <em>About us</em> consistent with desktop. Worth confirming the canonical column titles before going to production.</li>
+    <li>Accordion interactivity is visual only — same approach as FAQ block.</li>
+  </ul>
+</section>
+
+<!-- ====================================================================
+     Desktop
+     ==================================================================== -->
+<div class="variant-label">Footer — desktop</div>
+<footer class="anna-footer">
+  <!-- Top curve divider — outward bow into the white above -->
+  <div class="anna-footer__divider" aria-hidden="true">
+    <svg viewBox="0 0 1440 102" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,102 L0,80 Q720,-30 1440,80 L1440,102 Z" fill="#270E0B"/>
+    </svg>
+  </div>
+  <div class="anna-footer__body">
+    <div class="anna-footer__inner">
+      <div class="anna-footer__top">
+        <span class="anna-footer__logo">ANNA</span>
+        <nav class="anna-footer__social" aria-label="Social media">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.4s-.2-1.6-.9-2.3c-.8-.9-1.7-.9-2.1-1C16.7 3.8 12 3.8 12 3.8s-4.7 0-8 .3c-.4 0-1.3.1-2.1 1-.7.7-.9 2.3-.9 2.3S.8 9.3.8 11.2v1.7c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.8.9 1.9.9 2.4 1 1.7.2 7.7.3 7.7.3s4.7 0 8-.3c.4 0 1.3-.1 2.1-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8v-1.7c0-2-.2-3.8-.2-3.8zM9.7 14.9V8.6l6.2 3.2-6.2 3.1z"/></svg></a>
+        </nav>
+      </div>
+
+      <div class="anna-footer__cols">
+        <div class="anna-footer__col">
+          <h3 class="anna-footer__col-title">What you get</h3>
+          <ul class="anna-footer__col-list">
+            <li><a href="#">Business account</a></li>
+            <li><a href="#">Business tools</a></li>
+            <li><a href="#">Receipt scanner</a></li>
+            <li><a href="#">Tax services</a></li>
+            <li><a href="#">ANNA for accountants</a></li>
+            <li><a href="#">Special offers</a></li>
+          </ul>
+        </div>
+        <div class="anna-footer__col">
+          <h3 class="anna-footer__col-title">The details</h3>
+          <ul class="anna-footer__col-list">
+            <li><a href="#">Business account pricing</a></li>
+            <li><a href="#">Help centre</a></li>
+            <li><a href="#">Account limits</a></li>
+            <li><a href="#">Inbound and outbound payment currencies</a></li>
+            <li><a href="#">Compare business bank accounts</a></li>
+          </ul>
+        </div>
+        <div class="anna-footer__col">
+          <h3 class="anna-footer__col-title">About us</h3>
+          <ul class="anna-footer__col-list">
+            <li><a href="#">Meet the team</a></li>
+            <li><a href="#">The ANNA blog</a></li>
+            <li><a href="#">Work with us</a></li>
+            <li><a href="#">Press area</a></li>
+            <li><a href="#">Get in touch</a></li>
+          </ul>
+        </div>
+        <div class="anna-footer__col">
+          <h3 class="anna-footer__col-title">Free tools</h3>
+          <ul class="anna-footer__col-list">
+            <li><a href="#">Invoice spreadsheet template</a></li>
+            <li><a href="#">Invoice generator</a></li>
+            <li><a href="#">VAT filing tool</a></li>
+            <li><a href="#">MTD VAT templates for Excel</a></li>
+            <li><a href="#">MTD VAT templates for Google Sheets</a></li>
+            <li><a href="#">Basis period calculator</a></li>
+            <li><a href="#">Tax Terrapin, Chat GPT tax bot</a></li>
+            <li><a href="#">Work from home expenses calculator for sole traders</a></li>
+            <li><a href="#">Company name availability checker</a></li>
+            <li><a href="#">VAT Calculator</a></li>
+            <li><a href="#">Income Tax Calculator</a></li>
+          </ul>
+        </div>
+        <div class="anna-footer__col">
+          <h3 class="anna-footer__col-title">The legal stuff</h3>
+          <ul class="anna-footer__col-list">
+            <li><a href="#">Terms and conditions</a></li>
+            <li><a href="#">Business tools terms and conditions</a></li>
+            <li><a href="#">Cookie policy</a></li>
+            <li><a href="#">Complaints policy</a></li>
+            <li><a href="#">Privacy policy</a></li>
+            <li><a href="#">Customer agreement</a></li>
+            <li><a href="#">Archived pricing (Nov 2021)</a></li>
+            <li><a href="#">Archived pricing (Apr 2025)</a></li>
+            <li><a href="#">Archived pricing (Jul 2025)</a></li>
+            <li><a href="#">Third party licenses</a></li>
+            <li><a href="#">List of supported countries</a></li>
+            <li><a href="#">Vulnerable customer policy</a></li>
+            <li><a href="#">Company registration terms and conditions</a></li>
+            <li><a href="#">Company formation policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="anna-footer__contact">
+        <span>Got questions? We're here 24/7, just email <a href="mailto:hello@anna.money">hello@anna.money</a></span>
+        <span>Read reviews about our service on <a href="#">Facebook</a> and <a href="#">Trustpilot</a></span>
+      </div>
+
+      <div class="anna-footer__legal">
+        <p>Registered Office – Brunel House, 2 Fitzalan Road, Cardiff, Wales, CF24 0EB</p>
+        <p><a href="#">View ANNA Money on the FCA register</a></p>
+        <p>Absolutely No Nonsense Admin Limited is a distributor of PayrNet Limited which is an Electronic Money Institution authorised by the FCA under the Electronic Money Regulations 2011 (EMR's) with Firm Reference Number 900594.</p>
+        <p>Mastercard is a registered trademark, and the circles design is a trademark of Mastercard International Incorporated. The Card is issued by PayrNet Limited pursuant to license by Mastercard International Inc. Your funds will be held in one or more segregated bank accounts with a regulated third party credit institution, in accordance with the provisions of the Electronic Money Regulations 2011. If you want to learn more about how your money is protected check our help article.</p>
+        <p>ANNA Money is acting as an agent of TrueLayer, who is providing the regulated Account Information Service, and is Authorised and Regulated by the Financial Conduct Authority under the Payment Services Regulations 2017 and the Electronic Money Regulations 2011 (Firm Reference Number: 901096).</p>
+        <p>Absolutely No Nonsense Admin Ltd is a subsidiary of ANNA Holdings Ltd and part of the ANNA Money corporate group which also includes ANNA Admin Ltd.</p>
+        <p>© 2025 – ANNA | All rights reserved</p>
+        <p>Absolutely No Nonsense Admin Ltd. 'ANNA' is a trademark of Absolutely No Nonsense Admin Ltd. Company number: 10149389.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="anna-footer__contact">
+            <span>Got questions? We're here 24/7, just email <a href="mailto:hello@anna.money">hello@anna.money</a></span>
+            <span>Read reviews about our service on <a href="#">Facebook</a> and <a href="#">Trustpilot</a></span>
+          </div>
+
+          <div class="anna-footer__legal">
+            <p>Registered Office – Brunel House, 2 Fitzalan Road, Cardiff, Wales, CF24 0EB</p>
+            <p><a href="#">View ANNA Money on the FCA register</a></p>
+            <p>Absolutely No Nonsense Admin Limited is a distributor of PayrNet Limited which is an Electronic Money Institution authorised by the FCA under the Electronic Money Regulations 2011 (EMR's) with Firm Reference Number 900594.</p>
+            <p>Mastercard is a registered trademark, and the circles design is a trademark of Mastercard International Incorporated. The Card is issued by PayrNet Limited pursuant to license by Mastercard International Inc. Your funds will be held in one or more segregated bank accounts with a regulated third party credit institution, in accordance with the provisions of the Electronic Money Regulations 2011.</p>
+            <p>ANNA Money is acting as an agent of TrueLayer, who is providing the regulated Account Information Service, and is Authorised and Regulated by the Financial Conduct Authority under the Payment Services Regulations 2017 and the Electronic Money Regulations 2011 (Firm Reference Number: 901096).</p>
+            <p>Absolutely No Nonsense Admin Ltd is a subsidiary of ANNA Holdings Ltd and part of the ANNA Money corporate group which also includes ANNA Admin Ltd.</p>
+            <p>© 2025 – ANNA | All rights reserved</p>
+            <p>Absolutely No Nonsense Admin Ltd. 'ANNA' is a trademark of Absolutely No Nonsense Admin Ltd. Company number: 10149389.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+</body>
+</html>

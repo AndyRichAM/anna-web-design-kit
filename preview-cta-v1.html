@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANNA — CTA block (v1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --color-neutral-50:  #F7F6F5;
+  --color-neutral-100: #F1EFEF;
+  --color-neutral-200: #D5D0CF;
+  --color-neutral-300: #B9B1B0;
+  --color-neutral-600: #736664;
+  --color-neutral-900: #270E0B;
+
+  --color-terracotta-500: #CD4A39;
+  --color-emerald-50:  #E5F3EF;
+  --color-emerald-500: #008660;
+
+  --color-white: #FFFFFF;
+
+  --font-family-base: 'Inter', system-ui, sans-serif;
+
+  --font-display-desktop: 800 56px / 1.15 var(--font-family-base);
+  --font-display-mobile:  800 40px / 1.15 var(--font-family-base);
+  --font-h1-desktop: 700 48px / 1.15 var(--font-family-base);
+  --font-h1-mobile:  700 34px / 1.15 var(--font-family-base);
+  --font-h2-desktop: 600 34px / 1.15 var(--font-family-base);
+  --font-paragraph-large:   400 18px / 1.50 var(--font-family-base);
+  --font-paragraph-default: 400 16px / 1.50 var(--font-family-base);
+  --font-paragraph-small:   400 14px / 1.50 var(--font-family-base);
+
+  --letter-spacing-heading: -0.025em;
+  --letter-spacing-body:    -0.010em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  --radius-default: 20px;
+  --radius-pill:   999px;
+}
+
+/* Reusable button (subset, for the white-on-dark CTA variant) */
+.anna-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-family-base);
+  font-weight: 600;
+  font-size: 16px; line-height: 1;
+  text-decoration: none; cursor: pointer;
+  border: 1px solid transparent;
+  padding: var(--space-3) var(--space-5);
+  white-space: nowrap;
+  transition: opacity 150ms ease;
+}
+.anna-button:hover { opacity: 0.9; }
+/* CTA block uses a white pill button on its coloured background */
+.anna-button[data-variant="on-dark"] {
+  background: var(--color-white);
+  color: var(--color-neutral-900);
+  border-color: var(--color-white);
+}
+
+/* =====================================================================
+   CTA block
+   API:
+     data-palette="terracotta" | "emerald"
+    
+   ===================================================================== */
+.anna-cta {
+  padding: var(--space-24) var(--space-20);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.anna-cta__container {
+  position: relative;
+  border-radius: var(--radius-default);
+  padding: var(--space-16) var(--space-12);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  overflow: hidden;
+}
+.anna-cta[data-palette="terracotta"] .anna-cta__container {
+  background: var(--color-terracotta-500);
+}
+.anna-cta[data-palette="emerald"] .anna-cta__container {
+  background: var(--color-emerald-500);
+}
+.anna-cta__title {
+  font: var(--font-display-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-white);
+  margin: 0;
+  text-wrap: balance;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+.anna-cta__supporting {
+  font: var(--font-paragraph-large);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-white);
+  margin: 0;
+  max-width: 760px;
+  overflow-wrap: break-word;
+}
+.anna-cta__buttons {
+  margin-top: var(--space-3);
+  display: inline-flex;
+}
+
+/* =====================================================================
+   Preview chrome
+   ===================================================================== */
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-900);
+}
+.page-header {
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+  padding: var(--space-10) var(--space-20);
+  text-align: center;
+}
+.page-header h1 {
+  font: var(--font-h2-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  margin: 0;
+  color: var(--color-white);
+}
+.page-header p {
+  font: var(--font-paragraph-default);
+  color: var(--color-neutral-300);
+  margin: var(--space-2) 0 0;
+}
+.changes-list {
+  background: var(--color-emerald-50);
+  padding: var(--space-6) var(--space-20);
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+}
+.changes-list h3 {
+  margin: 0 0 var(--space-3);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-heading);
+}
+.changes-list ul { margin: 0; padding-left: var(--space-5); }
+.changes-list li + li { margin-top: var(--space-1); }
+.variant-section { background: var(--color-white); margin-top: var(--space-8); }
+.variant-label {
+  background: var(--color-neutral-50);
+  padding: var(--space-4) var(--space-20);
+  font: var(--font-paragraph-small);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-neutral-600);
+  border-top: 1px solid var(--color-neutral-200);
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+
+/* =====================================================================
+   Mobile (below 1024px)
+   ===================================================================== */
+@media (max-width: 1023px) {
+/* Mobile -------------------------------------------------------------- */
+.anna-cta {
+  padding: var(--space-8) var(--space-4);
+}
+.anna-cta .anna-cta__container {
+  padding: var(--space-10) var(--space-6);
+  gap: var(--space-4);
+}
+.anna-cta .anna-cta__title {
+  font: var(--font-h1-mobile);
+  letter-spacing: var(--letter-spacing-heading);
+}
+.anna-cta .anna-cta__supporting {
+  font: var(--font-paragraph-default);
+  max-width: 100%;
+}
+.anna-cta .anna-cta__buttons {
+  margin-top: var(--space-2);
+}
+}
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>CTA block — v1</h1>
+  <p>Terracotta and emerald palettes; centred title + supporting + single button</p>
+</header>
+
+<section class="changes-list">
+  <h3>Notes on this build</h3>
+  <ul>
+    <li>One component with <code>data-palette="terracotta" | "emerald"</code>.</li>
+    <li>Background uses the full 500 shade (Terracotta-500 / Emerald-500), with white text, supporting copy, and a white pill button.</li>
+    <li>Title: Display ExtraBold 56px (desktop) / H1 Bold 34px (mobile).</li>
+    <li>Button is a new variant on the standard pill — <code>data-variant="on-dark"</code> (white fill, dark text). This is the on-dark inversion of the secondary button. Worth folding into Button.html as a sanctioned variant in the maintenance pass.</li>
+    <li>Wavy illustration omitted per your note. Same approach as the v3+ TrustBlock.</li>
+    <li>Mobile is just the desktop block at smaller sizes — same single column, centred, no structural changes.</li>
+  </ul>
+</section>
+
+<!-- ====================================================================
+     Variant A — terracotta
+     ==================================================================== -->
+<div class="variant-label">Variant A — terracotta</div>
+<div class="variant-section">
+  <section class="anna-cta" data-palette="terracotta">
+    <div class="anna-cta__container">
+      <h2 class="anna-cta__title">Lorem ipsum dolor sit amet</h2>
+      <p class="anna-cta__supporting">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+      <div class="anna-cta__buttons">
+        <a class="anna-button" data-variant="on-dark" href="#">Open an account</a>
+      </div>
+    </div>
+  </section>
+</div>
+</section>
+  </div>
+</div>
+
+<!-- ====================================================================
+     Variant B — emerald
+     ==================================================================== -->
+<div class="variant-label">Variant B — emerald</div>
+<div class="variant-section">
+  <section class="anna-cta" data-palette="emerald">
+    <div class="anna-cta__container">
+      <h2 class="anna-cta__title">Lorem ipsum dolor sit amet</h2>
+      <p class="anna-cta__supporting">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+      <div class="anna-cta__buttons">
+        <a class="anna-button" data-variant="on-dark" href="#">Open an account</a>
+      </div>
+    </div>
+  </section>
+</div>
+</section>
+  </div>
+</div>
+
+</body>
+</html>

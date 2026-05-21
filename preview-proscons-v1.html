@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ANNA — Pros and Cons Block (preview v1)</title>
+<style>
+
+/* =============================================================
+   CHANGELOG
+   v1 — initial preview of the Pros and Cons block.
+        Two side-by-side cards: "Advantages" in emerald, "Disadvantages"
+        in terracotta. Each card has a heavier top border (6px) than
+        its other sides (2px), giving it a label-cap appearance.
+        Lists use the existing checklist icon pattern — small pastel
+        circle with a coloured stroke icon inside.
+
+        Heading and intro are LEFT-aligned (unlike Blog and Comparison
+        which are centred) — the asymmetric two-column reading flow
+        below makes a centred heading feel disconnected.
+
+        RULE EXCEPTION — this is the only block in the system that
+        mixes the emerald and terracotta palettes within its own
+        bounds. The contrast IS the visual point (green-for-good,
+        red-for-bad is universally legible). Don't generalise from
+        this; rule 1 (palettes never mix) still applies to every
+        other block.
+
+        Zone placement: WHITE ONLY. On a coloured zone, one of the
+        two card colours would clash with the surrounding tint.
+   v2 — Removed max-width caps on the title and intro so they span the
+        full block width (was wrapping early at ~900px / 820px). The
+        heading now reads as a banner above the two cards rather than
+        a centred paragraph that happens to be left-aligned.
+   ============================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --color-white: #FFFFFF;
+  --color-neutral-100: #F1EFEF;
+  --color-neutral-200: #D5D0CF;
+  --color-neutral-600: #736664;
+  --color-neutral-700: #594A48;
+  --color-neutral-900: #270E0B;
+  --color-emerald-50: #E5F3EF;
+  --color-emerald-500: #008660;
+  --color-terracotta-50: #FAEDEB;
+  --color-terracotta-500: #CD4A39;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  --radius-default: 20px;
+  --radius-small: 16px;
+
+  --layout-max-width: 1440px;
+  --layout-edge-padding: 76px;
+
+  --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --letter-spacing-heading: -0.025em;
+  --letter-spacing-body: -0.01em;
+
+  --font-h1-desktop: 700 48px/1.1 var(--font-family-base);
+  --font-h4-desktop: 600 24px/1.25 var(--font-family-base);
+  --font-paragraph-default: 400 16px/1.5 var(--font-family-base);
+  --font-paragraph-large: 400 18px/1.5 var(--font-family-base);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background: var(--color-white);
+  color: var(--color-neutral-900);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+/* =============================================================
+   PROS AND CONS BLOCK
+   ============================================================= */
+
+.anna-proscons {
+  padding: var(--layout-block-padding) 0;
+  background: var(--color-white);
+}
+
+.anna-proscons__inner {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 0 var(--layout-edge-padding);
+}
+
+.anna-proscons__header {
+  margin-bottom: var(--space-12);
+}
+
+.anna-proscons__title {
+  font: var(--font-h1-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-neutral-900);
+  margin: 0 0 var(--space-5);
+  /* No max-width — lets the heading span the full block width so it
+     reads as a section banner above the two cards rather than a
+     centred paragraph. */
+}
+
+.anna-proscons__intro {
+  font: var(--font-paragraph-large);
+  color: var(--color-neutral-700);
+  margin: 0;
+  /* No max-width — spans full block width matching the heading. */
+}
+
+/* Two-column grid for the cards */
+.anna-proscons__cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+/* Card base */
+.anna-proscons__card {
+  background: var(--color-white);
+  border-radius: var(--radius-small);
+  padding: var(--space-8);
+  border: 2px solid;
+  /* Heavier top border for the label-cap effect */
+  border-top-width: 6px;
+}
+
+.anna-proscons__card--pros {
+  border-color: var(--color-emerald-500);
+}
+
+.anna-proscons__card--cons {
+  border-color: var(--color-terracotta-500);
+}
+
+.anna-proscons__card-title {
+  font: var(--font-h4-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-neutral-900);
+  margin: 0 0 var(--space-6);
+}
+
+.anna-proscons__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.anna-proscons__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font: var(--font-paragraph-default);
+  color: var(--color-neutral-900);
+}
+
+/* Icon badge — pastel circle with coloured stroke icon */
+.anna-proscons__icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.anna-proscons__icon--pro {
+  background: var(--color-emerald-50);
+  color: var(--color-emerald-500);
+}
+
+.anna-proscons__icon--con {
+  background: var(--color-terracotta-50);
+  color: var(--color-terracotta-500);
+}
+
+.anna-proscons__icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Mobile — stack the cards */
+@media (max-width: 1023px) {
+  .anna-proscons__cards {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+  .anna-proscons__title {
+    font-size: 32px;
+  }
+}
+
+/* =============================================================
+   PREVIEW SCAFFOLDING (NOT PART OF THE BLOCK)
+   ============================================================= */
+.preview-frame {
+  background: #F1EFEF;
+  padding: var(--space-10);
+  min-height: 100vh;
+}
+.preview-canvas {
+  background: var(--color-white);
+  border-radius: 4px;
+  margin-bottom: var(--space-8);
+  overflow: hidden;
+}
+.preview-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-neutral-600);
+  margin-bottom: var(--space-3);
+}
+.preview-notes {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6);
+  font: var(--font-paragraph-default);
+  color: var(--color-neutral-600);
+  line-height: 1.6;
+}
+.preview-notes h3 {
+  color: var(--color-neutral-900);
+  font-size: 18px;
+  margin: var(--space-6) 0 var(--space-3);
+}
+.preview-notes code {
+  background: #E8E2E0;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="preview-frame">
+
+  <div class="preview-label">Pros and Cons — production block</div>
+  <div class="preview-canvas">
+
+    <section class="anna-proscons">
+      <div class="anna-proscons__inner">
+
+        <header class="anna-proscons__header">
+          <h2 class="anna-proscons__title">What are the pros and cons of business bank accounts?</h2>
+          <p class="anna-proscons__intro">A dedicated business account isn't always legally required, but there are clear practical reasons to have one &ndash; and a few things to watch out for.</p>
+        </header>
+
+        <div class="anna-proscons__cards">
+
+          <!-- PROS / Advantages -->
+          <article class="anna-proscons__card anna-proscons__card--pros">
+            <h3 class="anna-proscons__card-title">Advantages</h3>
+            <ul class="anna-proscons__list">
+              <li>
+                <span class="anna-proscons__icon anna-proscons__icon--pro">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Keeps business and personal finances cleanly separated
+              </li>
+              <li>
+                <span class="anna-proscons__icon anna-proscons__icon--pro">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Simplifies bookkeeping and tax returns
+              </li>
+              <li>
+                <span class="anna-proscons__icon anna-proscons__icon--pro">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Looks more professional to clients and suppliers
+              </li>
+              <li>
+                <span class="anna-proscons__icon anna-proscons__icon--pro">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Often required for accountants and auditors to review
+              </li>
+              <li>
+                <span class="anna-proscons__icon anna-proscons__icon--pro">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Gives access to business-specific features (invoicing, payroll, VAT)
+              </li>
+              <li>
+                <span class="anna-proscons__icon anna-proscons__icon--pro">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Required for limited companies by law
+              </li>
+            </ul>
+          </article>
+
+          <!-- CONS / Disadvantages -->
+          <article class="anna-proscons__card anna-proscons__card--cons">
+            <h3 class="anna-proscons__card-title">Disadvantages</h3>
+            <ul class="anna-proscons__list">
+              <li>
+                <span class="anna-proscons__icon anna-proscons__icon--con">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </span>
+                Monthly fees on some plans (free options exist, but with limits)
+              </li>
+              <li>
+                <span class="anna-proscons__icon anna-proscons__icon--con">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </span>
+                Another account to manage alongside your personal one
+              </li>
+              <li>
+                <span class="anna-proscons__icon anna-proscons__icon--con">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </span>
+                Setup needs ID verification and (for ltd companies) incorporation docs
+              </li>
+              <li>
+                <span class="anna-proscons__icon anna-proscons__icon--con">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </span>
+                Free tiers often cap transactions, transfers, or cash deposits
+              </li>
+              <li>
+                <span class="anna-proscons__icon anna-proscons__icon--con">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </span>
+                Cash deposits often cost extra or require a third-party network
+              </li>
+              <li>
+                <span class="anna-proscons__icon anna-proscons__icon--con">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </span>
+                Switching providers later can mean re-onboarding clients and suppliers
+              </li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="preview-notes">
+
+    <h3>What this block is</h3>
+    <p>Pros and Cons — two side-by-side cards weighing up an option. Used for educational content where a balanced view is the point: SEO landing pages ("Is X right for you?"), explainer articles, and product comparison pages where the question is "should I do this at all?" rather than "which provider should I pick?"</p>
+
+    <h3>The palette exception</h3>
+    <p>This is the <em>only</em> block in the system that mixes the emerald and terracotta palettes inside its own bounds. Normally rule 1 says the two palettes never mix. Here the contrast IS the structural point — emerald-for-good and terracotta-for-bad is immediately legible without reading the labels. Don't generalise from this; every other block still follows rule 1.</p>
+
+    <h3>Card structure</h3>
+    <p>Each card has a 2px border in its colour (emerald-500 or terracotta-500) with the top edge bumped up to 6px — a subtle "label cap" effect that signals which side you're reading. <code>border-radius: 16px</code>, padded at 32px (<code>--space-8</code>) inside.</p>
+
+    <h3>Icon style</h3>
+    <p>Reuses the existing checklist icon pattern: 24px pastel circle (emerald-50 or terracotta-50) with a coloured stroke icon inside (emerald-500 check or terracotta-500 X). Same DNA as the hero checklists in the sample pages.</p>
+
+    <h3>Heading alignment</h3>
+    <p>Left-aligned, unlike the Blog and Comparison blocks which centre theirs. The two-column reading pattern below makes a centred heading feel disconnected from the content — a left-aligned heading anchors the eye at the start of the left card.</p>
+
+    <h3>Authoring the content</h3>
+    <p>The copy brief should specify:</p>
+    <pre style="background: var(--color-neutral-900); color: var(--color-white); padding: 16px; border-radius: 12px; overflow-x: auto; font-size: 13px;">Title:  What are the pros and cons of business bank accounts?
+Intro:  A dedicated business account isn't always legally required...
+
+Pros (Advantages):
+  - Keeps business and personal finances cleanly separated
+  - Simplifies bookkeeping and tax returns
+  - ...
+
+Cons (Disadvantages):
+  - Monthly fees on some plans (free options exist, but with limits)
+  - Another account to manage alongside your personal one
+  - ...</pre>
+    <p>Aim for 4&ndash;6 items per side so both cards read as a similar length. Balanced length is what makes the block feel like genuine analysis rather than spin.</p>
+
+    <h3>Zone placement</h3>
+    <p>White zones only. On a coloured zone, one of the two card colours would clash with the surrounding tint (emerald-50 zone + terracotta card, or vice versa).</p>
+
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANNA — Nav, Sub-nav, Hero variants (v4)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-neutral-50:  #F7F6F5;
+  --color-neutral-100: #F1EFEF;
+  --color-neutral-200: #D5D0CF;
+  --color-neutral-300: #B9B1B0;
+  --color-neutral-600: #736664;
+  --color-neutral-900: #270E0B;
+  --color-terracotta-50:  #FAEDEB;
+  --color-terracotta-100: #F5DBD7;
+  --color-terracotta-200: #F0C9C4;
+  --color-terracotta-500: #CD4A39;
+  --color-emerald-50:  #E5F3EF;
+  --color-emerald-100: #CCE7DF;
+  --color-emerald-200: #B2DBCF;
+  --color-emerald-500: #008660;
+  --color-emerald-700: #00533B;
+  --color-white: #FFFFFF;
+
+  --font-family-base: 'Inter', system-ui, sans-serif;
+  --font-weight-regular:   400;
+  --font-weight-medium:    500;
+  --font-weight-semibold:  600;
+  --font-weight-bold:      700;
+  --font-weight-extrabold: 800;
+
+  --font-display-desktop: 800 56px / 1.15 var(--font-family-base);
+  --font-h1-desktop:      700 48px / 1.15 var(--font-family-base);
+  --font-h2-desktop:      600 34px / 1.15 var(--font-family-base);
+  --font-h3-desktop:      600 28px / 1.15 var(--font-family-base);
+  --font-display-mobile:  800 48px / 1.15 var(--font-family-base);
+  --font-h1-mobile:       700 34px / 1.15 var(--font-family-base);
+  --font-h2-mobile:       600 28px / 1.15 var(--font-family-base);
+
+  --font-paragraph-large:   400 18px / 1.50 var(--font-family-base);
+  --font-paragraph-default: 400 16px / 1.50 var(--font-family-base);
+  --font-paragraph-small:   400 14px / 1.50 var(--font-family-base);
+
+  --letter-spacing-heading: -0.025em;
+  --letter-spacing-body:    -0.010em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  --layout-max-width:                1440px;
+  --layout-edge-padding:               76px;
+  --radius-default: 20px;
+  --radius-pill:   999px;
+}
+
+.anna-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-semibold);
+  font-size: 16px; line-height: 1;
+  text-decoration: none; cursor: pointer;
+  border: 1px solid transparent;
+  padding: var(--space-3) var(--space-5);
+  white-space: nowrap;
+  transition: opacity 150ms ease;
+}
+.anna-button:hover { opacity: 0.9; }
+.anna-button[data-size="small"] { padding: var(--space-2) var(--space-4); font-size: 14px; }
+.anna-button[data-variant="primary"]   { background: var(--color-neutral-900); color: var(--color-white); border-color: var(--color-neutral-900); }
+.anna-button[data-variant="secondary"] { background: transparent;             color: var(--color-neutral-900); border-color: var(--color-neutral-900); }
+.anna-button[data-on-dark="true"][data-variant="primary"]   { background: var(--color-white); color: var(--color-neutral-900); border-color: var(--color-white); }
+.anna-button[data-on-dark="true"][data-variant="secondary"] { background: transparent;       color: var(--color-white);       border-color: var(--color-white); }
+
+.anna-title {
+  color: var(--color-neutral-900);
+  letter-spacing: var(--letter-spacing-heading);
+  margin: 0; text-wrap: balance;
+}
+.anna-title[data-level="display"] { font: var(--font-display-desktop); letter-spacing: var(--letter-spacing-heading); }
+.anna-title[data-level="h1"]      { font: var(--font-h1-desktop); letter-spacing: var(--letter-spacing-heading); }
+.anna-title[data-level="h2"]      { font: var(--font-h2-desktop); letter-spacing: var(--letter-spacing-heading); }
+@media (max-width: 1023px) {
+  .anna-title[data-level="display"] { font: var(--font-display-mobile); letter-spacing: var(--letter-spacing-heading); }
+  .anna-title[data-level="h1"]      { font: var(--font-h1-mobile); letter-spacing: var(--letter-spacing-heading); }
+  .anna-title[data-level="h2"]      { font: var(--font-h2-mobile); letter-spacing: var(--letter-spacing-heading); }
+}
+
+.anna-logo {
+  display: inline-block;
+  height: 40px;
+  width: 110px;
+  flex-shrink: 0;
+}
+.anna-logo svg { height: 100%; width: 100%; display: block; }
+.anna-trustpilot-logo { display: inline-block; height: 18px; width: 94px; flex-shrink: 0; }
+.anna-trustpilot-logo svg { height: 100%; width: 100%; display: block; }
+
+.anna-nav {
+  width: 100%;
+  background: var(--color-white);
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(100% - 1px),
+    rgba(39, 14, 11, 0.4) calc(100% - 1px),
+    rgba(39, 14, 11, 0.4) 100%
+  );
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.anna-nav__inner {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-5) var(--layout-edge-padding);
+  gap: var(--space-8);
+}
+.anna-nav__links {
+  display: flex; gap: var(--space-8); align-items: center;
+  list-style: none; margin: 0; padding: 0;
+}
+.anna-nav__link {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-medium);
+  font-size: 16px;
+  color: var(--color-neutral-900);
+  text-decoration: none;
+  display: inline-flex; align-items: center;
+  gap: var(--space-1);
+  letter-spacing: var(--letter-spacing-body);
+}
+.anna-nav__link svg { width: 14px; height: 14px; }
+.anna-nav__actions { display: flex; gap: var(--space-3); align-items: center; flex-shrink: 0; }
+
+.anna-subnav { width: 100%; background: var(--color-neutral-900); }
+.anna-subnav__inner {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  display: flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-3) var(--layout-edge-padding);
+}
+.anna-subnav__link {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-medium);
+  font-size: 14px;
+  color: var(--color-white);
+  text-decoration: none;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  letter-spacing: var(--letter-spacing-body);
+}
+.anna-subnav__link[aria-current="page"] { background: var(--color-white); color: var(--color-neutral-900); }
+
+.anna-hero { width: 100%; position: relative; }
+.anna-hero__inner {
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: var(--space-24) var(--layout-edge-padding);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  align-items: center;
+}
+.anna-hero__textcol { display: flex; flex-direction: column; gap: var(--space-6); max-width: 540px; }
+.anna-hero__supporting {
+  font: var(--font-paragraph-large);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-neutral-900);
+  margin: 0;
+}
+.anna-hero__buttons { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-2); }
+.anna-hero__imageslot {
+  border-radius: var(--radius-default);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-neutral-600);
+  font: var(--font-paragraph-small);
+  text-align: center;
+}
+
+.anna-hero[data-variant="homepage"][data-palette="terracotta"] { background: var(--color-terracotta-50); }
+.anna-hero[data-variant="homepage"][data-palette="emerald"]    { background: var(--color-emerald-50); }
+.anna-hero[data-variant="homepage"][data-palette="terracotta"] .anna-hero__imageslot { background: var(--color-terracotta-200); }
+.anna-hero[data-variant="homepage"][data-palette="emerald"]    .anna-hero__imageslot { background: var(--color-emerald-200); }
+.anna-hero[data-variant="homepage"] .anna-hero__imageslot { aspect-ratio: 1 / 0.78; }
+
+.anna-divider {
+  width: 100%;
+  height: 102px;
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% 102px;
+  display: block;
+}
+.anna-divider[data-palette="terracotta"][data-position="bottom"] {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 102' preserveAspectRatio='none'><path d='M0,0 L0,22 Q720,142 1440,22 L1440,0 Z' fill='%23FAEDEB'/></svg>");
+}
+.anna-divider[data-palette="emerald"][data-position="bottom"] {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 102' preserveAspectRatio='none'><path d='M0,0 L0,22 Q720,142 1440,22 L1440,0 Z' fill='%23E5F3EF'/></svg>");
+}
+@media (max-width: 1023px) {
+  .anna-divider { height: 50px; background-size: 100% 50px; }
+}
+
+.anna-hero[data-variant="sublevel"] { background: var(--color-white); }
+.anna-hero[data-variant="sublevel"] .anna-hero__inner { padding: var(--space-32) var(--layout-edge-padding); }
+.anna-hero[data-variant="sublevel"] .anna-hero__imageslot {
+  background: var(--color-neutral-100);
+  aspect-ratio: 1 / 0.78;
+  max-width: 460px; margin-left: auto; width: 80%;
+}
+.anna-hero[data-variant="sublevel"] .anna-hero__textcol { gap: var(--space-5); }
+
+.anna-hero__checklist {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);
+}
+.anna-hero__checklist li {
+  display: flex; align-items: center; gap: var(--space-2);
+  font: var(--font-paragraph-small);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-neutral-900);
+}
+.anna-hero__check {
+  width: 20px; height: 20px; flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-emerald-50);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.anna-hero__check svg { width: 12px; height: 12px; color: var(--color-emerald-500); }
+
+.anna-hero__trustpilot {
+  display: inline-flex; align-items: center; gap: var(--space-3);
+  margin-top: var(--space-4);
+  font-family: var(--font-family-base);
+  font-size: 14px;
+  color: var(--color-neutral-600);
+}
+.anna-hero__trustpilot-stars { display: inline-flex; gap: 2px; }
+.anna-hero__trustpilot-star {
+  width: 22px; height: 22px;
+  background: #00B67A;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--color-white);
+  font-size: 14px; line-height: 1;
+}
+.anna-hero__trustpilot-star--half {
+  background: linear-gradient(to right, #00B67A 50%, #DCDCE6 50%);
+}
+
+@media (max-width: 1023px) {
+  .anna-hero__inner { grid-template-columns: 1fr; padding: var(--space-12) var(--space-6); gap: var(--space-10); }
+  .anna-hero[data-variant="sublevel"] .anna-hero__inner { padding: var(--space-16) var(--space-6); }
+  .anna-hero[data-variant="sublevel"] .anna-hero__imageslot { width: 100%; max-width: none; margin: 0; }
+  .anna-nav__links { display: none; }
+  .anna-subnav__inner { overflow-x: auto; }
+}
+
+body { margin: 0; font-family: var(--font-family-base); background: var(--color-neutral-100); color: var(--color-neutral-900); }
+.page-header {
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+  padding: var(--space-10) var(--space-20);
+  text-align: center;
+}
+.page-header h1 { font: var(--font-h2-desktop); letter-spacing: var(--letter-spacing-heading); margin: 0; color: var(--color-white); }
+.page-header p  { font: var(--font-paragraph-default); color: var(--color-neutral-300); margin: var(--space-2) 0 0; }
+.preview-label  { background: var(--color-neutral-100); padding: var(--space-10) var(--layout-edge-padding) var(--space-4); }
+.preview-label h2 { font: var(--font-h3-desktop); letter-spacing: var(--letter-spacing-heading); margin: 0 0 var(--space-2); max-width: var(--layout-max-width); margin-left: auto; margin-right: auto; }
+.preview-label p  { font: var(--font-paragraph-default); color: var(--color-neutral-600); margin: 0; max-width: 720px; margin-left: auto; margin-right: auto; }
+.changes-list {
+  background: var(--color-emerald-50);
+  padding: var(--space-6) var(--layout-edge-padding);
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+}
+.changes-list-inner { max-width: var(--layout-max-width); margin: 0 auto; }
+.changes-list h3 { margin: 0 0 var(--space-3); font-size: 20px; font-weight: 600; letter-spacing: var(--letter-spacing-heading); }
+.changes-list ul { margin: 0; padding-left: var(--space-5); }
+.changes-list li + li { margin-top: var(--space-1); }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+</style>
+</head>
+<body>
+
+<!-- SVG sprite: define logos once, reference everywhere -->
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="anna-logo" viewBox="0 0 110 40">
+    <path fill-rule="evenodd" clip-rule="evenodd" fill="#E9624E" d="M15.8888 20.0203C15.7341 20.0053 15.8155 19.899 15.7023 19.8744C15.7023 19.6399 15.7025 19.4044 15.7014 19.1689C15.7014 19.162 15.6876 19.155 15.6803 19.148C15.6615 19.1352 15.6427 19.1224 15.6232 19.109C15.6232 19.037 15.6232 18.9646 15.6232 18.8927C15.5958 18.8725 15.5443 18.8508 15.5471 18.8333C15.5583 18.764 15.4718 18.7432 15.4266 18.7025C15.2811 18.7085 15.2445 18.6102 15.1354 18.5622C15.1354 18.4885 15.1354 18.4093 15.1354 18.3521C15.0758 18.28 15.0331 18.2283 14.9856 18.1705C14.9856 18.1066 14.9856 18.0343 14.9856 17.9784C15.0449 17.9064 15.0938 17.8472 15.1498 17.7793C15.1498 17.6988 15.1498 17.6091 15.1498 17.524C15.1749 17.5068 15.1937 17.4941 15.2148 17.4796C15.2148 17.4201 15.2148 17.3594 15.2148 17.3044C15.1874 17.2857 15.1687 17.2729 15.1436 17.2558C15.1436 17.0882 15.143 16.9164 15.1445 16.7445C15.1446 16.7284 15.1578 16.7123 15.1651 16.6961C15.1839 16.6834 15.2027 16.6705 15.2225 16.6571C15.2225 16.6034 15.2225 16.5491 15.2225 16.4955C15.25 16.4752 15.2766 16.4555 15.302 16.4367C15.302 16.3271 15.302 16.2184 15.302 16.1103C15.2076 16.0691 15.2207 15.9836 15.1494 15.94C15.1494 15.8467 15.1494 15.757 15.1494 15.6755C15.1778 15.6506 15.1977 15.633 15.2167 15.6163C15.1881 15.5969 15.1692 15.584 15.1436 15.5665C15.1436 15.354 15.1436 15.1369 15.1436 14.9197C15.1436 14.9015 15.1416 14.8832 15.1445 14.8653C15.1457 14.8578 15.1574 14.851 15.1778 14.8299C15.2087 14.8105 15.2575 14.7798 15.3023 14.7513C15.3023 14.602 15.3023 14.457 15.3023 14.3302C15.2164 14.2186 15.1415 14.1215 15.0715 14.0305C15.0715 13.8633 15.0715 13.7014 15.0715 13.5588C15.0906 13.5192 15.1526 13.5166 15.1247 13.4828C15.1044 13.469 15.0856 13.4562 15.0637 13.4412C15.0637 13.2076 15.064 12.972 15.0627 12.7364C15.0627 12.7295 15.0474 12.7229 15.0287 12.7074C15.0213 12.7027 15.0018 12.6906 14.9835 12.679C14.9835 12.5321 14.9835 12.387 14.9835 12.2367C14.8607 12.1878 14.8184 12.0971 14.7602 12.0151C14.8653 11.9387 14.8704 11.8234 14.9831 11.7502C14.9897 11.7459 14.9839 11.7327 14.9839 11.7236C14.9839 11.6964 14.9839 11.6694 14.9839 11.6438C15.0149 11.6149 15.0749 11.6004 15.0579 11.5323C14.9452 11.4838 14.9691 11.3582 14.8581 11.2881C14.7424 11.2152 14.724 11.096 14.5865 11.0426C14.5718 10.9956 14.6133 10.9469 14.5509 10.9112C14.5248 10.9099 14.4991 10.9085 14.5152 10.9094C14.4357 10.9432 14.3805 10.9667 14.3561 10.9771C14.3437 11.0391 14.3498 11.0788 14.3264 11.1072C14.3015 11.1371 14.2522 11.1575 14.2685 11.2046C14.2891 11.2204 14.3149 11.2402 14.3437 11.2622C14.3437 11.3315 14.3437 11.4037 14.3437 11.4777C14.3096 11.5108 14.2365 11.5334 14.2664 11.5884C14.297 11.6165 14.3564 11.6314 14.3489 11.6618C14.3353 11.7272 14.2279 11.7506 14.2642 11.8171C14.2926 11.869 14.1846 11.8889 14.1892 11.9302C14.1958 11.9901 14.0972 12.0095 14.0979 12.0712C14.0983 12.1038 14.0096 12.1334 13.9749 12.1705C13.9352 12.2128 13.9309 12.2693 13.8634 12.3039C13.8634 12.4112 13.8634 12.5196 13.8634 12.6278C13.7284 12.6691 13.845 12.7899 13.7195 12.8331C13.7121 12.894 13.7046 12.9551 13.6978 13.0114C13.6726 13.0286 13.6538 13.0414 13.631 13.057C13.631 13.2167 13.631 13.3794 13.631 13.5422C13.6036 13.5633 13.5779 13.5831 13.549 13.6054C13.549 13.6744 13.549 13.7467 13.549 13.8223C13.4453 13.8901 13.3399 13.9588 13.2761 14.0004C13.1897 14.1176 13.1289 14.1999 13.0682 14.2825C13.0682 14.3096 13.0682 14.3369 13.0681 14.3642C13.1035 14.3989 13.177 14.4214 13.1477 14.4755C13.1195 14.4965 13.093 14.5162 13.0653 14.5367C13.0653 14.6089 13.0653 14.6809 13.0653 14.7262C13.0029 14.817 12.9791 14.9033 12.9029 14.9503C12.794 15.0176 12.8884 15.1333 12.7506 15.1832C12.7506 15.2367 12.7506 15.2908 12.7506 15.335C12.6938 15.4019 12.6439 15.4605 12.5864 15.528C12.5864 15.5716 12.5864 15.6255 12.5864 15.6774C12.5648 15.6922 12.546 15.705 12.5132 15.7274C12.5132 15.8149 12.5132 15.9122 12.5132 16.0066C12.4047 16.0306 12.4581 16.1093 12.387 16.1414C12.299 16.181 12.3963 16.2636 12.304 16.3096C12.2452 16.3388 12.271 16.4128 12.1897 16.4391C12.1897 16.5118 12.1897 16.5844 12.1897 16.6554C12.1618 16.6761 12.1353 16.6956 12.1076 16.7162C12.1076 16.7521 12.1076 16.7878 12.1076 16.8193C12.0779 16.8425 12.0527 16.8625 12.0255 16.884C12.0255 17.0286 12.0255 17.1729 12.0255 17.2964C11.9648 17.3734 11.9179 17.4329 11.8612 17.5048C11.8612 17.5634 11.8612 17.6343 11.8612 17.6983C11.8327 17.7178 11.8139 17.7305 11.7931 17.7448C11.7931 17.8338 11.7931 17.9242 11.7931 18.0144C11.7654 18.0348 11.7385 18.0543 11.7111 18.0744C11.7111 18.1099 11.7111 18.1461 11.7111 18.1812C11.6834 18.2015 11.6567 18.2211 11.6289 18.2416C11.6289 18.2957 11.6289 18.3495 11.6289 18.4019C11.6076 18.4164 11.5888 18.4292 11.5561 18.4516C11.5561 18.5573 11.5561 18.6727 11.5561 18.7561C11.4862 18.8444 11.4391 18.9038 11.3825 18.9753C11.3825 19.0526 11.3825 19.1418 11.3825 19.2267C11.2878 19.2639 11.3283 19.3522 11.2323 19.3811C11.2323 19.4718 11.2323 19.5626 11.2323 19.6525C11.2047 19.6726 11.178 19.6921 11.1502 19.7125C11.1502 19.7484 11.1502 19.7843 11.1502 19.8163C11.1209 19.8391 11.0954 19.859 11.0681 19.8804C11.0681 19.9704 11.0681 20.0604 11.0681 20.1471C11.0447 20.1631 11.0258 20.1759 11 20.1936C11 20.2859 11 20.3831 11 20.4375C11.083 20.5127 11.1363 20.561 11.1863 20.6061C11.2316 20.5814 11.2614 20.5653 11.2948 20.5472C11.4527 20.5472 11.6102 20.5472 11.7591 20.5472C11.7859 20.5289 11.8048 20.516 11.8235 20.5032C11.8358 20.5015 11.8481 20.4984 11.8603 20.4984C12.2193 20.4981 12.5782 20.4983 12.9371 20.4975C12.9476 20.4975 12.9582 20.489 12.9687 20.4843C12.9875 20.4716 13.0062 20.4587 13.0258 20.4454C13.054 20.4629 13.0823 20.4805 13.1097 20.4977C13.1633 20.4977 13.2163 20.4977 13.2665 20.4977C13.2972 20.4784 13.326 20.4605 13.3563 20.4416C13.4353 20.4416 13.5143 20.4416 13.59 20.4416C13.6119 20.4267 13.6307 20.4138 13.6582 20.3951C13.7651 20.3951 13.8809 20.3951 13.9948 20.3951C14.0534 20.4361 14.11 20.4761 14.1854 20.4131C14.1867 20.395 14.1879 20.3772 14.1892 20.3596C14.227 20.3337 14.2646 20.3081 14.3038 20.2814C14.4879 20.2814 14.6735 20.2814 14.8613 20.2814C14.888 20.298 14.9166 20.3159 14.9443 20.3333C14.9731 20.3152 15.002 20.2971 15.0295 20.28C15.1982 20.2941 15.3136 20.2188 15.4591 20.166C15.5224 20.166 15.6 20.166 15.6062 20.166C15.7214 20.1066 15.7915 20.0705 15.8888 20.0203Z"/>
+  </symbol>
+  <symbol id="anna-trustpilot" viewBox="0 0 94 18">
+    <path d="M9.37185 13.5278L13.4441 12.4958L15.1456 17.7396L9.37185 13.5278ZM18.7437 6.74996H11.5753L9.37185 0L7.16835 6.74996H0L5.80162 10.9338L3.59812 17.6838L9.39974 13.4999L12.97 10.9338L18.7437 6.74996Z" fill="#008660"/>
+    <path d="M30.2006 2.99479V14.3698H27.8647V2.99479H30.2006ZM33.7006 2.99479V4.83072H24.4194V2.99479H33.7006Z" fill="#101010"/>
+    <path d="M36.599 7.76041V14.3698H34.349V5.91666H36.4662L36.599 7.76041ZM39.1459 5.86197L39.1069 7.94791C38.9975 7.93229 38.8647 7.91927 38.7084 7.90885C38.5574 7.89322 38.4194 7.88541 38.2944 7.88541C37.9766 7.88541 37.7006 7.92708 37.4662 8.01041C37.2371 8.08854 37.0444 8.20572 36.8881 8.36197C36.7371 8.51822 36.6225 8.70833 36.5444 8.93229C36.4714 9.15624 36.4298 9.41145 36.4194 9.69791L35.9662 9.55729C35.9662 9.01041 36.0209 8.50781 36.1303 8.04947C36.2397 7.58593 36.3985 7.18229 36.6069 6.83854C36.8204 6.49479 37.0808 6.22916 37.3881 6.04166C37.6954 5.85416 38.047 5.76041 38.4428 5.76041C38.5678 5.76041 38.6954 5.77083 38.8256 5.79166C38.9558 5.80729 39.0626 5.83072 39.1459 5.86197Z" fill="#101010"/>
+    <path d="M45.2084 12.3463V5.91666H47.4584V14.3698H45.3412L45.2084 12.3463ZM45.4584 10.612L46.1225 10.5963C46.1225 11.1588 46.0574 11.6823 45.9272 12.1667C45.797 12.6458 45.6016 13.0625 45.3412 13.4167C45.0808 13.7656 44.7527 14.0391 44.3569 14.237C43.961 14.4297 43.4949 14.526 42.9584 14.526C42.547 14.526 42.1667 14.4687 41.8178 14.3542C41.474 14.2344 41.1772 14.0495 40.9272 13.7995C40.6824 13.5443 40.4897 13.2187 40.349 12.8229C40.2136 12.4219 40.1459 11.9401 40.1459 11.3776V5.91666H42.3959V11.3932C42.3959 11.6432 42.4246 11.8542 42.4819 12.026C42.5444 12.1979 42.6303 12.3385 42.7397 12.4479C42.849 12.5573 42.9766 12.6354 43.1225 12.6823C43.2735 12.7292 43.4402 12.7526 43.6225 12.7526C44.086 12.7526 44.4506 12.6588 44.7162 12.4713C44.9871 12.2838 45.1772 12.0286 45.2865 11.7057C45.4011 11.3776 45.4584 11.013 45.4584 10.612Z" fill="#101010"/>
+    <path d="M53.7475 12.0338C53.7475 11.8724 53.7006 11.7266 53.6069 11.5963C53.5131 11.4661 53.3386 11.3463 53.0834 11.237C52.8334 11.1224 52.4714 11.0182 51.9975 10.9245C51.5704 10.8307 51.172 10.7135 50.8022 10.5729C50.4376 10.4271 50.1199 10.2526 49.849 10.0495C49.5834 9.84635 49.3751 9.60677 49.224 9.33072C49.073 9.04947 48.9975 8.72916 48.9975 8.36979C48.9975 8.01562 49.073 7.68229 49.224 7.36979C49.3803 7.05729 49.6016 6.78124 49.8881 6.54166C50.1798 6.29687 50.5339 6.10677 50.9506 5.97135C51.3725 5.83072 51.8464 5.76041 52.3725 5.76041C53.1069 5.76041 53.7371 5.8776 54.2631 6.11197C54.7944 6.34635 55.2006 6.66927 55.4819 7.08072C55.7683 7.48697 55.9115 7.95052 55.9115 8.47135H53.6615C53.6615 8.2526 53.6147 8.05729 53.5209 7.88541C53.4324 7.70833 53.2917 7.57031 53.099 7.47135C52.9115 7.36718 52.6667 7.3151 52.3647 7.3151C52.1147 7.3151 51.8985 7.35937 51.7162 7.44791C51.5339 7.53124 51.3933 7.64583 51.2944 7.79166C51.2006 7.93229 51.1537 8.08854 51.1537 8.26041C51.1537 8.39062 51.1798 8.50781 51.2319 8.61197C51.2891 8.71093 51.3803 8.80208 51.5053 8.88541C51.6303 8.96874 51.7917 9.04687 51.9897 9.11979C52.1928 9.18749 52.4428 9.24999 52.7397 9.30729C53.349 9.43229 53.8933 9.59635 54.3725 9.79947C54.8516 9.99739 55.2319 10.2682 55.5131 10.612C55.7944 10.9505 55.935 11.3958 55.935 11.9479C55.935 12.3229 55.8516 12.6667 55.685 12.9792C55.5183 13.2917 55.2787 13.5651 54.9662 13.7995C54.6537 14.0286 54.2787 14.2083 53.8412 14.3385C53.4089 14.4635 52.922 14.526 52.3803 14.526C51.5938 14.526 50.9272 14.3854 50.3803 14.1042C49.8386 13.8229 49.4272 13.4661 49.1459 13.0338C48.8699 12.5963 48.7319 12.1484 48.7319 11.6901H50.8647C50.8751 11.9974 50.9532 12.2448 51.099 12.4323C51.2501 12.6198 51.4402 12.7552 51.6694 12.8385C51.9037 12.9219 52.1563 12.9635 52.4272 12.9635C52.7188 12.9635 52.961 12.9245 53.1537 12.8463C53.3464 12.763 53.4923 12.6536 53.5912 12.5182C53.6954 12.3776 53.7475 12.2161 53.7475 12.0338Z" fill="#101010"/>
+    <path d="M61.5365 5.91666V7.51041H56.6147V5.91666H61.5365ZM57.8334 3.83072H60.0834V11.8229C60.0834 12.0677 60.1147 12.2552 60.1772 12.3854C60.2449 12.5156 60.3438 12.6068 60.474 12.6588C60.6042 12.7057 60.7683 12.7292 60.9662 12.7292C61.1069 12.7292 61.2319 12.724 61.3412 12.7135C61.4558 12.6979 61.5522 12.6823 61.6303 12.6667L61.6381 14.3229C61.4454 14.3854 61.2371 14.4349 61.0131 14.4713C60.7891 14.5078 60.5417 14.526 60.2709 14.526C59.7761 14.526 59.3438 14.4453 58.974 14.2838C58.6095 14.1172 58.3282 13.8516 58.1303 13.487C57.9324 13.1224 57.8334 12.6432 57.8334 12.0495V3.83072Z" fill="#101010"/>
+    <path d="M65.0678 7.54166V17.6198H62.8178V5.91666H64.9037L65.0678 7.54166ZM70.4194 10.0495V10.2135C70.4194 10.8281 70.3464 11.3984 70.2006 11.9245C70.06 12.4505 69.8516 12.9088 69.5756 13.2995C69.2996 13.6849 68.9558 13.987 68.5444 14.2057C68.1381 14.4193 67.6694 14.526 67.1381 14.526C66.6225 14.526 66.1746 14.4219 65.7944 14.2135C65.4141 14.0052 65.0938 13.7135 64.8334 13.3385C64.5782 12.9583 64.3725 12.5182 64.2162 12.0182C64.06 11.5182 63.9402 10.9818 63.8569 10.4088V9.97916C63.9402 9.36458 64.06 8.80208 64.2162 8.29166C64.3725 7.77604 64.5782 7.33072 64.8334 6.95572C65.0938 6.57552 65.4115 6.28124 65.7865 6.07291C66.1668 5.86458 66.6121 5.76041 67.1225 5.76041C67.6589 5.76041 68.1303 5.86197 68.5365 6.0651C68.948 6.26822 69.2918 6.55989 69.5678 6.9401C69.849 7.32031 70.06 7.77343 70.2006 8.29947C70.3464 8.82552 70.4194 9.40885 70.4194 10.0495ZM68.1615 10.2135V10.0495C68.1615 9.6901 68.1303 9.35937 68.0678 9.05729C68.0105 8.74999 67.9168 8.48177 67.7865 8.2526C67.6615 8.02343 67.4949 7.84635 67.2865 7.72135C67.0834 7.59114 66.836 7.52604 66.5444 7.52604C66.2371 7.52604 65.974 7.57552 65.7553 7.67447C65.5418 7.77343 65.3673 7.91666 65.2319 8.10416C65.0964 8.29166 64.9949 8.51562 64.9272 8.77604C64.8595 9.03645 64.8178 9.33072 64.8022 9.65885V10.7448C64.8282 11.1302 64.9011 11.4766 65.0209 11.7838C65.1407 12.0859 65.3256 12.3255 65.5756 12.5026C65.8256 12.6797 66.1537 12.7682 66.56 12.7682C66.8569 12.7682 67.1069 12.7031 67.31 12.5729C67.5131 12.4375 67.6772 12.2526 67.8022 12.0182C67.9324 11.7838 68.0235 11.513 68.0756 11.2057C68.1329 10.8984 68.1615 10.5677 68.1615 10.2135Z" fill="#101010"/>
+    <path d="M74.1928 5.91666V14.3698H71.935V5.91666H74.1928ZM71.7944 3.71354C71.7944 3.38541 71.9089 3.11458 72.1381 2.90104C72.3673 2.68749 72.6746 2.58072 73.06 2.58072C73.4402 2.58072 73.7449 2.68749 73.974 2.90104C74.2084 3.11458 74.3256 3.38541 74.3256 3.71354C74.3256 4.04166 74.2084 4.31249 73.974 4.52604C73.7449 4.73958 73.4402 4.84635 73.06 4.84635C72.6746 4.84635 72.3673 4.73958 72.1381 4.52604C71.9089 4.31249 71.7944 4.04166 71.7944 3.71354Z" fill="#101010"/>
+    <path d="M78.4272 2.36979V14.3698H76.1694V2.36979H78.4272Z" fill="#101010"/>
+    <path d="M79.9272 10.2292V10.0651C79.9272 9.44531 80.0157 8.87499 80.1928 8.35416C80.3699 7.82812 80.6277 7.37239 80.9662 6.98697C81.3048 6.60156 81.7214 6.30208 82.2162 6.08854C82.711 5.86979 83.2787 5.76041 83.9194 5.76041C84.56 5.76041 85.1303 5.86979 85.6303 6.08854C86.1303 6.30208 86.5496 6.60156 86.8881 6.98697C87.2319 7.37239 87.4923 7.82812 87.6694 8.35416C87.8464 8.87499 87.935 9.44531 87.935 10.0651V10.2292C87.935 10.8437 87.8464 11.4141 87.6694 11.9401C87.4923 12.4609 87.2319 12.9167 86.8881 13.3073C86.5496 13.6927 86.1329 13.9922 85.6381 14.2057C85.1433 14.4193 84.5756 14.526 83.935 14.526C83.2944 14.526 82.724 14.4193 82.224 14.2057C81.7293 13.9922 81.31 13.6927 80.9662 13.3073C80.6277 12.9167 80.3699 12.4609 80.1928 11.9401C80.0157 11.4141 79.9272 10.8437 79.9272 10.2292ZM82.1772 10.0651V10.2292C82.1772 10.5833 82.2084 10.9141 82.2709 11.2213C82.3334 11.5286 82.4324 11.7995 82.5678 12.0338C82.7084 12.263 82.8907 12.4427 83.1147 12.5729C83.3386 12.7031 83.6121 12.7682 83.935 12.7682C84.2475 12.7682 84.5157 12.7031 84.7397 12.5729C84.9636 12.4427 85.1433 12.263 85.2787 12.0338C85.4141 11.7995 85.5131 11.5286 85.5756 11.2213C85.6433 10.9141 85.6772 10.5833 85.6772 10.2292V10.0651C85.6772 9.72135 85.6433 9.39843 85.5756 9.09635C85.5131 8.78906 85.4115 8.51822 85.2709 8.28385C85.1355 8.04427 84.9558 7.85677 84.7319 7.72135C84.5079 7.58593 84.2371 7.51822 83.9194 7.51822C83.6016 7.51822 83.3308 7.58593 83.1069 7.72135C82.8881 7.85677 82.7084 8.04427 82.5678 8.28385C82.4324 8.51822 82.3334 8.78906 82.2709 9.09635C82.2084 9.39843 82.1772 9.72135 82.1772 10.0651Z" fill="#101010"/>
+    <path d="M93.4584 5.91666V7.51041H88.5365V5.91666H93.4584ZM89.7553 3.83072H92.0053V11.8229C92.0053 12.0677 92.0365 12.2552 92.099 12.3854C92.1668 12.5156 92.2657 12.6068 92.3959 12.6588C92.5261 12.7057 92.6902 12.7292 92.8881 12.7292C93.0287 12.7292 93.1537 12.724 93.2631 12.7135C93.3777 12.6979 93.474 12.6823 93.5522 12.6667L93.56 14.3229C93.3673 14.3854 93.1589 14.4349 92.935 14.4713C92.711 14.5078 92.4636 14.526 92.1928 14.526C91.698 14.526 91.2657 14.4453 90.8959 14.2838C90.5313 14.1172 90.2501 13.8516 90.0522 13.487C89.8543 13.1224 89.7553 12.6432 89.7553 12.0495V3.83072Z" fill="#101010"/>
+  </symbol>
+</svg>
+
+<header class="page-header">
+  <h1>Nav, Sub-nav & Hero variants (v4)</h1>
+  <p>Real ANNA logo (single-path) and real Trustpilot logo via SVG &lt;symbol&gt;/&lt;use&gt; pattern. Hero curve is a separate divider component beneath, not built into the Hero.</p>
+</header>
+
+<div class="changes-list">
+  <div class="changes-list-inner">
+    <h3>Changes from v3</h3>
+    <ul>
+      <li>ANNA logo: real single-path SVG you supplied, now defined once via &lt;symbol&gt; and referenced via &lt;use&gt; everywhere. Fill colour kept as <code>#E9624E</code> from your file — please confirm if this should be Terracotta-500 <code>#CD4A39</code> instead.</li>
+      <li>Trustpilot logo: also moved into the &lt;symbol&gt; sprite, referenced via &lt;use&gt;.</li>
+      <li>Second nav above sub-level hero now uses the real logo too (it was a placeholder in v3).</li>
+    </ul>
+  </div>
+</div>
+
+<!-- MAIN NAV -->
+<div class="preview-label">
+  <h2>Main navigation</h2>
+  <p>Real ANNA logo. Medium-weight links, hairline Dark Terracotta border.</p>
+</div>
+<nav class="anna-nav">
+  <div class="anna-nav__inner">
+    <a href="#" class="anna-logo" aria-label="ANNA"><svg><use href="#anna-logo"/></svg></a>
+    <ul class="anna-nav__links">
+      <li><a href="#" class="anna-nav__link">Business account <svg viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="#" class="anna-nav__link">+Taxes <svg viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="#" class="anna-nav__link">Register a company <svg viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="#" class="anna-nav__link">Pricing</a></li>
+      <li><a href="#" class="anna-nav__link">About <svg viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    </ul>
+    <div class="anna-nav__actions">
+      <a href="#" class="anna-button" data-variant="secondary" data-size="small">Login</a>
+      <a href="#" class="anna-button" data-variant="primary" data-size="small">Sign me up</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HOMEPAGE HERO Terracotta + Divider beneath -->
+<div class="preview-label">
+  <h2>Homepage Hero — Terracotta + bottom divider</h2>
+  <p>The Hero is a coloured section with no built-in curve. A divider component sits directly beneath it, identical to how every other coloured section terminates.</p>
+</div>
+<section class="anna-hero" data-variant="homepage" data-palette="terracotta">
+  <div class="anna-hero__inner">
+    <div class="anna-hero__textcol">
+      <h1 class="anna-title" data-level="h1">The business account that does MTD Self Assessment</h1>
+      <p class="anna-hero__supporting">
+        The all-in-one business app that can register your business, send and chase invoices, do your bookkeeping and file your VAT, Corporation Tax and MTD Self Assessment.
+      </p>
+      <div class="anna-hero__buttons">
+        <a href="#" class="anna-button" data-variant="primary">Open an account</a>
+        <a href="#" class="anna-button" data-variant="secondary">Learn more</a>
+      </div>
+    </div>
+    <div class="anna-hero__imageslot">
+      Image collage space<br>Do not use single image for a main page title block
+    </div>
+  </div>
+</section>
+<div class="anna-divider" data-palette="terracotta" data-position="bottom"></div>
+
+<!-- HOMEPAGE HERO Emerald + Divider -->
+<div class="preview-label">
+  <h2>Homepage Hero — Emerald + bottom divider</h2>
+  <p>Palette swap. Image slot Emerald-200.</p>
+</div>
+<section class="anna-hero" data-variant="homepage" data-palette="emerald">
+  <div class="anna-hero__inner">
+    <div class="anna-hero__textcol">
+      <h1 class="anna-title" data-level="h1">Lorem ipsum dolor sit amet, consectetur adipiscing</h1>
+      <p class="anna-hero__supporting">
+        Headings communicate the organization of the content on the page.
+      </p>
+      <div class="anna-hero__buttons">
+        <a href="#" class="anna-button" data-variant="primary">Placeholder</a>
+        <a href="#" class="anna-button" data-variant="secondary">Placeholder</a>
+      </div>
+    </div>
+    <div class="anna-hero__imageslot">
+      Image collage space<br>Do not use single image for a main page title block
+    </div>
+  </div>
+</section>
+<div class="anna-divider" data-palette="emerald" data-position="bottom"></div>
+
+<!-- SUB-LEVEL HERO with Trustpilot -->
+<div class="preview-label">
+  <h2>Sub-Level Hero — with Trustpilot</h2>
+  <p>Real Trustpilot logo. White background, no curvature, sub-nav above. Real ANNA logo in the nav.</p>
+</div>
+<nav class="anna-nav">
+  <div class="anna-nav__inner">
+    <a href="#" class="anna-logo" aria-label="ANNA"><svg><use href="#anna-logo"/></svg></a>
+    <ul class="anna-nav__links">
+      <li><a href="#" class="anna-nav__link">Business account</a></li>
+      <li><a href="#" class="anna-nav__link">+Taxes</a></li>
+      <li><a href="#" class="anna-nav__link">Pricing</a></li>
+    </ul>
+    <div class="anna-nav__actions">
+      <a href="#" class="anna-button" data-variant="secondary" data-size="small">Login</a>
+      <a href="#" class="anna-button" data-variant="primary" data-size="small">Sign me up</a>
+    </div>
+  </div>
+</nav>
+<div class="anna-subnav">
+  <div class="anna-subnav__inner">
+    <a href="#" class="anna-subnav__link" aria-current="page">Savings account</a>
+    <a href="#" class="anna-subnav__link">Business account</a>
+    <a href="#" class="anna-subnav__link">Auto Accountant</a>
+    <a href="#" class="anna-subnav__link">MTD for Self Assessment</a>
+  </div>
+</div>
+<section class="anna-hero" data-variant="sublevel">
+  <div class="anna-hero__inner">
+    <div class="anna-hero__textcol">
+      <h1 class="anna-title" data-level="h2">Lorem ipsum dolor sit amet, consectetur adipiscing</h1>
+      <p class="anna-hero__supporting">Headings communicate the organization of the content on the page.</p>
+      <ul class="anna-hero__checklist">
+        <li><span class="anna-hero__check"><svg viewBox="0 0 20 20" fill="none"><path d="M5 10.5l3.5 3.5L15 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lorem ipsum dolor sit amet</li>
+        <li><span class="anna-hero__check"><svg viewBox="0 0 20 20" fill="none"><path d="M5 10.5l3.5 3.5L15 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Lorem ipsum dolor sit amet</li>
+      </ul>
+      <div class="anna-hero__buttons">
+        <a href="#" class="anna-button" data-variant="primary">Placeholder</a>
+        <a href="#" class="anna-button" data-variant="secondary">Placeholder</a>
+      </div>
+      <div class="anna-hero__trustpilot">
+        <span class="anna-trustpilot-logo"><svg><use href="#anna-trustpilot"/></svg></span>
+        <span class="anna-hero__trustpilot-stars">
+          <span class="anna-hero__trustpilot-star">★</span>
+          <span class="anna-hero__trustpilot-star">★</span>
+          <span class="anna-hero__trustpilot-star">★</span>
+          <span class="anna-hero__trustpilot-star">★</span>
+          <span class="anna-hero__trustpilot-star anna-hero__trustpilot-star--half">★</span>
+        </span>
+        <span>4,026 reviews</span>
+      </div>
+    </div>
+    <div class="anna-hero__imageslot">
+      Image collage space<br>Do not use single image for a main page
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

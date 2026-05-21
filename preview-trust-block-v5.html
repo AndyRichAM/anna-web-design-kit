@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANNA — TrustBlock (v5)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --color-neutral-50:  #F7F6F5;
+  --color-neutral-100: #F1EFEF;
+  --color-neutral-200: #D5D0CF;
+  --color-neutral-300: #B9B1B0;
+  --color-neutral-600: #736664;
+  --color-neutral-900: #270E0B;
+
+  --color-emerald-50:  #E5F3EF;
+  --color-emerald-500: #008660;
+
+  --color-white: #FFFFFF;
+
+  --font-family-base: 'Inter', system-ui, sans-serif;
+
+  --font-display-desktop: 800 56px / 1.15 var(--font-family-base);
+  --font-h1-desktop: 700 48px / 1.15 var(--font-family-base);
+  --font-h1-mobile:  700 34px / 1.15 var(--font-family-base);
+  --font-h2-desktop: 600 34px / 1.15 var(--font-family-base);
+  --font-paragraph-large:   400 18px / 1.50 var(--font-family-base);
+  --font-paragraph-default: 400 16px / 1.50 var(--font-family-base);
+  --font-paragraph-small:   400 14px / 1.50 var(--font-family-base);
+
+  --letter-spacing-heading: -0.025em;
+  --letter-spacing-body:    -0.010em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  --radius-default: 20px;
+  --radius-small:   16px;
+  --radius-pill:   999px;
+}
+
+/* =====================================================================
+   TrustBlock v4
+   ===================================================================== */
+.anna-trust-block {
+  padding: var(--layout-block-padding) var(--layout-edge-padding);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.anna-trust-block__container {
+  position: relative;
+  background: var(--color-emerald-500);
+  border-radius: var(--radius-default);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  height: 580px;
+  max-width: 100%;
+}
+.anna-trust-block__textcol {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-6);
+  padding: var(--space-16);
+  min-width: 0; /* allow shrinking inside grid track */
+}
+.anna-trust-block__title {
+  font: var(--font-display-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-white);
+  margin: 0;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+.anna-trust-block__supporting {
+  font: var(--font-paragraph-large);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-white);
+  margin: 0;
+  max-width: 460px;
+  overflow-wrap: break-word;
+}
+.anna-trust-block__stars {
+  display: inline-flex;
+  gap: var(--space-2);
+  color: var(--color-white);
+}
+.anna-trust-block__stars svg { width: 32px; height: 32px; }
+
+/* Reviews */
+.anna-trust-block__reviews {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  padding-right: var(--space-16);
+  overflow: hidden;
+  min-width: 0;
+}
+.anna-trust-block__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  animation: anna-trust-scroll 12s ease-in-out infinite alternate;
+}
+.anna-trust-block__column--offset {
+  animation-direction: alternate-reverse;
+}
+@keyframes anna-trust-scroll {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-45%); }
+}
+.anna-trust-block__review {
+  background: var(--color-white);
+  border-radius: var(--radius-small);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+.anna-trust-block__review-quote {
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-neutral-900);
+  margin: 0;
+}
+.anna-trust-block__review-stars {
+  display: inline-flex;
+  gap: var(--space-1);
+  color: var(--color-emerald-500);
+}
+.anna-trust-block__review-stars svg { width: 14px; height: 14px; }
+.anna-trust-block__review-author {
+  font: var(--font-paragraph-default);
+  font-weight: 500;
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-neutral-900);
+  margin: 0;
+}
+.anna-trust-block__controls {
+  display: flex;
+  gap: var(--space-4);
+  color: var(--color-white);
+  margin-top: var(--space-2);
+}
+.anna-trust-block__controls button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.85;
+}
+.anna-trust-block__controls svg { width: 24px; height: 24px; }
+
+/* =====================================================================
+   Preview chrome
+   ===================================================================== */
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-900);
+}
+.page-header {
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+  padding: var(--space-10) var(--space-20);
+  text-align: center;
+}
+.page-header h1 {
+  font: var(--font-h2-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  margin: 0;
+  color: var(--color-white);
+}
+.page-header p {
+  font: var(--font-paragraph-default);
+  color: var(--color-neutral-300);
+  margin: var(--space-2) 0 0;
+}
+.changes-list {
+  background: var(--color-emerald-50);
+  padding: var(--space-6) var(--space-20);
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+}
+.changes-list h3 {
+  margin: 0 0 var(--space-3);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-heading);
+}
+.changes-list ul { margin: 0; padding-left: var(--space-5); }
+.changes-list li + li { margin-top: var(--space-1); }
+.variant-section { background: var(--color-white); margin-top: var(--space-8); }
+.variant-label {
+  background: var(--color-neutral-50);
+  padding: var(--space-4) var(--space-20);
+  font: var(--font-paragraph-small);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-neutral-600);
+  border-top: 1px solid var(--color-neutral-200);
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+
+/* =====================================================================
+   Mobile (below 1024px)
+   ===================================================================== */
+@media (max-width: 1023px) {
+/* Mobile -------------------------------------------------------------- */
+.anna-trust-block {
+  padding: var(--space-8) var(--space-4);
+}
+.anna-trust-block .anna-trust-block__container {
+  grid-template-columns: minmax(0, 1fr); /* minmax(0,1fr) instead of 1fr to allow shrink */
+  height: auto;
+  padding: var(--space-8) 0;
+}
+.anna-trust-block .anna-trust-block__textcol {
+  padding: 0 var(--space-6);
+  gap: var(--space-5);
+  text-align: left;
+  min-width: 0;
+  max-width: 100%;
+}
+.anna-trust-block .anna-trust-block__title {
+  /* v4: back to H1 Bold (700, 34px) per Sam — was Display ExtraBold in v3 */
+  font: var(--font-h1-mobile);
+  letter-spacing: var(--letter-spacing-heading);
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+}
+.anna-trust-block .anna-trust-block__supporting {
+  font: var(--font-paragraph-default);
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+.anna-trust-block .anna-trust-block__stars svg {
+  width: 24px; height: 24px;
+}
+/* Mobile reviews: horizontal carousel.
+ First/last cards get explicit margin instead of column padding — this is
+ more reliable than padding on an overflow-x:auto container, and pins the
+ first card to the same 24px inset as the title and supporting text above. */
+.anna-trust-block .anna-trust-block__reviews {
+  display: block;
+  padding: var(--space-5) 0 0;
+  overflow: visible;
+  min-width: 0;
+}
+.anna-trust-block .anna-trust-block__column {
+  flex-direction: row;
+  animation: none;
+  gap: var(--space-3);
+  overflow-x: auto;
+  padding: 0;
+  scroll-padding-left: var(--space-6); /* snap alignment matches first-card inset */
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.anna-trust-block .anna-trust-block__column::-webkit-scrollbar { display: none; }
+.anna-trust-block .anna-trust-block__column--offset { display: none; }
+.anna-trust-block .anna-trust-block__review {
+  width: 270px;
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+.anna-trust-block .anna-trust-block__column > .anna-trust-block__review:first-child {
+  margin-left: var(--space-6); /* 24px — aligns with textcol left padding */
+}
+.anna-trust-block .anna-trust-block__column > .anna-trust-block__review:last-child {
+  margin-right: var(--space-6); /* mirror on the right so last card doesn't touch the edge */
+}
+}
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>TrustBlock — v5</h1>
+  <p>Mobile cards now use explicit left/right margins to align with copy</p>
+</header>
+
+<section class="changes-list">
+  <h3>Changes from v4</h3>
+  <ul>
+    <li><strong>Mobile carousel alignment:</strong> first card now sits at 24px from the container's left edge — the same inset as the title and supporting text above it. Implemented as a <code>margin-left</code> on the first card (and matching <code>margin-right</code> on the last) rather than padding on the scroll container. Padding on horizontal-overflow containers can be quirky across browsers; explicit child margins are more reliable.</li>
+    <li>Added <code>scroll-padding-left: 24px</code> on the column so scroll-snap also respects the inset.</li>
+    <li>Everything else unchanged from v4.</li>
+  </ul>
+</section>
+
+<!-- ====================================================================
+     Desktop
+     ==================================================================== -->
+<div class="variant-label">TrustBlock — desktop</div>
+<div class="variant-section">
+  <section class="anna-trust-block">
+    <div class="anna-trust-block__container">
+      <div class="anna-trust-block__textcol">
+        <h2 class="anna-trust-block__title">You'll love using ANNA</h2>
+        <p class="anna-trust-block__supporting">Business owners love ANNA, from our clever tools to the human touch that makes running your business feel so easy.</p>
+        <div class="anna-trust-block__stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+        </div>
+      </div>
+      <div class="anna-trust-block__reviews">
+        <div class="anna-trust-block__column">
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">Very quick response time. Answered my question clearly and even gave me some advice</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author">Jake Bradley</p>
+          </article>
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">Prompt reply and clear answer. Wanted to ask about how to change the address and the answer was very helpful</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author">Dr Ghaly</p>
+          </article>
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">This Anna account is super easy reliable and someone to help straight away whenever I need anything 10/10 wouldn't use another business account</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author">Frank Louis Perry</p>
+          </article>
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">Lovely team — quick response, friendly and they actually solve the problem. Genuinely recommend</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author">Sarah Williams</p>
+          </article>
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">Switching to ANNA was the best decision I made this year. Saves me hours every week</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author">Tom Reed</p>
+          </article>
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">Genuinely excellent service. Cannot recommend enough</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author">Priya Patel</p>
+          </article>
+        </div>
+        <div class="anna-trust-block__column anna-trust-block__column--offset">
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">When you've not been in this situation before, ANNA has made the experience as easy, and informative as possible. They are never to shy away from a question, and super efficient at responding. Can't fault the service</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author">Matthew Willan</p>
+          </article>
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">Always happy to help — I've been with ANNA for years and I can't fault them</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author">Jennifer Eaton</p>
+          </article>
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">I have used the Anna app for nearly 2 years and it's awesome! Being self employed submitting tax returns couldn't be easier. Not to mention fast payments. Invoices are easy to apply and the team have always been at hand when needed. Highly recommended!</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author">Faz</p>
+          </article>
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">Refreshingly simple. Banking shouldn't be hard work and ANNA just gets it</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author">Alex Hughes</p>
+          </article>
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">Super easy to set up and the support team are brilliant whenever I've had questions</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author">Liam O'Connor</p>
+          </article>
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">A genuine timesaver. Wish I'd switched sooner</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author">Emma Hart</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="anna-trust-block__reviews">
+          <div class="anna-trust-block__column">
+            <article class="anna-trust-block__review">
+              <p class="anna-trust-block__review-quote">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+              <div class="anna-trust-block__review-stars">
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              </div>
+              <p class="anna-trust-block__review-author">Jonathan Smith-Rowe<br><span style="font-weight:400; color:var(--color-neutral-600)">Ospreay Cleaning Co.</span></p>
+            </article>
+            <article class="anna-trust-block__review">
+              <p class="anna-trust-block__review-quote">Prompt reply and clear answer. Wanted to ask about how to change the address and the answer was very helpful</p>
+              <div class="anna-trust-block__review-stars">
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              </div>
+              <p class="anna-trust-block__review-author">Dr Ghaly</p>
+            </article>
+            <article class="anna-trust-block__review">
+              <p class="anna-trust-block__review-quote">This Anna account is super easy reliable and someone to help straight away whenever I need anything</p>
+              <div class="anna-trust-block__review-stars">
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              </div>
+              <p class="anna-trust-block__review-author">Frank Louis Perry</p>
+            </article>
+          </div>
+          <div class="anna-trust-block__column anna-trust-block__column--offset"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+</body>
+</html>

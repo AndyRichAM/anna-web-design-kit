@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANNA — Otter 1.0 Primitives Preview (v3)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-neutral-50:  #F7F6F5;
+  --color-neutral-100: #F1EFEF;
+  --color-neutral-200: #D5D0CF;
+  --color-neutral-300: #B9B1B0;
+  --color-neutral-400: #9D9392;
+  --color-neutral-500: #817574;
+  --color-neutral-600: #736664;
+  --color-neutral-700: #594A48;
+  --color-neutral-800: #402E2C;
+  --color-neutral-900: #270E0B;
+
+  --color-terracotta-50:  #FAEDEB;
+  --color-terracotta-100: #F5DBD7;
+  --color-terracotta-200: #F0C9C4;
+  --color-terracotta-300: #E6A59C;
+  --color-terracotta-400: #DC8074;
+  --color-terracotta-500: #CD4A39;
+  --color-terracotta-600: #B33120;
+  --color-terracotta-700: #9A1706;
+
+  --color-emerald-50:  #E5F3EF;
+  --color-emerald-100: #CCE7DF;
+  --color-emerald-200: #B2DBCF;
+  --color-emerald-300: #80C3B0;
+  --color-emerald-400: #4DAA90;
+  --color-emerald-500: #008660;
+  --color-emerald-600: #006D4E;
+  --color-emerald-700: #00533B;
+
+  --color-white: #FFFFFF;
+
+  --color-text-default:        var(--color-neutral-900);
+  --color-text-on-dark:        var(--color-white);
+  --color-text-muted:          var(--color-neutral-600);
+  --color-surface-base:        var(--color-white);
+  --color-surface-terracotta:  var(--color-terracotta-50);
+  --color-surface-emerald:     var(--color-emerald-50);
+  --color-surface-footer:      var(--color-neutral-900);
+  --color-button-primary-bg:   var(--color-neutral-900);
+  --color-button-primary-fg:   var(--color-white);
+  --color-button-secondary-bg: transparent;
+  --color-button-secondary-fg: var(--color-neutral-900);
+  --color-button-secondary-stroke: var(--color-neutral-900);
+
+  --font-family-base: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-weight-regular:   400;
+  --font-weight-medium:    500;
+  --font-weight-semibold:  600;
+  --font-weight-bold:      700;
+  --font-weight-extrabold: 800;
+
+  /* Correct weight hierarchy:
+     Display ExtraBold, H1 Bold, H2–H6 SemiBold */
+  --font-display-desktop: 800 56px / 1.15 var(--font-family-base);
+  --font-h1-desktop:      700 48px / 1.15 var(--font-family-base);
+  --font-h2-desktop:      600 34px / 1.15 var(--font-family-base);
+  --font-h3-desktop:      600 28px / 1.15 var(--font-family-base);
+  --font-h4-desktop:      600 24px / 1.15 var(--font-family-base);
+  --font-h5-desktop:      600 20px / 1.50 var(--font-family-base);
+  --font-h6-desktop:      600 16px / 1.50 var(--font-family-base);
+
+  --font-paragraph-large:   400 18px / 1.50 var(--font-family-base);
+  --font-paragraph-default: 400 16px / 1.50 var(--font-family-base);
+  --font-paragraph-small:   400 14px / 1.50 var(--font-family-base);
+  --font-paragraph-xsmall:  400 12px / 1.50 var(--font-family-base);
+
+  --letter-spacing-heading: -0.025em;
+  --letter-spacing-body:    -0.010em;
+
+  --space-1:    4px;
+  --space-2:    8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-7:   28px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+  --space-20:  80px;
+  --space-24:  96px;
+
+  --radius-default: 20px;
+  --radius-small:   16px;
+  --radius-pill:   999px;
+}
+
+/* Button */
+.anna-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-semibold);
+  font-size: 16px; line-height: 1;
+  text-decoration: none; cursor: pointer;
+  transition: opacity 150ms ease, transform 150ms ease;
+  border: 1px solid transparent;
+  padding: var(--space-3) var(--space-5);
+  white-space: nowrap;
+}
+.anna-button[data-size="small"] { padding: var(--space-2) var(--space-4); font-size: 14px; }
+.anna-button[data-variant="primary"] {
+  background: var(--color-button-primary-bg); color: var(--color-button-primary-fg);
+  border-color: var(--color-button-primary-bg);
+}
+.anna-button[data-variant="secondary"] {
+  background: var(--color-button-secondary-bg); color: var(--color-button-secondary-fg);
+  border-color: var(--color-button-secondary-stroke);
+}
+.anna-button[data-on-dark="true"][data-variant="primary"] {
+  background: var(--color-white); color: var(--color-neutral-900); border-color: var(--color-white);
+}
+.anna-button[data-on-dark="true"][data-variant="secondary"] {
+  background: transparent; color: var(--color-white); border-color: var(--color-white);
+}
+.anna-button:hover { opacity: 0.9; }
+.anna-button:active { transform: translateY(1px); }
+
+/* Title */
+.anna-title {
+  color: var(--color-text-default);
+  letter-spacing: var(--letter-spacing-heading);
+  margin: 0; text-wrap: balance;
+}
+.anna-title[data-on-dark="true"] { color: var(--color-text-on-dark); }
+.anna-title[data-align="center"] { text-align: center; }
+.anna-title[data-level="display"] { font: var(--font-display-desktop); letter-spacing: var(--letter-spacing-heading); }
+.anna-title[data-level="h1"]      { font: var(--font-h1-desktop); letter-spacing: var(--letter-spacing-heading); }
+.anna-title[data-level="h2"]      { font: var(--font-h2-desktop); letter-spacing: var(--letter-spacing-heading); }
+.anna-title[data-level="h3"]      { font: var(--font-h3-desktop); letter-spacing: var(--letter-spacing-heading); }
+.anna-title[data-level="h4"]      { font: var(--font-h4-desktop); letter-spacing: var(--letter-spacing-heading); }
+.anna-title[data-level="h5"]      { font: var(--font-h5-desktop); letter-spacing: var(--letter-spacing-heading); }
+.anna-title[data-level="h6"]      { font: var(--font-h6-desktop); letter-spacing: var(--letter-spacing-heading); }
+
+/* Badge */
+.anna-badge {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-semibold);
+  font-size: 14px; line-height: 1;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  width: max-content;
+}
+.anna-badge[data-palette="terracotta"][data-style="solid"]   { background: var(--color-terracotta-500); color: var(--color-white); }
+.anna-badge[data-palette="terracotta"][data-style="soft"]    { background: var(--color-terracotta-100); color: var(--color-terracotta-700); }
+.anna-badge[data-palette="terracotta"][data-style="outline"] { background: var(--color-terracotta-50);  color: var(--color-terracotta-700); border-color: var(--color-terracotta-500); }
+.anna-badge[data-palette="emerald"][data-style="solid"]   { background: var(--color-emerald-500); color: var(--color-white); }
+.anna-badge[data-palette="emerald"][data-style="soft"]    { background: var(--color-emerald-100); color: var(--color-emerald-700); }
+.anna-badge[data-palette="emerald"][data-style="outline"] { background: var(--color-emerald-50);  color: var(--color-emerald-700); border-color: var(--color-emerald-500); }
+.anna-badge[data-palette="neutral"][data-style="solid"]   { background: var(--color-neutral-900); color: var(--color-white); }
+.anna-badge[data-palette="neutral"][data-style="soft"]    { background: var(--color-neutral-100); color: var(--color-neutral-900); }
+.anna-badge[data-palette="neutral"][data-style="outline"] { background: var(--color-white);      color: var(--color-neutral-900); border-color: var(--color-neutral-900); }
+.anna-badge__icon { width: 16px; height: 16px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+
+/* TextBox */
+.anna-textbox {
+  display: flex; flex-direction: column;
+  gap: var(--space-6);
+  color: var(--color-text-default);
+  max-width: 560px;
+}
+.anna-textbox[data-on-dark="true"] { color: var(--color-text-on-dark); }
+.anna-textbox__body {
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+  color: inherit; margin: 0;
+}
+.anna-textbox__body--large { font: var(--font-paragraph-large); letter-spacing: var(--letter-spacing-body); }
+.anna-textbox__checklist {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; flex-direction: column; gap: var(--space-3);
+}
+.anna-textbox__checklist li {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+  color: inherit;
+}
+.anna-textbox__checklist li::before {
+  content: ""; display: block;
+  width: 20px; height: 20px;
+  flex-shrink: 0; margin-top: 2px;
+  background-color: var(--color-emerald-500);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M5 10.5l3.5 3.5L15 7' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>") center/contain no-repeat;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M5 10.5l3.5 3.5L15 7' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>") center/contain no-repeat;
+}
+.anna-textbox[data-on-dark="true"] .anna-textbox__checklist li::before { background-color: var(--color-white); }
+.anna-textbox__buttons { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+.anna-textbox__finepoint { font: var(--font-paragraph-xsmall); color: var(--color-text-muted); }
+
+/* Process — stacked steps now use paragraph-large + Medium weight */
+.anna-process { display: flex; width: 100%; }
+.anna-process[data-layout="stacked"] {
+  flex-direction: column; gap: var(--space-5);
+  list-style: none; padding: 0; margin: 0;
+}
+.anna-process[data-layout="row"] {
+  flex-direction: row; gap: var(--space-6); flex-wrap: wrap;
+  list-style: none; padding: 0; margin: 0;
+}
+.anna-process__step { display: flex; gap: var(--space-4); align-items: flex-start; }
+.anna-process[data-layout="row"] .anna-process__step {
+  flex: 1 1 0; min-width: 220px; flex-direction: column;
+  padding: var(--space-6); background: var(--color-white);
+  border-radius: var(--radius-default);
+}
+.anna-process__number {
+  flex-shrink: 0;
+  width: 36px; height: 36px;
+  border-radius: var(--radius-pill);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: var(--font-weight-semibold);
+  font-size: 16px;
+  color: var(--color-white);
+}
+.anna-process:not([data-palette]) .anna-process__number,
+.anna-process[data-palette="terracotta"] .anna-process__number { background: var(--color-terracotta-500); }
+.anna-process[data-palette="emerald"]    .anna-process__number { background: var(--color-emerald-500); }
+.anna-process__content { display: flex; flex-direction: column; gap: var(--space-2); }
+
+/* STACKED — step lines are paragraph-large at Medium weight, not a heading */
+.anna-process[data-layout="stacked"] .anna-process__title {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-medium);
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-text-default);
+  margin: 0;
+}
+
+/* ROW — mini-cards keep a heading-like title (bolder) for card hierarchy */
+.anna-process[data-layout="row"] .anna-process__title {
+  font: var(--font-h5-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-text-default);
+  margin: 0;
+}
+
+.anna-process__description {
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-text-default);
+  margin: 0;
+}
+.anna-process[data-on-dark="true"] .anna-process__title,
+.anna-process[data-on-dark="true"] .anna-process__description { color: var(--color-text-on-dark); }
+
+/* Preview chrome */
+body { margin: 0; font-family: var(--font-family-base); background: var(--color-neutral-50); color: var(--color-text-default); }
+.preview-section { padding: var(--space-12) var(--space-20); max-width: 1440px; margin: 0 auto; }
+.preview-section + .preview-section { border-top: 1px dashed var(--color-neutral-300); }
+.preview-section__label { font-size: 12px; font-weight: var(--font-weight-semibold); color: var(--color-text-muted); margin: 0 0 var(--space-4); }
+.preview-section__title { font: var(--font-h2-desktop); letter-spacing: var(--letter-spacing-heading); margin: 0 0 var(--space-2); }
+.preview-section__note { font: var(--font-paragraph-default); color: var(--color-text-muted); max-width: 640px; margin: 0 0 var(--space-10); }
+.preview-card { background: var(--color-white); border-radius: var(--radius-default); padding: var(--space-12); margin-bottom: var(--space-6); }
+.preview-card--dark { background: var(--color-neutral-900); }
+.preview-card--terracotta { background: var(--color-terracotta-50); }
+.preview-card--emerald    { background: var(--color-emerald-50); }
+.preview-card__caption { font-size: 13px; color: var(--color-text-muted); margin: 0 0 var(--space-6); font-weight: var(--font-weight-semibold); }
+.preview-card--dark .preview-card__caption { color: var(--color-neutral-300); }
+.preview-row { display: flex; gap: var(--space-4); flex-wrap: wrap; align-items: center; }
+.preview-stack > * + * { margin-top: var(--space-6); }
+.page-header { background: var(--color-neutral-900); color: var(--color-white); padding: var(--space-10) var(--space-20); text-align: center; }
+.page-header h1 { font: var(--font-h2-desktop); letter-spacing: var(--letter-spacing-heading); margin: 0; color: var(--color-white); }
+.page-header p { font: var(--font-paragraph-default); color: var(--color-neutral-300); margin: var(--space-2) 0 0; }
+.changes-list { background: var(--color-emerald-50); border-radius: var(--radius-default); padding: var(--space-6) var(--space-8); margin: var(--space-8) auto; max-width: 1280px; font: var(--font-paragraph-default); letter-spacing: var(--letter-spacing-body); }
+.changes-list h3 { margin: 0 0 var(--space-3); font: var(--font-h5-desktop); letter-spacing: var(--letter-spacing-heading); }
+.changes-list ul { margin: 0; padding-left: var(--space-5); }
+.changes-list li + li { margin-top: var(--space-1); }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>ANNA — Otter 1.0 Primitives Preview (v3)</h1>
+  <p>Heading weights and Process stacked typography fixed.</p>
+</header>
+
+<div class="changes-list">
+  <h3>Changes from v2</h3>
+  <ul>
+    <li>Heading weights now: Display ExtraBold, H1 Bold, H2–H6 SemiBold (was all H1–H6 Bold).</li>
+    <li>Process stacked steps now use paragraph-large at Medium weight — no longer treated as headings.</li>
+    <li>Process row mini-cards still use H5-weight titles (card-level hierarchy needs a heavier title to anchor the card).</li>
+  </ul>
+</div>
+
+<!-- TITLE first this time, since it's the change most worth eyeballing -->
+<section class="preview-section">
+  <p class="preview-section__label">Primitive</p>
+  <h2 class="preview-section__title">Title — corrected weight hierarchy</h2>
+  <p class="preview-section__note">Display ExtraBold → H1 Bold → H2–H6 SemiBold. The cascade should now read as a clear typographic ladder rather than a wall of bold.</p>
+
+  <div class="preview-card">
+    <p class="preview-card__caption">All levels — Display through H6</p>
+    <div class="preview-stack">
+      <h1 class="anna-title" data-level="display">Save money with taxes</h1>
+      <h1 class="anna-title" data-level="h1">The business account that does MTD Self Assessment</h1>
+      <h2 class="anna-title" data-level="h2">Spend, save and manage cash flow</h2>
+      <h3 class="anna-title" data-level="h3">MTD and you: the basics</h3>
+      <h4 class="anna-title" data-level="h4">How it works</h4>
+      <h5 class="anna-title" data-level="h5">Sign up for free with ANNA</h5>
+      <h6 class="anna-title" data-level="h6">HMRC-compliant technology</h6>
+    </div>
+  </div>
+
+  <div class="preview-card preview-card--dark">
+    <p class="preview-card__caption">On Dark Terracotta</p>
+    <h2 class="anna-title" data-level="h2" data-on-dark="true">Auto Accountant takes care of MTD for you</h2>
+  </div>
+</section>
+
+<!-- PROCESS second, since it's the other corrected piece -->
+<section class="preview-section">
+  <p class="preview-section__label">Primitive</p>
+  <h2 class="preview-section__title">Process — corrected step typography</h2>
+  <p class="preview-section__note">Stacked layout: step lines are paragraph-large at Medium (18px/500). Row layout: mini-cards keep an H5-weight title since each card needs its own internal hierarchy.</p>
+
+  <div class="preview-card preview-card--emerald">
+    <p class="preview-card__caption">Stacked, inside an Emerald-500 contained block</p>
+    <div style="background: var(--color-emerald-500); border-radius: var(--radius-default); padding: var(--space-12);">
+      <h3 class="anna-title" data-level="h3" data-on-dark="true" style="margin-bottom: var(--space-8);">How it works</h3>
+      <ol class="anna-process" data-layout="stacked" data-palette="emerald" data-on-dark="true">
+        <li class="anna-process__step">
+          <span class="anna-process__number" style="background: var(--color-white); color: var(--color-emerald-700);">1</span>
+          <div class="anna-process__content">
+            <h4 class="anna-process__title">Download the ANNA app and open a business account in less than 10 minutes</h4>
+          </div>
+        </li>
+        <li class="anna-process__step">
+          <span class="anna-process__number" style="background: var(--color-white); color: var(--color-emerald-700);">2</span>
+          <div class="anna-process__content">
+            <h4 class="anna-process__title">Go to My Accounts</h4>
+          </div>
+        </li>
+        <li class="anna-process__step">
+          <span class="anna-process__number" style="background: var(--color-white); color: var(--color-emerald-700);">3</span>
+          <div class="anna-process__content">
+            <h4 class="anna-process__title">Tap the + next to Accounts and choose savings account</h4>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="preview-card preview-card--terracotta">
+    <p class="preview-card__caption">Row layout inside Terracotta — card titles bolder than stacked lines</p>
+    <ol class="anna-process" data-layout="row" data-palette="terracotta">
+      <li class="anna-process__step">
+        <span class="anna-process__number">1</span>
+        <div class="anna-process__content">
+          <h4 class="anna-process__title">Sign up for free with ANNA</h4>
+          <p class="anna-process__description">Sign up for an ANNA account for free and choose the type of Self Assessment you want to file.</p>
+        </div>
+      </li>
+      <li class="anna-process__step">
+        <span class="anna-process__number">2</span>
+        <div class="anna-process__content">
+          <h4 class="anna-process__title">Connect your bank account</h4>
+          <p class="anna-process__description">Connect ANNA to your business bank account. With Open Banking it's simple, secure and fast. We are FCA registered.</p>
+        </div>
+      </li>
+      <li class="anna-process__step">
+        <span class="anna-process__number">3</span>
+        <div class="anna-process__content">
+          <h4 class="anna-process__title">Auto Accountant gets to work</h4>
+          <p class="anna-process__description">Auto Accountant crunches the numbers, so ANNA can automatically file your updates and annual return.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- BUTTON -->
+<section class="preview-section">
+  <p class="preview-section__label">Primitive</p>
+  <h2 class="preview-section__title">Button</h2>
+  <p class="preview-section__note">Unchanged from v2 — included for completeness.</p>
+  <div class="preview-card">
+    <p class="preview-card__caption">On white</p>
+    <div class="preview-row">
+      <a href="#" class="anna-button" data-variant="primary">Open an account</a>
+      <a href="#" class="anna-button" data-variant="secondary">Learn more</a>
+      <a href="#" class="anna-button" data-variant="primary" data-size="small">Get started</a>
+      <a href="#" class="anna-button" data-variant="secondary" data-size="small">See pricing</a>
+    </div>
+  </div>
+  <div class="preview-card preview-card--dark">
+    <p class="preview-card__caption">On Dark Terracotta</p>
+    <div class="preview-row">
+      <a href="#" class="anna-button" data-variant="primary" data-on-dark="true">Get started</a>
+      <a href="#" class="anna-button" data-variant="secondary" data-on-dark="true">See pricing</a>
+    </div>
+  </div>
+</section>
+
+<!-- BADGE -->
+<section class="preview-section">
+  <p class="preview-section__label">Primitive</p>
+  <h2 class="preview-section__title">Badge</h2>
+  <p class="preview-section__note">Unchanged from v2 — included for completeness.</p>
+  <div class="preview-card">
+    <p class="preview-card__caption">Terracotta: solid, soft, outline</p>
+    <div class="preview-row">
+      <span class="anna-badge" data-palette="terracotta" data-style="solid">Badge</span>
+      <span class="anna-badge" data-palette="terracotta" data-style="soft">Badge</span>
+      <span class="anna-badge" data-palette="terracotta" data-style="outline">Badge</span>
+    </div>
+  </div>
+  <div class="preview-card">
+    <p class="preview-card__caption">Emerald: solid, soft, outline</p>
+    <div class="preview-row">
+      <span class="anna-badge" data-palette="emerald" data-style="solid">Badge</span>
+      <span class="anna-badge" data-palette="emerald" data-style="soft">Badge</span>
+      <span class="anna-badge" data-palette="emerald" data-style="outline">Badge</span>
+    </div>
+  </div>
+</section>
+
+<!-- TEXTBOX -->
+<section class="preview-section">
+  <p class="preview-section__label">Primitive</p>
+  <h2 class="preview-section__title">TextBox</h2>
+  <p class="preview-section__note">Composition unchanged from v2, but now reflects corrected heading weights via Title.</p>
+  <div class="preview-card">
+    <p class="preview-card__caption">Typical hero composition on white</p>
+    <div class="anna-textbox">
+      <span class="anna-badge" data-palette="terracotta" data-style="solid">ANNA Auto Accountant</span>
+      <h1 class="anna-title" data-level="h1">Taxes? Done for you by Auto Accountant.</h1>
+      <p class="anna-textbox__body anna-textbox__body--large">
+        Run your books, file taxes, and stay compliant — automatically. Connect your bank. Upload your docs. Everything else happens in the background.
+      </p>
+      <ul class="anna-textbox__checklist">
+        <li>Built for UK tax</li>
+        <li>HMRC-approved</li>
+        <li>Works 24/7, even at peak tax season</li>
+      </ul>
+      <div class="anna-textbox__buttons">
+        <a href="#" class="anna-button" data-variant="primary">Get started free</a>
+        <a href="#" class="anna-button" data-variant="secondary">See how it works</a>
+      </div>
+      <p class="anna-textbox__finepoint">HMRC-recognised · FSCS-protected business account · No card required</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

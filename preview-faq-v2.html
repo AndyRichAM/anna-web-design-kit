@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANNA — FAQ accordion (v2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --color-neutral-50:  #F7F6F5;
+  --color-neutral-100: #F1EFEF;
+  --color-neutral-200: #D5D0CF;
+  --color-neutral-300: #B9B1B0;
+  --color-neutral-500: #817574;
+  --color-neutral-600: #736664;
+  --color-neutral-800: #402E2C;
+  --color-neutral-900: #270E0B;
+
+  --color-terracotta-500: #CD4A39;
+  --color-emerald-50:  #E5F3EF;
+
+  --color-white: #FFFFFF;
+
+  --font-family-base: 'Inter', system-ui, sans-serif;
+
+  --font-display-desktop: 800 56px / 1.15 var(--font-family-base);
+  --font-display-mobile:  800 40px / 1.15 var(--font-family-base);
+  --font-h1-desktop: 700 48px / 1.15 var(--font-family-base);
+  --font-h1-mobile:  700 34px / 1.15 var(--font-family-base);
+  --font-h2-desktop: 600 34px / 1.15 var(--font-family-base);
+  --font-paragraph-large:   400 18px / 1.50 var(--font-family-base);
+  --font-paragraph-default: 400 16px / 1.50 var(--font-family-base);
+  --font-paragraph-small:   400 14px / 1.50 var(--font-family-base);
+
+  --letter-spacing-heading: -0.025em;
+  --letter-spacing-body:    -0.010em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  --radius-default: 20px;
+  --radius-pill:   999px;
+}
+
+/* =====================================================================
+   FAQ block
+   API:
+    
+   ===================================================================== */
+.anna-faq {
+  padding: var(--space-24) var(--space-20);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.anna-faq__header {
+  text-align: center;
+  margin-bottom: var(--space-10);
+}
+.anna-faq__title {
+  font: var(--font-display-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-neutral-900);
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* Filter tabs */
+.anna-faq__tabs {
+  display: inline-flex;
+  background: var(--color-neutral-50);
+  border-radius: var(--radius-pill);
+  padding: var(--space-1);
+  gap: 0;
+  margin: var(--space-8) auto 0;
+}
+.anna-faq__tab {
+  border: 0;
+  background: transparent;
+  border-radius: var(--radius-pill);
+  padding: var(--space-3) var(--space-6);
+  font: 500 16px/1 var(--font-family-base);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-neutral-900);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.anna-faq__tab:hover { color: var(--color-terracotta-500); }
+.anna-faq__tab[aria-selected="true"] {
+  background: var(--color-white);
+  color: var(--color-terracotta-500);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+}
+.anna-faq__tabs-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+/* Accordion list */
+.anna-faq__list {
+  margin: var(--space-12) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.anna-faq__item {
+  border-top: 1px solid var(--color-neutral-200);
+}
+.anna-faq__item:last-child { border-bottom: 1px solid var(--color-neutral-200); }
+.anna-faq__question {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-5) 0;
+  /* v2: Medium (500), Neutral-800 */
+  font: 500 18px/1.4 var(--font-family-base);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-neutral-800);
+  text-align: left;
+  cursor: pointer;
+}
+.anna-faq__chevron {
+  width: 20px; height: 20px;
+  flex-shrink: 0;
+  color: var(--color-neutral-800);
+  transition: transform 200ms ease;
+}
+.anna-faq__item[data-open] .anna-faq__chevron {
+  transform: rotate(180deg);
+}
+.anna-faq__answer {
+  display: none;
+  padding: 0 var(--space-12) var(--space-5) 0;
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+  /* v2: Neutral-500 */
+  color: var(--color-neutral-500);
+  margin: 0;
+}
+.anna-faq__item[data-open] .anna-faq__answer {
+  display: block;
+}
+
+/* =====================================================================
+   Preview chrome
+   ===================================================================== */
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-900);
+}
+.page-header {
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+  padding: var(--space-10) var(--space-20);
+  text-align: center;
+}
+.page-header h1 {
+  font: var(--font-h2-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  margin: 0;
+  color: var(--color-white);
+}
+.page-header p {
+  font: var(--font-paragraph-default);
+  color: var(--color-neutral-300);
+  margin: var(--space-2) 0 0;
+}
+.changes-list {
+  background: var(--color-emerald-50);
+  padding: var(--space-6) var(--space-20);
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+}
+.changes-list h3 {
+  margin: 0 0 var(--space-3);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-heading);
+}
+.changes-list ul { margin: 0; padding-left: var(--space-5); }
+.changes-list li + li { margin-top: var(--space-1); }
+.variant-section { background: var(--color-white); margin-top: var(--space-8); }
+.variant-label {
+  background: var(--color-neutral-50);
+  padding: var(--space-4) var(--space-20);
+  font: var(--font-paragraph-small);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-neutral-600);
+  border-top: 1px solid var(--color-neutral-200);
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+
+/* =====================================================================
+   Mobile (below 1024px)
+   ===================================================================== */
+@media (max-width: 1023px) {
+/* Mobile -------------------------------------------------------------- */
+.anna-faq {
+  padding: var(--space-12) var(--space-6);
+}
+.anna-faq .anna-faq__title {
+  font: var(--font-h1-mobile);
+  letter-spacing: var(--letter-spacing-heading);
+  text-wrap: balance;
+}
+.anna-faq .anna-faq__header {
+  margin-bottom: var(--space-6);
+  text-align: left;
+}
+.anna-faq .anna-faq__tabs-wrap {
+  justify-content: flex-start;
+}
+.anna-faq .anna-faq__tabs {
+  /* v2: more breathing room above the tabs (was 0) */
+  margin: var(--space-6) 0 0;
+}
+.anna-faq .anna-faq__tab {
+  padding: var(--space-2) var(--space-4);
+  font-size: 14px;
+}
+.anna-faq .anna-faq__list {
+  margin-top: var(--space-6);
+}
+.anna-faq .anna-faq__question {
+  font-size: 16px;
+  padding: var(--space-4) 0;
+  gap: var(--space-3);
+}
+.anna-faq .anna-faq__answer {
+  font-size: 14px;
+  padding-right: var(--space-6);
+}
+}
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>FAQ accordion — v2</h1>
+  <p>Type weight + colour fixes; tighter spacing on mobile</p>
+</header>
+
+<section class="changes-list">
+  <h3>Changes from v1</h3>
+  <ul>
+    <li><strong>Question weight:</strong> SemiBold (600) → Medium (500).</li>
+    <li><strong>Question colour:</strong> Neutral-900 → Neutral-800 (<code>#402E2C</code>).</li>
+    <li><strong>Answer colour:</strong> Neutral-600 → Neutral-500 (<code>#817574</code>).</li>
+    <li><strong>Mobile spacing:</strong> added 24px space above the tabs row so they're no longer flush against the title.</li>
+    <li>Chevron colour follows the question colour (now Neutral-800).</li>
+  </ul>
+</section>
+
+<!-- ====================================================================
+     Desktop
+     ==================================================================== -->
+<div class="variant-label">FAQ accordion — desktop</div>
+<div class="variant-section">
+  <section class="anna-faq">
+    <header class="anna-faq__header">
+      <h2 class="anna-faq__title">Frequently asked questions</h2>
+      <div class="anna-faq__tabs-wrap">
+        <div class="anna-faq__tabs" role="tablist">
+          <button class="anna-faq__tab" role="tab" aria-selected="true">Option 1</button>
+          <button class="anna-faq__tab" role="tab" aria-selected="false">Option 2</button>
+          <button class="anna-faq__tab" role="tab" aria-selected="false">Option 3</button>
+        </div>
+      </div>
+    </header>
+    <ul class="anna-faq__list">
+      <li class="anna-faq__item" data-open>
+        <button class="anna-faq__question">
+          <span>Lorem ipsum dolor sit amet consectetur adipiscing elit?</span>
+          <svg class="anna-faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <p class="anna-faq__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</p>
+      </li>
+      <li class="anna-faq__item">
+        <button class="anna-faq__question">
+          <span>Lorem ipsum dolor sit amet consectetur adipiscing elit?</span>
+          <svg class="anna-faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <p class="anna-faq__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </li>
+      <li class="anna-faq__item">
+        <button class="anna-faq__question">
+          <span>Lorem ipsum dolor sit amet consectetur adipiscing elit?</span>
+          <svg class="anna-faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <p class="anna-faq__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </li>
+      <li class="anna-faq__item">
+        <button class="anna-faq__question">
+          <span>Lorem ipsum dolor sit amet consectetur adipiscing elit?</span>
+          <svg class="anna-faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <p class="anna-faq__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </li>
+      <li class="anna-faq__item">
+        <button class="anna-faq__question">
+          <span>Lorem ipsum dolor sit amet consectetur adipiscing elit?</span>
+          <svg class="anna-faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <p class="anna-faq__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </li>
+      <li class="anna-faq__item">
+        <button class="anna-faq__question">
+          <span>Lorem ipsum dolor sit amet consectetur adipiscing elit?</span>
+          <svg class="anna-faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <p class="anna-faq__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </li>
+      <li class="anna-faq__item">
+        <button class="anna-faq__question">
+          <span>Lorem ipsum dolor sit amet consectetur adipiscing elit?</span>
+          <svg class="anna-faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <p class="anna-faq__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </li>
+      <li class="anna-faq__item">
+        <button class="anna-faq__question">
+          <span>Lorem ipsum dolor sit amet consectetur adipiscing elit?</span>
+          <svg class="anna-faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <p class="anna-faq__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </li>
+      <li class="anna-faq__item">
+        <button class="anna-faq__question">
+          <span>Lorem ipsum dolor sit amet consectetur adipiscing elit?</span>
+          <svg class="anna-faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <p class="anna-faq__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      </li>
+    </ul>
+  </section>
+</div>
+
+</header>
+      <ul class="anna-faq__list">
+        <li class="anna-faq__item" data-open>
+          <button class="anna-faq__question">
+            <span>Lorem ipsum dolor sit amet consectetur adipiscing elit?</span>
+            <svg class="anna-faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <p class="anna-faq__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.</p>
+        </li>
+        <li class="anna-faq__item">
+          <button class="anna-faq__question">
+            <span>Lorem ipsum dolor sit amet consectetur adipiscing elit?</span>
+            <svg class="anna-faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <p class="anna-faq__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </li>
+        <li class="anna-faq__item">
+          <button class="anna-faq__question">
+            <span>Lorem ipsum dolor sit amet consectetur adipiscing elit?</span>
+            <svg class="anna-faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <p class="anna-faq__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </li>
+        <li class="anna-faq__item">
+          <button class="anna-faq__question">
+            <span>Lorem ipsum dolor sit amet consectetur adipiscing elit?</span>
+            <svg class="anna-faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <p class="anna-faq__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </li>
+        <li class="anna-faq__item">
+          <button class="anna-faq__question">
+            <span>Lorem ipsum dolor sit amet consectetur adipiscing elit?</span>
+            <svg class="anna-faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <p class="anna-faq__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </li>
+        <li class="anna-faq__item">
+          <button class="anna-faq__question">
+            <span>Lorem ipsum dolor sit amet consectetur adipiscing elit?</span>
+            <svg class="anna-faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <p class="anna-faq__answer">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        </li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+</body>
+</html>

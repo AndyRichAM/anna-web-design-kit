@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANNA — Testimonials & Trust (v1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --color-neutral-50:  #F7F6F5;
+  --color-neutral-100: #F1EFEF;
+  --color-neutral-200: #D5D0CF;
+  --color-neutral-300: #B9B1B0;
+  --color-neutral-600: #736664;
+  --color-neutral-900: #270E0B;
+
+  --color-terracotta-50:  #FAEDEB;
+  --color-terracotta-500: #CD4A39;
+
+  --color-emerald-50:  #E5F3EF;
+  --color-emerald-100: #CCE7DF;
+  --color-emerald-500: #008660;
+  --color-emerald-600: #006D4E;
+  --color-emerald-700: #00533B;
+
+  --color-white: #FFFFFF;
+
+  --font-family-base: 'Inter', system-ui, sans-serif;
+
+  --font-display-desktop: 800 56px / 1.15 var(--font-family-base);
+  --font-display-mobile:  800 40px / 1.15 var(--font-family-base);
+  --font-h1-desktop: 700 48px / 1.15 var(--font-family-base);
+  --font-h1-mobile:  700 34px / 1.15 var(--font-family-base);
+  --font-h2-desktop: 600 34px / 1.15 var(--font-family-base);
+  --font-h3-desktop: 600 28px / 1.15 var(--font-family-base);
+  --font-h4-desktop: 600 24px / 1.15 var(--font-family-base);
+  --font-h5-desktop: 600 20px / 1.50 var(--font-family-base);
+  --font-paragraph-large:   400 18px / 1.50 var(--font-family-base);
+  --font-paragraph-default: 400 16px / 1.50 var(--font-family-base);
+  --font-paragraph-small:   400 14px / 1.50 var(--font-family-base);
+
+  --letter-spacing-heading: -0.025em;
+  --letter-spacing-body:    -0.010em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  --radius-default: 20px;
+  --radius-small:   16px;
+  --radius-pill:   999px;
+}
+
+/* =====================================================================
+   BLOCK 1 — TrustBlock
+   Emerald contained block with text-left + scrolling review columns.
+   Mobile collapses to a horizontal carousel with prev/next arrows.
+   ===================================================================== */
+.anna-trust-block {
+  padding: var(--space-24) var(--space-20);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.anna-trust-block__container {
+  position: relative;
+  background: var(--color-emerald-500);
+  border-radius: var(--radius-default);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  min-height: 520px;
+}
+.anna-trust-block__pattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+.anna-trust-block__textcol {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-6);
+  padding: var(--space-8);
+}
+.anna-trust-block__title {
+  font: var(--font-display-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-white);
+  margin: 0;
+  text-wrap: balance;
+}
+.anna-trust-block__supporting {
+  font: var(--font-paragraph-large);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-white);
+  margin: 0;
+  max-width: 480px;
+}
+.anna-trust-block__stars {
+  display: inline-flex;
+  gap: var(--space-2);
+  color: var(--color-white);
+}
+.anna-trust-block__stars svg { width: 32px; height: 32px; }
+
+/* Scrolling columns of reviews */
+.anna-trust-block__reviews {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  overflow: hidden;
+  /* Mask the top/bottom edges so cards fade in/out smoothly */
+  mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+.anna-trust-block__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  animation: anna-trust-scroll 40s linear infinite;
+}
+.anna-trust-block__column--offset {
+  animation-delay: -20s;
+}
+@keyframes anna-trust-scroll {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
+}
+.anna-trust-block__review {
+  background: var(--color-white);
+  border-radius: var(--radius-small);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.anna-trust-block__review-quote {
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-neutral-900);
+  margin: 0;
+}
+.anna-trust-block__review-stars {
+  display: inline-flex;
+  gap: var(--space-1);
+  color: var(--color-emerald-500);
+}
+.anna-trust-block__review-stars svg { width: 16px; height: 16px; }
+.anna-trust-block__review-author {
+  margin: 0;
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-neutral-900);
+}
+.anna-trust-block__review-author strong {
+  display: block;
+  font-weight: 700;
+}
+.anna-trust-block__controls {
+  display: flex;
+  gap: var(--space-3);
+  color: var(--color-white);
+  opacity: 0.6;
+}
+.anna-trust-block__controls button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  padding: var(--space-1);
+}
+.anna-trust-block__controls svg { width: 20px; height: 20px; }
+
+/* =====================================================================
+   BLOCK 2 — TestimonialGrid
+   Plain section, centred title + subtitle, 3 bordered review cards.
+   ===================================================================== */
+.anna-testimonial-grid {
+  padding: var(--layout-block-padding) var(--layout-edge-padding);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.anna-testimonial-grid__header {
+  text-align: center;
+  margin-bottom: var(--space-16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+.anna-testimonial-grid__title {
+  font: var(--font-display-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-neutral-900);
+  margin: 0;
+  text-wrap: balance;
+}
+.anna-testimonial-grid__subtitle {
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-neutral-900);
+  margin: 0;
+}
+.anna-testimonial-grid__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+.anna-testimonial-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-default);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.anna-testimonial-card__stars {
+  display: inline-flex;
+  gap: var(--space-1);
+  color: var(--color-emerald-500);
+}
+.anna-testimonial-card__stars svg { width: 24px; height: 24px; }
+.anna-testimonial-card__quote {
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-neutral-900);
+  margin: 0;
+  flex: 1;
+}
+.anna-testimonial-card__author {
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-neutral-900);
+  margin: 0;
+}
+.anna-testimonial-card__author strong { font-weight: 700; }
+.anna-testimonial-card__author-divider {
+  margin: 0 var(--space-2);
+  color: var(--color-neutral-600);
+}
+
+/* =====================================================================
+   BLOCK 3 — TestimonialCarousel
+   Centred single large quote with avatar, prev/next arrows, pagination dots.
+   ===================================================================== */
+.anna-testimonial-carousel {
+  padding: var(--layout-block-padding) var(--layout-edge-padding);
+  max-width: 1440px;
+  margin: 0 auto;
+  position: relative;
+}
+.anna-testimonial-carousel__viewport {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.anna-testimonial-carousel__arrow {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-neutral-50);
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-neutral-900);
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+.anna-testimonial-carousel__arrow:hover { opacity: 0.8; }
+.anna-testimonial-carousel__arrow svg { width: 20px; height: 20px; }
+.anna-testimonial-carousel__slide {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-6);
+  padding: 0 var(--space-12);
+}
+.anna-testimonial-carousel__stars {
+  display: inline-flex;
+  gap: var(--space-2);
+  color: var(--color-emerald-500);
+}
+.anna-testimonial-carousel__stars svg { width: 24px; height: 24px; }
+.anna-testimonial-carousel__quote {
+  font: var(--font-paragraph-large);
+  font-size: 22px;
+  line-height: 1.4;
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-neutral-900);
+  margin: 0;
+  max-width: 880px;
+  text-wrap: balance;
+}
+.anna-testimonial-carousel__author {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+.anna-testimonial-carousel__avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--color-neutral-200);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-neutral-600);
+  overflow: hidden;
+}
+.anna-testimonial-carousel__avatar img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.anna-testimonial-carousel__author-name {
+  font-weight: 700;
+  color: var(--color-neutral-900);
+}
+.anna-testimonial-carousel__author-role {
+  color: var(--color-neutral-600);
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+}
+.anna-testimonial-carousel__dots {
+  display: inline-flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.anna-testimonial-carousel__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-neutral-200);
+}
+.anna-testimonial-carousel__dot[data-active] { background: var(--color-neutral-900); }
+
+/* =====================================================================
+   Preview chrome
+   ===================================================================== */
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-900);
+}
+.page-header {
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+  padding: var(--space-10) var(--space-20);
+  text-align: center;
+}
+.page-header h1 {
+  font: var(--font-h2-desktop);
+  letter-spacing: var(--letter-spacing-heading);
+  margin: 0;
+  color: var(--color-white);
+}
+.page-header p {
+  font: var(--font-paragraph-default);
+  color: var(--color-neutral-300);
+  margin: var(--space-2) 0 0;
+}
+.changes-list {
+  background: var(--color-emerald-50);
+  padding: var(--space-6) var(--space-20);
+  font: var(--font-paragraph-default);
+  letter-spacing: var(--letter-spacing-body);
+}
+.changes-list h3 {
+  margin: 0 0 var(--space-3);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-heading);
+}
+.changes-list ul { margin: 0; padding-left: var(--space-5); }
+.changes-list li + li { margin-top: var(--space-1); }
+.variant-section { background: var(--color-white); margin-top: var(--space-8); }
+.variant-label {
+  background: var(--color-neutral-50);
+  padding: var(--space-4) var(--space-20);
+  font: var(--font-paragraph-small);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-neutral-600);
+  border-top: 1px solid var(--color-neutral-200);
+  border-bottom: 1px solid var(--color-neutral-200);
+}
+
+
+/* =====================================================================
+   Mobile (below 1024px)
+   ===================================================================== */
+@media (max-width: 1023px) {
+/* Mobile TrustBlock */
+.anna-trust-block {
+  padding: var(--space-8) var(--space-4);
+}
+.anna-trust-block .anna-trust-block__container {
+  grid-template-columns: 1fr;
+  padding: var(--space-8) 0 var(--space-6);
+  min-height: 0;
+  gap: var(--space-6);
+}
+.anna-trust-block .anna-trust-block__textcol {
+  padding: 0 var(--space-6);
+  text-align: left;
+  gap: var(--space-4);
+}
+.anna-trust-block .anna-trust-block__title {
+  font: var(--font-h1-mobile);
+  letter-spacing: var(--letter-spacing-heading);
+}
+.anna-trust-block .anna-trust-block__stars svg { width: 20px; height: 20px; }
+.anna-trust-block .anna-trust-block__supporting {
+  font: var(--font-paragraph-default);
+}
+.anna-trust-block .anna-trust-block__reviews {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0 var(--space-6);
+  scrollbar-width: none;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+.anna-trust-block .anna-trust-block__reviews::-webkit-scrollbar { display: none; }
+.anna-trust-block .anna-trust-block__column {
+  flex-direction: row;
+  animation: none;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+.anna-trust-block .anna-trust-block__column--offset { display: none; }
+.anna-trust-block .anna-trust-block__review {
+  width: 260px;
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+.anna-testimonial-grid {
+  padding: var(--space-12) var(--space-6);
+}
+.anna-testimonial-grid .anna-testimonial-grid__title {
+  font: var(--font-display-mobile);
+  letter-spacing: var(--letter-spacing-heading);
+}
+.anna-testimonial-grid .anna-testimonial-grid__header {
+  margin-bottom: var(--space-8);
+}
+.anna-testimonial-grid .anna-testimonial-grid__cards {
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+.anna-testimonial-carousel {
+  padding: var(--space-12) var(--space-4);
+}
+.anna-testimonial-carousel .anna-testimonial-carousel__viewport {
+  gap: var(--space-2);
+}
+.anna-testimonial-carousel .anna-testimonial-carousel__slide {
+  padding: 0 var(--space-2);
+  gap: var(--space-4);
+}
+.anna-testimonial-carousel .anna-testimonial-carousel__arrow {
+  width: 36px; height: 36px;
+}
+.anna-testimonial-carousel .anna-testimonial-carousel__arrow svg { width: 16px; height: 16px; }
+.anna-testimonial-carousel .anna-testimonial-carousel__quote {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.anna-testimonial-carousel .anna-testimonial-carousel__stars svg { width: 18px; height: 18px; }
+}
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Testimonials &amp; Trust — blocks v1</h1>
+  <p>3 blocks: TrustBlock, TestimonialGrid, TestimonialCarousel</p>
+</header>
+
+<section class="changes-list">
+  <h3>Notes on this build</h3>
+  <ul>
+    <li><strong>TrustBlock:</strong> Emerald-500 contained block with white text-left and two columns of review cards animating vertically (one offset by half-duration so they're staggered). Top/bottom edges of the column container are masked so cards fade in/out smoothly. Mobile collapses to horizontal carousel with prev/next arrow icons inline above the cards.</li>
+    <li><strong>Wavy pattern overlay:</strong> stand-in SVG topographic-line shapes. Real brand asset should replace this in the asset phase.</li>
+    <li><strong>TestimonialGrid:</strong> 3-up bordered white cards. Title is Display ExtraBold; subtitle is paragraph-default. Stars are Emerald-500. Mobile stacks to single column.</li>
+    <li><strong>TestimonialCarousel:</strong> Single centred quote with circular avatar, prev/next round arrow buttons in Neutral-50 backgrounds on either side, dot pagination below author. Mobile keeps the same layout, smaller arrows.</li>
+    <li>Carousel arrows and dot indicators are visual only — interactivity will be wired up later.</li>
+  </ul>
+</section>
+
+<!-- ====================================================================
+     BLOCK 1 — TrustBlock
+     ==================================================================== -->
+<div class="variant-label">Block 1 — TrustBlock</div>
+<div class="variant-section">
+  <section class="anna-trust-block">
+    <div class="anna-trust-block__container">
+      <svg class="anna-trust-block__pattern" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="rgba(255,255,255,0.18)" fill="none" stroke-width="3" stroke-linecap="round">
+          <path d="M -100 80 C 200 30, 500 160, 800 70 S 1300 50, 1400 110"/>
+          <path d="M -100 160 C 250 110, 550 240, 850 150 S 1300 140, 1400 200"/>
+          <path d="M -100 240 C 200 180, 500 320, 800 240 S 1300 210, 1400 280"/>
+          <path d="M -100 320 C 250 260, 550 400, 850 320 S 1300 300, 1400 370"/>
+          <path d="M -100 400 C 200 340, 500 480, 800 400 S 1300 380, 1400 450"/>
+          <path d="M -100 480 C 250 420, 550 560, 850 480 S 1300 460, 1400 530"/>
+          <path d="M -100 560 C 200 500, 500 640, 800 560 S 1300 540, 1400 610"/>
+        </g>
+      </svg>
+      <div class="anna-trust-block__textcol">
+        <h2 class="anna-trust-block__title">You'll love using ANNA</h2>
+        <p class="anna-trust-block__supporting">Business owners love ANNA, from our clever tools to the human touch that makes running your business feel so easy.</p>
+        <div class="anna-trust-block__stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+        </div>
+      </div>
+      <div class="anna-trust-block__reviews">
+        <div class="anna-trust-block__column">
+          <!-- Cards x6 then duplicated for seamless loop -->
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author"><strong>Jonathan Smith-Rowe</strong>Ospreay Cleaning Co.</p>
+          </article>
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author"><strong>Jonathan Smith-Rowe</strong>Ospreay Cleaning Co.</p>
+          </article>
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author"><strong>Jonathan Smith-Rowe</strong>Ospreay Cleaning Co.</p>
+          </article>
+          <!-- DUPLICATE for seamless scroll -->
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author"><strong>Jonathan Smith-Rowe</strong>Ospreay Cleaning Co.</p>
+          </article>
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author"><strong>Jonathan Smith-Rowe</strong>Ospreay Cleaning Co.</p>
+          </article>
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author"><strong>Jonathan Smith-Rowe</strong>Ospreay Cleaning Co.</p>
+          </article>
+        </div>
+        <div class="anna-trust-block__column anna-trust-block__column--offset">
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author"><strong>Jonathan Smith-Rowe</strong>Ospreay Cleaning Co.</p>
+          </article>
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author"><strong>Jonathan Smith-Rowe</strong>Ospreay Cleaning Co.</p>
+          </article>
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author"><strong>Jonathan Smith-Rowe</strong>Ospreay Cleaning Co.</p>
+          </article>
+          <!-- DUPLICATE -->
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author"><strong>Jonathan Smith-Rowe</strong>Ospreay Cleaning Co.</p>
+          </article>
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author"><strong>Jonathan Smith-Rowe</strong>Ospreay Cleaning Co.</p>
+          </article>
+          <article class="anna-trust-block__review">
+            <p class="anna-trust-block__review-quote">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+            <div class="anna-trust-block__review-stars">
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+            </div>
+            <p class="anna-trust-block__review-author"><strong>Jonathan Smith-Rowe</strong>Ospreay Cleaning Co.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="anna-trust-block__reviews">
+          <div class="anna-trust-block__column">
+            <article class="anna-trust-block__review">
+              <p class="anna-trust-block__review-quote">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+              <div class="anna-trust-block__review-stars">
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              </div>
+              <p class="anna-trust-block__review-author"><strong>Jonathan Smith-Rowe</strong>Ospreay Cleaning Co.</p>
+            </article>
+            <article class="anna-trust-block__review">
+              <p class="anna-trust-block__review-quote">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+              <div class="anna-trust-block__review-stars">
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              </div>
+              <p class="anna-trust-block__review-author"><strong>Jonathan Smith-Rowe</strong>Ospreay Cleaning Co.</p>
+            </article>
+            <article class="anna-trust-block__review">
+              <p class="anna-trust-block__review-quote">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+              <div class="anna-trust-block__review-stars">
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+                <svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10 1.5 12.5 7 18.5 7.7 14 11.8 15.4 17.6 10 14.5 4.6 17.6 6 11.8 1.5 7.7 7.5 7"/></svg>
+              </div>
+              <p class="anna-trust-block__review-author"><strong>Jonathan Smith-Rowe</strong>Ospreay Cleaning Co.</p>
+            </article>
+          </div>
+          <div class="anna-trust-block__column anna-trust-block__column--offset"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ====================================================================
+     BLOCK 2 — TestimonialGrid
+     ==================================================================== -->
+<div class="variant-label">Block 2 — TestimonialGrid</div>
+<div class="variant-section">
+  <section class="anna-testimonial-grid">
+    <header class="anna-testimonial-grid__header">
+      <h2 class="anna-testimonial-grid__title">What LTD company directors say</h2>
+      <p class="anna-testimonial-grid__subtitle">5,047 reviews on Trustpilot. Here are a few.</p>
+    </header>
+    <div class="anna-testimonial-grid__cards">
+      <article class="anna-testimonial-card">
+        <div class="anna-testimonial-card__stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+        </div>
+        <p class="anna-testimonial-card__quote">"I used to dread the year-end. Now Auto Accountant has everything prepared before I've even thought about it. Best business decision I've made."</p>
+        <p class="anna-testimonial-card__author"><strong>David Chen</strong><span class="anna-testimonial-card__author-divider">·</span>Chen's Kitchen</p>
+      </article>
+      <article class="anna-testimonial-card">
+        <div class="anna-testimonial-card__stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+        </div>
+        <p class="anna-testimonial-card__quote">"I particularly like the bookkeeping function. It helps get on top of categorisation and receipt uploads ahead of the tax year end."</p>
+        <p class="anna-testimonial-card__author"><strong>Neba Abongnwi</strong><span class="anna-testimonial-card__author-divider">·</span>ANNA +Taxes Customer</p>
+      </article>
+      <article class="anna-testimonial-card">
+        <div class="anna-testimonial-card__stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+        </div>
+        <p class="anna-testimonial-card__quote">"I felt I'd been overpaying for accountants for years. ANNA does exactly what they did, automatically, for a fraction of the cost. Really straightforward switch."</p>
+        <p class="anna-testimonial-card__author"><strong>James</strong><span class="anna-testimonial-card__author-divider">·</span>ANNA +Taxes Customer</p>
+      </article>
+    </div>
+  </section>
+</div>
+<!-- ====================================================================
+     BLOCK 3 — TestimonialCarousel
+     ==================================================================== -->
+<div class="variant-label">Block 3 — TestimonialCarousel</div>
+<div class="variant-section">
+  <section class="anna-testimonial-carousel">
+    <div class="anna-testimonial-carousel__viewport">
+      <button class="anna-testimonial-carousel__arrow" aria-label="Previous">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <div class="anna-testimonial-carousel__slide">
+        <div class="anna-testimonial-carousel__stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14.1 18.2 21 12 17.3 5.8 21 7.4 14.1 2 9.3 9.1 8.6"/></svg>
+        </div>
+        <p class="anna-testimonial-carousel__quote">"ANNA makes admin a breeze and helps me keep track of which reprobates haven't paid me. I love it when my card miaows, but I'd prefer it to 'woof'"</p>
+        <div class="anna-testimonial-carousel__author">
+          <span class="anna-testimonial-carousel__avatar" aria-hidden="true">
+            <!-- Placeholder avatar circle (real photo replaces this) -->
+          </span>
+          <span class="anna-testimonial-carousel__author-name">Ed Woodcock</span>
+          <span class="anna-testimonial-carousel__author-role">Storyline Partners Ltd</span>
+          <div class="anna-testimonial-carousel__dots">
+            <span class="anna-testimonial-carousel__dot" data-active></span>
+            <span class="anna-testimonial-carousel__dot"></span>
+          </div>
+        </div>
+      </div>
+      <button class="anna-testimonial-carousel__arrow" aria-label="Next">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </section>
+</div>
+</div>
+        <button class="anna-testimonial-carousel__arrow" aria-label="Next">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </section>
+  </div>
+</div>
+
+</body>
+</html>

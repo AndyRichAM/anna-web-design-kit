@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANNA — Maintenance pass verification</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --color-neutral-50:  #F7F6F5;
+  --color-neutral-100: #F1EFEF;
+  --color-neutral-200: #D5D0CF;
+  --color-neutral-300: #B9B1B0;
+  --color-neutral-600: #736664;
+  --color-neutral-900: #270E0B;
+
+  --color-terracotta-500: #CD4A39;
+
+  --color-emerald-50:  #E5F3EF;
+  --color-emerald-100: #CCE7DF;
+  --color-emerald-500: #008660;
+
+  --color-clay-400: #F9F8F1;
+
+  --color-white: #FFFFFF;
+
+  --font-family-base: 'Inter', system-ui, sans-serif;
+  --font-weight-semibold: 600;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  --radius-default: 20px;
+  --radius-pill: 999px;
+
+  /* Semantic tokens from the maintenance pass */
+  --color-button-primary-bg: var(--color-neutral-900);
+  --color-button-primary-fg: var(--color-white);
+  --color-button-secondary-bg: transparent;
+  --color-button-secondary-fg: var(--color-neutral-900);
+  --color-button-secondary-stroke: var(--color-neutral-900);
+  --color-button-tertiary-bg: var(--color-emerald-500);
+  --color-button-tertiary-fg: var(--color-white);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background: var(--color-neutral-100);
+  color: var(--color-neutral-900);
+  letter-spacing: -0.01em;
+}
+
+.page-header {
+  background: var(--color-neutral-900);
+  color: var(--color-white);
+  padding: var(--space-10) var(--space-20);
+  text-align: center;
+}
+.page-header h1 {
+  font: 600 34px/1.15 var(--font-family-base);
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.page-header p {
+  font-size: 16px;
+  color: var(--color-neutral-300);
+  margin: var(--space-2) 0 0;
+}
+
+.changes-list {
+  background: var(--color-emerald-50);
+  padding: var(--space-6) var(--space-20);
+}
+.changes-list h3 {
+  margin: 0 0 var(--space-3);
+  font: 600 20px/1.4 var(--font-family-base);
+  letter-spacing: -0.025em;
+}
+.changes-list ul { margin: 0; padding-left: var(--space-5); }
+.changes-list li + li { margin-top: var(--space-1); }
+.changes-list code {
+  background: rgba(0,0,0,0.06);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.section { padding: var(--space-12) var(--space-20); }
+.section + .section { border-top: 1px solid var(--color-neutral-200); }
+.section h2 {
+  margin: 0 0 var(--space-6);
+  font: 600 24px/1.2 var(--font-family-base);
+  letter-spacing: -0.025em;
+}
+.row {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.row + .row { margin-top: var(--space-6); }
+.row-caption {
+  width: 100%;
+  font-size: 13px;
+  color: var(--color-neutral-600);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+}
+
+/* Button styles (matching the updated Button.html) */
+.anna-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-semibold);
+  font-size: 16px;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 150ms ease, transform 150ms ease;
+  border: 1px solid transparent;
+  padding: var(--space-3) var(--space-5);
+  white-space: nowrap;
+}
+.anna-button[data-variant="primary"] {
+  background: var(--color-button-primary-bg);
+  color: var(--color-button-primary-fg);
+  border-color: var(--color-button-primary-bg);
+}
+.anna-button[data-variant="secondary"] {
+  background: var(--color-button-secondary-bg);
+  color: var(--color-button-secondary-fg);
+  border-color: var(--color-button-secondary-stroke);
+}
+.anna-button[data-variant="tertiary"] {
+  background: var(--color-button-tertiary-bg);
+  color: var(--color-button-tertiary-fg);
+  border-color: var(--color-button-tertiary-bg);
+}
+.anna-button[data-on-dark="true"][data-variant="primary"] {
+  background: var(--color-white);
+  color: var(--color-neutral-900);
+  border-color: var(--color-white);
+}
+.anna-button[data-on-dark="true"][data-variant="secondary"] {
+  background: transparent;
+  color: var(--color-white);
+  border-color: var(--color-white);
+}
+.anna-button:hover { opacity: 0.9; }
+
+/* Contexts */
+.context-card {
+  border-radius: var(--radius-default);
+  padding: var(--space-12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.context-emerald {
+  background: var(--color-emerald-100);
+}
+.context-terracotta-dark {
+  background: var(--color-terracotta-500);
+}
+.context-emerald-dark {
+  background: var(--color-emerald-500);
+}
+.context-dark {
+  background: var(--color-neutral-900);
+}
+
+/* Clay swatch */
+.swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.swatch-tile {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-default);
+  background: var(--color-clay-400);
+  border: 1px solid var(--color-neutral-200);
+}
+.swatch-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.swatch-name { font-weight: 600; font-size: 16px; }
+.swatch-hex { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; color: var(--color-neutral-600); }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <h1>Maintenance pass verification</h1>
+  <p>Tertiary button, on-dark variants, Clay 400 — sanity check</p>
+</header>
+
+<section class="changes-list">
+  <h3>Maintenance pass completed</h3>
+  <ul>
+    <li><code>components/Button.html</code> — added <code>data-variant="tertiary"</code> (Emerald-500 filled, white text). Updated header doc from "Two styles" → "Three styles".</li>
+    <li><code>tokens.css</code> — added <code>--color-button-tertiary-bg</code> and <code>--color-button-tertiary-fg</code> semantic tokens. Added <code>--color-surface-clay</code> surface token. Updated Clay palette comment from "almost-deprecated, use sparingly" → "canonical filled-card surface".</li>
+    <li><code>README.md</code> — rule #9 updated from "Only two button styles" → "Three button styles" with the tertiary restriction noted. Buttons section updated to match.</li>
+    <li><code>preview-feature-grid-v2.html</code> — Variants C/D filled cards now use Clay 400 instead of the Neutral-50 placeholder. Comment in CSS cleaned up.</li>
+    <li><code>data-on-dark</code> variants — already in Button.html from earlier work, no changes needed. Confirmed they cover both the footer and the CTA block contexts.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Three button variants — light surface</h2>
+  <div class="row">
+    <p class="row-caption">On white</p>
+    <a href="#" class="anna-button" data-variant="primary">Primary</a>
+    <a href="#" class="anna-button" data-variant="secondary">Secondary</a>
+    <span style="color: var(--color-neutral-600); font-size: 14px;">Tertiary doesn't belong here — emerald blocks only ↓</span>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Tertiary button — emerald block context</h2>
+  <div class="row">
+    <p class="row-caption">Inside an emerald-coloured ContainedBlock (Emerald-100 surface)</p>
+    <div class="context-card context-emerald">
+      <a href="#" class="anna-button" data-variant="primary">Primary</a>
+      <a href="#" class="anna-button" data-variant="tertiary">Tertiary</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>On-dark variants — CTA block contexts</h2>
+  <div class="row">
+    <p class="row-caption">Terracotta-500 surface (CTA block, Variant A)</p>
+    <div class="context-card context-terracotta-dark">
+      <a href="#" class="anna-button" data-variant="primary" data-on-dark="true">Open an account</a>
+      <a href="#" class="anna-button" data-variant="secondary" data-on-dark="true">Learn more</a>
+    </div>
+  </div>
+  <div class="row">
+    <p class="row-caption">Emerald-500 surface (CTA block, Variant B)</p>
+    <div class="context-card context-emerald-dark">
+      <a href="#" class="anna-button" data-variant="primary" data-on-dark="true">Open an account</a>
+      <a href="#" class="anna-button" data-variant="secondary" data-on-dark="true">Learn more</a>
+    </div>
+  </div>
+  <div class="row">
+    <p class="row-caption">Neutral-900 surface (footer)</p>
+    <div class="context-card context-dark">
+      <a href="#" class="anna-button" data-variant="primary" data-on-dark="true">Open an account</a>
+      <a href="#" class="anna-button" data-variant="secondary" data-on-dark="true">Learn more</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Clay 400 token</h2>
+  <div class="swatch">
+    <div class="swatch-tile" aria-hidden="true"></div>
+    <div class="swatch-meta">
+      <span class="swatch-name">Clay 400</span>
+      <span class="swatch-hex">#F9F8F1</span>
+      <span style="color: var(--color-neutral-600); font-size: 13px; margin-top: 4px;">Canonical filled-card surface (FeatureGrid Variants C &amp; D)</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
